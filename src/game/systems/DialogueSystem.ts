@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { FONT_FAMILY, GAME_HEIGHT, GAME_WIDTH, PALETTE, PIXEL_FONT_SMALL } from '../config/gameConfig';
 import type { DialogueLine } from '../data/narrative';
+import { mobileControls } from '../../ui/MobileControls';
 import { audioSystem } from './AudioSystem';
 
 export interface DialogueDisplayOptions {
@@ -134,6 +135,7 @@ export class DialogueSystem {
   public async playLines(lines: DialogueLine[], options: DialogueDisplayOptions = {}): Promise<void> {
     this.active = true;
     this.allowManual = options.allowManualAdvance ?? true;
+    mobileControls.setDialogueMode(true);
     this.onPostUpdate();
     this.container.setVisible(true);
 
@@ -162,6 +164,7 @@ export class DialogueSystem {
   public close(): void {
     this.active = false;
     this.typing = false;
+    mobileControls.setDialogueMode(false);
     this.typeTimer?.remove(false);
     this.autoTimer?.remove(false);
     this.typeTimer = undefined;

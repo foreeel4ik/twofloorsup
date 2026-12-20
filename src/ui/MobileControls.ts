@@ -18,6 +18,8 @@ class MobileControlsController {
   private interactQueued = false;
   private pauseQueued = false;
   private enabled = false;
+  private dialogueMode = false;
+  private modalHidden = false;
   private initialized = false;
 
   public init(): void {
@@ -33,6 +35,7 @@ class MobileControlsController {
     this.bindJoystick();
     this.bindButtons();
     window.addEventListener('resize', () => this.syncVisibility());
+    window.addEventListener('orientationchange', () => this.syncVisibility());
   }
 
   public isTouchDevice(): boolean {
@@ -46,6 +49,8 @@ class MobileControlsController {
   public setEnabled(enabled: boolean): void {
     this.enabled = enabled;
     if (!enabled) {
+      this.dialogueMode = false;
+      this.modalHidden = false;
       this.resetStick();
       this.interactQueued = false;
       this.pauseQueued = false;
@@ -53,10 +58,33 @@ class MobileControlsController {
     this.syncVisibility();
   }
 
+  /**
+   * Hides the left joystick & pause button while dialogue is active so the
+   * character portrait on the left of the dialogue box is completely unobstructed.
+   */
+  public setDialogueMode(active: boolean): void {
+    this.dialogueMode = active;
+    if (active) {
+      this.resetStick();
+    }
+    this.syncVisibility();
+  }
+
+  /**
+   * Hides all touch overlays while modal menus (Pause / Go Home choice) are open.
+   */
+  public setModalHidden(hidden: boolean): void {
+    this.modalHidden = hidden;
+    if (hidden) {
+      this.resetStick();
+    }
+    this.syncVisibility();
+  }
+
   public consumeState(): VirtualInputState {
     const state: VirtualInputState = {
-      moveX: this.moveX,
-      moveY: this.moveY,
+      moveX: this.dialogueMode || this.modalHidden ? 0 : this.moveX,
+      moveY: this.dialogueMode || this.modalHidden ? 0 : this.moveY,
       interactPressed: this.interactQueued,
       pausePressed: this.pauseQueued,
     };
@@ -67,16 +95,23 @@ class MobileControlsController {
 
   private syncVisibility(): void {
     if (!this.container) return;
-    const shouldShow = this.enabled && (this.isTouchDevice() || window.innerWidth <= 900);
+    const isMobileViewport = this.isTouchDevice() || window.innerWidth <= 900;
+    const shouldShow = this.enabled && !this.modalHidden && isMobileViewport;
     this.container.classList.toggle('hidden', !shouldShow);
+    this.container.classList.toggle('dialogue-mode', this.dialogueMode);
     this.container.setAttribute('aria-hidden', String(!shouldShow));
+
+    if (this.interactBtn) {
+      this.interactBtn.textContent = this.dialogueMode ? '▶' : 'E';
+      this.interactBtn.setAttribute('aria-label', this.dialogueMode ? 'Далее' : 'Действие');
+    }
   }
 
   private bindJoystick(): void {
     const zone = document.getElementById('joystick-zone');
     if (!zone || !this.joystickBase) return;
 
-    const maxRadius = 32;
+    const maxRadius = 28;
 
     const updateFromClientPoint = (clientX: number, clientY: number) => {
       if (!this.joystickBase || !this.joystickKnob) return;
@@ -92,7 +127,7 @@ class MobileControlsController {
         dy = (dy / dist) * maxRadius;
       }
 
-      const deadzone = 6;
+      const deadzone = 5;
       if (dist < deadzone) {
         this.moveX = 0;
         this.moveY = 0;
@@ -105,7 +140,7 @@ class MobileControlsController {
     };
 
     zone.addEventListener('pointerdown', (e) => {
-      if (!this.enabled) return;
+      if (!this.enabled || this.dialogueMode || this.modalHidden) return;
       this.activePointerId = e.pointerId;
       zone.setPointerCapture(e.pointerId);
       updateFromClientPoint(e.clientX, e.clientY);
@@ -129,18 +164,19 @@ class MobileControlsController {
   private bindButtons(): void {
     this.interactBtn?.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      if (!this.enabled) return;
+      if (!this.enabled || this.modalHidden) return;
       this.interactQueued = true;
     });
 
     this.pauseBtn?.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      if (!this.enabled) return;
+      if (!this.enabled || this.dialogueMode || this.modalHidden) return;
       this.pauseQueued = true;
     });
   }
 
   private resetStick(): void {
+    this.activePointerId = null;
     this.moveX = 0;
     this.moveY = 0;
     if (this.joystickKnob) {

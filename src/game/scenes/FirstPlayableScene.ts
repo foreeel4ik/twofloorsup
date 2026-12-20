@@ -573,6 +573,7 @@ export class FirstPlayableScene extends Phaser.Scene {
         action: () => {
           this.goHomeOpen = false;
           this.goHomeOverlay?.setVisible(false);
+          mobileControls.setModalHidden(false);
           this.interactCooldownMs = 300;
         },
       },
@@ -617,6 +618,7 @@ export class FirstPlayableScene extends Phaser.Scene {
     this.goHomeOpen = true;
     this.goHomeLockMs = 340;
     this.goHomeIdx = 0;
+    mobileControls.setModalHidden(true);
     this.refreshGoHomeSelection();
     this.goHomeOverlay?.setVisible(true);
   }
@@ -651,6 +653,7 @@ export class FirstPlayableScene extends Phaser.Scene {
     } else if (esc) {
       this.goHomeOpen = false;
       this.goHomeOverlay?.setVisible(false);
+      mobileControls.setModalHidden(false);
     }
   }
 
@@ -752,6 +755,7 @@ export class FirstPlayableScene extends Phaser.Scene {
   private setPaused(paused: boolean): void {
     this.paused = paused;
     this.pauseMenuIdx = 0;
+    mobileControls.setModalHidden(paused);
     if (paused) {
       this.stopPlayerVelocity();
       audioSystem.playSfx('sfx_blip', 0.9, 0.45);

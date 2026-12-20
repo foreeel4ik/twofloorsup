@@ -26,6 +26,7 @@ const config: Phaser.Types.Core.GameConfig = {
     autoCenter: Phaser.Scale.NO_CENTER,
     width: GAME_WIDTH,
     height: GAME_HEIGHT,
+    expandParent: true,
   },
   physics: {
     default: 'arcade',
@@ -38,3 +39,16 @@ const config: Phaser.Types.Core.GameConfig = {
 };
 
 export const game = new Phaser.Game(config);
+
+// Keep viewport cleanly fitted on mobile browser bar show/hide, resize, and device rotation
+const refreshScale = () => {
+  window.requestAnimationFrame(() => {
+    game.scale.refresh();
+  });
+};
+
+window.addEventListener('resize', refreshScale);
+window.addEventListener('orientationchange', () => {
+  window.setTimeout(refreshScale, 120);
+});
+window.visualViewport?.addEventListener('resize', refreshScale);

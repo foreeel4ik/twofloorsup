@@ -18,6 +18,7 @@ html,
 body {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   background-color: var(--bg-deep);
   color: var(--text-light);
@@ -27,13 +28,18 @@ body {
 }
 
 #app {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
   display: flex;
   align-items: center;
   justify-content: center;
   background: radial-gradient(circle at center, #141827 0%, #090b12 72%);
+  overflow: hidden;
 }
 
 #game-container {
@@ -42,11 +48,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 #game-container canvas {
   display: block;
   margin: 0 !important;
+  max-width: 100%;
+  max-height: 100%;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.72);
@@ -390,25 +399,46 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding: max(16px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-right))
-    max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  transition: opacity 0.18s ease;
 }
 
 .joystick-zone {
   pointer-events: auto;
-  width: 124px;
-  height: 124px;
+  width: 112px;
+  height: 112px;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+/* During dialogue, completely hide the left joystick and pause button so the character portrait is 100% unobstructed */
+.mobile-controls.dialogue-mode .joystick-zone {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.mobile-controls.dialogue-mode #btn-pause {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mobile-controls.dialogue-mode .touch-btn-primary {
+  width: 52px;
+  height: 52px;
+  font-size: 14px;
+  opacity: 0.78;
 }
 
 .joystick-base {
   position: relative;
-  width: 96px;
-  height: 96px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
-  background: rgba(15, 20, 34, 0.52);
+  background: rgba(15, 20, 34, 0.48);
   border: 2px solid rgba(226, 199, 153, 0.55);
   box-shadow: inset 0 0 0 2px rgba(9, 11, 18, 0.7);
 }
@@ -417,10 +447,10 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 40px;
-  height: 40px;
-  margin-left: -20px;
-  margin-top: -20px;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  margin-top: -18px;
   border-radius: 50%;
   background: rgba(242, 184, 102, 0.78);
   border: 2px solid #fff3db;
@@ -432,7 +462,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 12px;
+  gap: 10px;
 }
 
 .touch-btn {
@@ -440,9 +470,10 @@ body {
   color: var(--text-light);
   border-radius: 8px;
   border: 2px solid rgba(226, 199, 153, 0.75);
-  background: rgba(18, 24, 42, 0.68);
+  background: rgba(18, 24, 42, 0.64);
   box-shadow: 0 3px 0 rgba(9, 11, 18, 0.85);
   cursor: pointer;
+  transition: opacity 0.16s ease, transform 0.08s ease;
 }
 
 .touch-btn:active {
@@ -451,15 +482,37 @@ body {
 }
 
 .touch-btn-primary {
-  width: 64px;
-  height: 64px;
-  font-size: 16px;
+  width: 58px;
+  height: 58px;
+  font-size: 15px;
   border-color: var(--accent-warm);
 }
 
 .touch-btn-small {
-  width: 44px;
-  height: 36px;
+  width: 42px;
+  height: 34px;
   font-size: 10px;
   color: var(--text-muted);
+}
+
+@media (max-height: 440px), (max-width: 560px) {
+  .joystick-zone {
+    width: 96px;
+    height: 96px;
+  }
+  .joystick-base {
+    width: 78px;
+    height: 78px;
+  }
+  .joystick-knob {
+    width: 32px;
+    height: 32px;
+    margin-left: -16px;
+    margin-top: -16px;
+  }
+  .touch-btn-primary {
+    width: 52px;
+    height: 52px;
+    font-size: 14px;
+  }
 }
