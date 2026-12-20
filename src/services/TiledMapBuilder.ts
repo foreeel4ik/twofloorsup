@@ -122,16 +122,24 @@ export function buildPhaserMap(
     worldWidth,
     worldHeight,
     destroy: () => {
-      groundLayer.destroy();
-      wallsLayer.destroy();
-      decorLayer.destroy();
-      overlayLayer.destroy();
-      groundMap.destroy();
-      wallsMap.destroy();
-      decorMap.destroy();
-      overlayMap.destroy();
-      lights.forEach((l) => l.destroy());
-      colliders?.clear(true, true);
+      try {
+        if (groundLayer.scene) groundLayer.destroy();
+        if (wallsLayer.scene) wallsLayer.destroy();
+        if (decorLayer.scene) decorLayer.destroy();
+        if (overlayLayer.scene) overlayLayer.destroy();
+        groundMap.destroy();
+        wallsMap.destroy();
+        decorMap.destroy();
+        overlayMap.destroy();
+        lights.forEach((l) => {
+          if (l.scene) l.destroy();
+        });
+        if (colliders && colliders.children) {
+          colliders.clear(true, true);
+        }
+      } catch {
+        // Scene shutdown already tore down display/physics lists
+      }
     },
   };
 }

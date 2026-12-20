@@ -1,4 +1,4 @@
-export type SupportedLocale = 'en' | 'ru';
+export type SupportedLocale = 'ru' | 'en';
 
 export interface DialogueLine {
   id: string;
@@ -8,43 +8,80 @@ export interface DialogueLine {
   style?: 'thought' | 'speech' | 'narration';
 }
 
+export interface TelegramMessage {
+  sender: 'me' | 'ayla';
+  time: string;
+  text?: string;
+  voiceDuration?: string;
+  replyTo?: string;
+  stickerKey?: string;
+  reaction?: string;
+  delayBeforeMs?: number;
+}
+
 export interface NarrativeBundle {
   ui: {
     gameTitle: string;
     phaseSubtitle: string;
-    pressStart: string;
+    loadingText: string;
     menuNewStory: string;
     menuContinue: string;
     menuReplayIntro: string;
+    menuPlayNov2: string;
     menuSoundOn: string;
     menuSoundOff: string;
+    menuFooterHint: string;
     skipHint: string;
     pausedTitle: string;
     resume: string;
     replayIntro: string;
+    goHomeNow: string;
     backToMenu: string;
     interactPrompt: string;
     controlsHintDesktop: string;
     controlsHintMobile: string;
     chapterBanner: string;
+    goHomePromptTitle: string;
+    goHomeChoiceYes: string;
+    goHomeChoiceStay: string;
+  };
+  prologueAug7: {
+    dateBadge: string;
+    roomCaption: string;
+    thoughtsBeforePhone: DialogueLine[];
+    chatHeaderName: string;
+    chatHeaderStatus: string;
+    messages: TelegramMessage[];
+    thoughtsAfterPhone: DialogueLine[];
+    timeSkipMain: string;
+    timeSkipSub: string;
   };
   cinematic: {
     streetCaption: string;
     unayLabel: string;
     floor1Badge: string;
     floor2Badge: string;
-    anticafeCaption: string;
     firstSightLines: DialogueLine[];
     titleCardMain: string;
     titleCardSub: string;
   };
   playable: {
-    objectiveBanner: string;
     protagonistName: string;
     girlfriendName: string;
     unayName: string;
+    labels: {
+      ayla: string;
+      unay: string;
+      talk: string;
+      games: string;
+      tea: string;
+      doorway: string;
+      goHomeDoor: string;
+    };
     interactions: {
       girlfriend: DialogueLine[];
+      girlfriendRepeat: DialogueLine[];
+      afterAylaThought: DialogueLine[];
       unay: DialogueLine[];
       boardGames: DialogueLine[];
       teaTable: DialogueLine[];
@@ -54,51 +91,424 @@ export interface NarrativeBundle {
       chatMemberC: DialogueLine[];
     };
   };
+  epilogueNov2: {
+    dateBadge: string;
+    roomCaption: string;
+    thoughtsInBed: DialogueLine[];
+    chatHeaderName: string;
+    chatHeaderStatus: string;
+    messages: TelegramMessage[];
+    closingThought: DialogueLine[];
+    dailyTalkCaption: string;
+    endCardMain: string;
+    endCardSub: string;
+    btnBackToRoom: string;
+    btnReplayAll: string;
+    btnMainMenu: string;
+  };
 }
 
 /**
- * Editable narrative text store.
- * All placeholder English lines can later be replaced with real conversations
- * in Russian (or another language) by editing this file or switching locale.
+ * Editable narrative text store — Russian primary (`ru`), English fallback (`en`).
  */
 export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
+  ru: {
+    ui: {
+      gameTitle: 'TWO FLOORS UP',
+      phaseSubtitle: 'ФАЗА 01 — ПЕРВАЯ ВСТРЕЧА',
+      loadingText: 'ЗАГРУЗКА...',
+      menuNewStory: 'НАЧАТЬ ИСТОРИЮ',
+      menuContinue: 'ПРОДОЛЖИТЬ',
+      menuReplayIntro: 'СНАЧАЛА (7 АВГУСТА)',
+      menuPlayNov2: '2 НОЯБРЯ — ДОМА',
+      menuSoundOn: 'ЗВУК: ВКЛ',
+      menuSoundOff: 'ЗВУК: ВЫКЛ',
+      menuFooterHint: '↑/↓ ВЫБОР   ENTER / ТАП — СТАРТ',
+      skipHint: '[ESC / ТАП] ПРОПУСТИТЬ',
+      pausedTitle: 'ПАУЗА',
+      resume: 'ПРОДОЛЖИТЬ',
+      replayIntro: 'ПОВТОРИТЬ С НАЧАЛА',
+      goHomeNow: 'ДОМОЙ (2 НОЯБРЯ)',
+      backToMenu: 'ГЛАВНОЕ МЕНЮ',
+      interactPrompt: '[E] ПОГОВОРИТЬ',
+      controlsHintDesktop: 'WASD / СТРЕЛКИ: ХОДЬБА   E / ПРОБЕЛ: ДЕЙСТВИЕ   ESC: ПАУЗА',
+      controlsHintMobile: 'ДЖОЙСТИК: ХОДЬБА   E: ДЕЙСТВИЕ   II: ПАУЗА',
+      chapterBanner: 'ГЛАВА 01 — КОМНАТА ЧАТА',
+      goHomePromptTitle: 'ВЕЧЕР ПРОШЁЛ ОТЛИЧНО. ПОЕХАТЬ ДОМОЙ?',
+      goHomeChoiceYes: 'ДОМОЙ — 2 НОЯБРЯ',
+      goHomeChoiceStay: 'ЕЩЁ ОСМОТРЕТЬСЯ',
+    },
+    prologueAug7: {
+      dateBadge: '7 АВГУСТА 2025',
+      roomCaption: '7 АВГУСТА 2025 — ДОМА',
+      thoughtsBeforePhone: [
+        {
+          id: 'aug7_t1',
+          speaker: 'МЫСЛИ',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: 'Обычный августовский вечер. Сижу дома, листаю телеграм от скуки…',
+          style: 'thought',
+        },
+        {
+          id: 'aug7_t2',
+          speaker: 'МЫСЛИ',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: 'Натыкаюсь на один арт-чат. Вроде прикольная движуха, живые ребята.',
+          style: 'thought',
+        },
+        {
+          id: 'aug7_t3',
+          speaker: 'МЫСЛИ',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: 'Хм… написать админу? Да ладно, чего терять — просто спрошу, можно ли в арт.',
+          style: 'thought',
+        },
+      ],
+      chatHeaderName: 'Айла',
+      chatHeaderStatus: 'была недавно',
+      messages: [
+        { sender: 'me', time: '21:54', text: 'Привеет', delayBeforeMs: 550 },
+        { sender: 'me', time: '21:54', text: 'можно в арт?', delayBeforeMs: 900 },
+        { sender: 'ayla', time: '23:07', text: 'Йо', delayBeforeMs: 1450 },
+        { sender: 'ayla', time: '23:07', text: 'Привет', delayBeforeMs: 700 },
+        { sender: 'ayla', time: '23:07', text: 'Любишь рисовать?', delayBeforeMs: 850 },
+        { sender: 'ayla', time: '23:07', text: 'Можешь рассказать о себе?', delayBeforeMs: 900 },
+        { sender: 'ayla', time: '23:07', stickerKey: 'yapi_sticker', delayBeforeMs: 850 },
+      ],
+      thoughtsAfterPhone: [
+        {
+          id: 'aug7_t4',
+          speaker: 'МЫСЛИ',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: 'Ого, даже с котиком «япи.» ответила… Неожиданно тепло.',
+          style: 'thought',
+        },
+        {
+          id: 'aug7_t5',
+          speaker: 'МЫСЛИ',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: 'Так я и попал к ней в чат. Тогда я ещё понятия не имел, во что выльется это одно сообщение.',
+          style: 'thought',
+        },
+      ],
+      timeSkipMain: 'ПРОШЛО НЕСКОЛЬКО МЕСЯЦЕВ…',
+      timeSkipSub: 'СХОДКА ЧАТА',
+    },
+    cinematic: {
+      streetCaption: 'ОБЫЧНЫЙ ВЕЧЕР — ПО ДОРОГЕ НА СХОДКУ',
+      unayLabel: 'UNAY',
+      floor1Badge: '1 ЭТАЖ',
+      floor2Badge: '2 ЭТАЖ',
+      firstSightLines: [
+        {
+          id: 'first_sight_1',
+          speaker: 'МЫСЛИ',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: 'Подожди…',
+          style: 'thought',
+        },
+        {
+          id: 'first_sight_2',
+          speaker: 'МЫСЛИ',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: '…а это КТО?',
+          style: 'thought',
+        },
+      ],
+      titleCardMain: 'TWO FLOORS UP',
+      titleCardSub: 'НАЧАЛО',
+    },
+    playable: {
+      protagonistName: 'ТЫ',
+      girlfriendName: 'АЙЛА',
+      unayName: 'UNAY',
+      labels: {
+        ayla: '[E] АЙЛА',
+        unay: '[E] UNAY',
+        talk: '[E] ПОГОВОРИТЬ',
+        games: '[E] НАСТОЛКИ',
+        tea: '[E] ЧАЙ И ПЕЧЕНЬЕ',
+        doorway: '[E] КОРИДОР',
+        goHomeDoor: '[E] ДОМОЙ (2 НОЯБРЯ)',
+      },
+      interactions: {
+        girlfriend: [
+          {
+            id: 'ayla_1',
+            speaker: 'АЙЛА',
+            portraitKey: 'portrait_girlfriend_ch01',
+            text: 'Привет! Ты же из нашего чата, да?',
+            style: 'speech',
+          },
+          {
+            id: 'ayla_2',
+            speaker: 'ТЫ',
+            portraitKey: 'portrait_protagonist_ch01',
+            text: 'Привет! Да, я с Unay пришёл. Еле нашли нужный поворот на втором этаже.',
+            style: 'speech',
+          },
+          {
+            id: 'ayla_3',
+            speaker: 'АЙЛА',
+            portraitKey: 'portrait_girlfriend_ch01',
+            text: 'Ахах, тут все в первый раз путаются. Как вообще дела, как добрались?',
+            style: 'speech',
+          },
+          {
+            id: 'ayla_4',
+            speaker: 'ТЫ',
+            portraitKey: 'portrait_protagonist_ch01',
+            text: 'Всё супер! Тут очень уютно, и ребята вообще классные.',
+            style: 'speech',
+          },
+          {
+            id: 'ayla_5',
+            speaker: 'АЙЛА',
+            portraitKey: 'portrait_girlfriend_ch01',
+            text: 'Рада, что пришли! Проходи, чувствуй себя как дома.',
+            style: 'speech',
+          },
+        ],
+        girlfriendRepeat: [
+          {
+            id: 'ayla_rep_1',
+            speaker: 'АЙЛА',
+            portraitKey: 'portrait_girlfriend_ch01',
+            text: 'Классно посидели сегодня. Бери чай и печенье, там ещё осталось!',
+            style: 'speech',
+          },
+        ],
+        afterAylaThought: [
+          {
+            id: 'after_ayla_1',
+            speaker: 'МЫСЛИ',
+            portraitKey: 'portrait_protagonist_ch01',
+            text: 'Поздоровались, пообщались со всеми, посмеялись… Вечер пролетел на одном дыхании.',
+            style: 'thought',
+          },
+        ],
+        unay: [
+          {
+            id: 'unay_1',
+            speaker: 'UNAY',
+            portraitKey: 'portrait_unay_ch01',
+            text: 'Говорила же, что стоило подняться на два этажа!',
+            style: 'speech',
+          },
+          {
+            id: 'unay_2',
+            speaker: 'UNAY',
+            portraitKey: 'portrait_unay_ch01',
+            text: 'Иди поздоровайся с Айлой и ребятами, не стой у входа.',
+            style: 'speech',
+          },
+        ],
+        boardGames: [
+          {
+            id: 'games_1',
+            text: 'Стопка настольных игр: Уно, карты для Мафии и коробка без крышки.',
+            style: 'narration',
+          },
+        ],
+        teaTable: [
+          {
+            id: 'tea_1',
+            text: 'Бумажные стаканчики, горячий чай с лимоном и тарелка печенья из антикафе.',
+            style: 'narration',
+          },
+        ],
+        doorway: [
+          {
+            id: 'door_1',
+            text: 'Коридор обратно в антикафе. Направо, налево и снова налево… Поздороваюсь сначала с Айлой!',
+            style: 'narration',
+          },
+        ],
+        chatMemberA: [
+          {
+            id: 'npc_a_1',
+            speaker: 'УЧАСТНИК ЧАТА',
+            text: 'О, вы реально дошли! Половина чата уже час пишет «буду через 5 минут».',
+            style: 'speech',
+          },
+        ],
+        chatMemberB: [
+          {
+            id: 'npc_b_1',
+            speaker: 'УЧАСТНИК ЧАТА',
+            text: 'Спорим, во что играть — в Мафию или в Алиас. Присаживайся к нам!',
+            style: 'speech',
+          },
+        ],
+        chatMemberC: [
+          {
+            id: 'npc_c_1',
+            speaker: 'УЧАСТНИК ЧАТА',
+            text: 'Рожки у твоей подруги просто огонь. Лучший заход вечера!',
+            style: 'speech',
+          },
+        ],
+      },
+    },
+    epilogueNov2: {
+      dateBadge: '2 НОЯБРЯ 2025',
+      roomCaption: '2 НОЯБРЯ 2025 — ДОМА',
+      thoughtsInBed: [
+        {
+          id: 'nov2_t1',
+          speaker: 'МЫСЛИ',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: '2 ноября. Лежу у себя в кровати и всё ещё ловлю тёплое послевкусие от сходки.',
+          style: 'thought',
+        },
+        {
+          id: 'nov2_t2',
+          speaker: 'МЫСЛИ',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: 'Все ребята оказались реально крутыми… и Айла, конечно, вообще невероятная.',
+          style: 'thought',
+        },
+        {
+          id: 'nov2_t3',
+          speaker: 'МЫСЛИ',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: 'Напишу-ка ей в телеграм — скажу, что всё прошло шикарно и мне очень понравилось.',
+          style: 'thought',
+        },
+      ],
+      chatHeaderName: 'Айла',
+      chatHeaderStatus: 'в сети',
+      messages: [
+        {
+          sender: 'me',
+          time: '13:12',
+          text: 'приятно было познакомиться со всеми вами . Надеюсь ещё буду видеться с вами на след сходках',
+          reaction: '🎉',
+          delayBeforeMs: 650,
+        },
+        {
+          sender: 'me',
+          time: '13:12',
+          text: 'все было шикарно , спасибо за такой флуд',
+          delayBeforeMs: 1100,
+        },
+        {
+          sender: 'ayla',
+          time: '13:16',
+          voiceDuration: '0:04',
+          reaction: '💘',
+          delayBeforeMs: 1550,
+        },
+        {
+          sender: 'me',
+          time: '13:17',
+          replyTo: 'Энд ./  Голосовое сообщение',
+          text: 'хыыххы благодарю',
+          delayBeforeMs: 1200,
+        },
+        {
+          sender: 'me',
+          time: '13:17',
+          text: 'вы все очень красивые йоу , лучшая сходка в моей жизни',
+          reaction: '🎉',
+          delayBeforeMs: 1150,
+        },
+      ],
+      closingThought: [
+        {
+          id: 'nov2_t4',
+          speaker: 'МЫСЛИ',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: 'Я улыбаюсь, глядя в экран. С этого дня мы начали общаться каждый день.',
+          style: 'thought',
+        },
+      ],
+      dailyTalkCaption: 'С ЭТОГО ДНЯ МЫ НАЧАЛИ ОБЩАТЬСЯ КАЖДЫЙ ДЕНЬ.',
+      endCardMain: 'TWO FLOORS UP',
+      endCardSub: 'КОНЕЦ ФАЗЫ 01 — ПРОДОЛЖЕНИЕ СЛЕДУЕТ',
+      btnBackToRoom: 'В КОМНАТУ ЧАТА',
+      btnReplayAll: 'ПРОЙТИ СНАЧАЛА',
+      btnMainMenu: 'ГЛАВНОЕ МЕНЮ',
+    },
+  },
   en: {
+    // Fallback copy pointing to Russian primary content unless localized later
     ui: {
       gameTitle: 'TWO FLOORS UP',
       phaseSubtitle: 'PHASE 01 — THE FIRST MEETING',
-      pressStart: 'CLICK OR PRESS ENTER',
+      loadingText: 'LOADING...',
       menuNewStory: 'BEGIN STORY',
       menuContinue: 'CONTINUE',
-      menuReplayIntro: 'REPLAY INTRO',
+      menuReplayIntro: 'REPLAY FROM AUG 7',
+      menuPlayNov2: 'NOV 2 — AT HOME',
       menuSoundOn: 'AUDIO: ON',
       menuSoundOff: 'AUDIO: OFF',
-      skipHint: '[ESC / TAP] SKIP INTRO',
+      menuFooterHint: '↑/↓ SELECT   ENTER / TAP START',
+      skipHint: '[ESC / TAP] SKIP',
       pausedTitle: 'PAUSED',
       resume: 'RESUME',
       replayIntro: 'REPLAY OPENING',
+      goHomeNow: 'GO HOME (NOV 2)',
       backToMenu: 'MAIN MENU',
-      interactPrompt: '[E] TALK / INSPECT',
+      interactPrompt: '[E] TALK',
       controlsHintDesktop: 'WASD / ARROWS: MOVE   E / SPACE: INTERACT   ESC: PAUSE',
       controlsHintMobile: 'JOYSTICK: MOVE   E: INTERACT   II: PAUSE',
       chapterBanner: 'CHAPTER 01 — THE GROUP ROOM',
+      goHomePromptTitle: 'GREAT EVENING. HEAD HOME NOW?',
+      goHomeChoiceYes: 'GO HOME — NOV 2',
+      goHomeChoiceStay: 'KEEP EXPLORING',
+    },
+    prologueAug7: {
+      dateBadge: 'AUGUST 7, 2025',
+      roomCaption: 'AUGUST 7, 2025 — AT HOME',
+      thoughtsBeforePhone: [
+        {
+          id: 'aug7_t1',
+          speaker: 'THOUGHTS',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: 'An ordinary August evening at home. Scrolling Telegram...',
+          style: 'thought',
+        },
+      ],
+      chatHeaderName: 'Ayla',
+      chatHeaderStatus: 'last seen recently',
+      messages: [
+        { sender: 'me', time: '21:54', text: 'Привеет', delayBeforeMs: 550 },
+        { sender: 'me', time: '21:54', text: 'можно в арт?', delayBeforeMs: 900 },
+        { sender: 'ayla', time: '23:07', text: 'Йо', delayBeforeMs: 1300 },
+        { sender: 'ayla', time: '23:07', text: 'Привет', delayBeforeMs: 700 },
+        { sender: 'ayla', time: '23:07', text: 'Любишь рисовать?', delayBeforeMs: 850 },
+        { sender: 'ayla', time: '23:07', text: 'Можешь рассказать о себе?', delayBeforeMs: 900 },
+        { sender: 'ayla', time: '23:07', stickerKey: 'yapi_sticker', delayBeforeMs: 850 },
+      ],
+      thoughtsAfterPhone: [
+        {
+          id: 'aug7_t4',
+          speaker: 'THOUGHTS',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: 'That is how I joined her chat.',
+          style: 'thought',
+        },
+      ],
+      timeSkipMain: 'A FEW MONTHS LATER...',
+      timeSkipSub: 'THE GROUP MEETUP',
     },
     cinematic: {
       streetCaption: 'AN ORDINARY EVENING',
       unayLabel: 'UNAY',
       floor1Badge: 'FLOOR 1',
       floor2Badge: 'FLOOR 2',
-      anticafeCaption: 'TWO FLOORS UP',
       firstSightLines: [
         {
           id: 'first_sight_1',
-          speaker: '???',
+          speaker: 'THOUGHTS',
           portraitKey: 'portrait_protagonist_ch01',
           text: 'Wait...',
           style: 'thought',
         },
         {
           id: 'first_sight_2',
-          speaker: '???',
+          speaker: 'THOUGHTS',
           portraitKey: 'portrait_protagonist_ch01',
           text: '...who is THAT?',
           style: 'thought',
@@ -108,38 +518,43 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
       titleCardSub: 'THE BEGINNING',
     },
     playable: {
-      objectiveBanner: 'THE GROUP ROOM — EXPLORE & TALK',
       protagonistName: 'YOU',
-      girlfriendName: 'HER',
+      girlfriendName: 'AYLA',
       unayName: 'UNAY',
+      labels: {
+        ayla: '[E] AYLA',
+        unay: '[E] UNAY',
+        talk: '[E] TALK',
+        games: '[E] GAMES',
+        tea: '[E] TEA',
+        doorway: '[E] HALLWAY',
+        goHomeDoor: '[E] GO HOME (NOV 2)',
+      },
       interactions: {
         girlfriend: [
           {
-            id: 'gf_1',
-            speaker: 'HER',
+            id: 'ayla_1',
+            speaker: 'AYLA',
             portraitKey: 'portrait_girlfriend_ch01',
-            text: 'Hey. You are from the group chat, right?',
+            text: 'Hey! You are from the group chat, right?',
             style: 'speech',
           },
+        ],
+        girlfriendRepeat: [
           {
-            id: 'gf_2',
-            speaker: 'YOU',
-            portraitKey: 'portrait_protagonist_ch01',
-            text: 'Yeah—I came with Unay. Almost missed the turn upstairs.',
-            style: 'speech',
-          },
-          {
-            id: 'gf_3',
-            speaker: 'HER',
+            id: 'ayla_rep_1',
+            speaker: 'AYLA',
             portraitKey: 'portrait_girlfriend_ch01',
-            text: 'Everyone gets lost in this hallway the first time.',
+            text: 'Glad you came today!',
             style: 'speech',
           },
+        ],
+        afterAylaThought: [
           {
-            id: 'gf_4',
-            speaker: 'YOU',
+            id: 'after_ayla_1',
+            speaker: 'THOUGHTS',
             portraitKey: 'portrait_protagonist_ch01',
-            text: '(Placeholder dialogue — ready for your real first conversation.)',
+            text: 'The evening flew by so fast.',
             style: 'thought',
           },
         ],
@@ -151,190 +566,85 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
             text: 'Told you it was worth climbing two floors up.',
             style: 'speech',
           },
-          {
-            id: 'unay_2',
-            speaker: 'UNAY',
-            portraitKey: 'portrait_unay_ch01',
-            text: 'Go say hi to everyone—do not just stand by the doorway!',
-            style: 'speech',
-          },
         ],
-        boardGames: [
-          {
-            id: 'games_1',
-            text: 'A tall stack of worn board games: Uno, Mafia cards, and a box missing its lid.',
-            style: 'narration',
-          },
-        ],
-        teaTable: [
-          {
-            id: 'tea_1',
-            text: 'Paper cups, lemon tea, and half a plate of chocolate cookies from the anti-cafe counter.',
-            style: 'narration',
-          },
-        ],
-        doorway: [
-          {
-            id: 'door_1',
-            text: 'The hallway back out into the anti-cafe. Right, then left, then left again... maybe stay a little longer.',
-            style: 'narration',
-          },
-        ],
-        chatMemberA: [
-          {
-            id: 'npc_a_1',
-            speaker: 'GROUP MEMBER',
-            text: 'Wait, you actually made it? Half the chat said they were "five minutes away" an hour ago.',
-            style: 'speech',
-          },
-        ],
-        chatMemberB: [
-          {
-            id: 'npc_b_1',
-            speaker: 'GROUP MEMBER',
-            text: 'We are deciding between Mafia and Alias. Take a seat wherever there is space!',
-            style: 'speech',
-          },
-        ],
-        chatMemberC: [
-          {
-            id: 'npc_c_1',
-            speaker: 'GROUP MEMBER',
-            text: 'Love the horns on your friend. Best entrance all evening.',
-            style: 'speech',
-          },
-        ],
+        boardGames: [{ id: 'games_1', text: 'A stack of board games.', style: 'narration' }],
+        teaTable: [{ id: 'tea_1', text: 'Warm tea and cookies.', style: 'narration' }],
+        doorway: [{ id: 'door_1', text: 'Say hi to Ayla first.', style: 'narration' }],
+        chatMemberA: [{ id: 'npc_a_1', speaker: 'MEMBER', text: 'Glad you made it!', style: 'speech' }],
+        chatMemberB: [{ id: 'npc_b_1', speaker: 'MEMBER', text: 'Mafia or Alias?', style: 'speech' }],
+        chatMemberC: [{ id: 'npc_c_1', speaker: 'MEMBER', text: 'Cool horns on your friend!', style: 'speech' }],
       },
     },
-  },
-  ru: {
-    // Editable Russian localization template (falls back to English unless selected)
-    ui: {
-      gameTitle: 'TWO FLOORS UP',
-      phaseSubtitle: 'ФАЗА 01 — ПЕРВАЯ ВСТРЕЧА',
-      pressStart: 'НАЖМИТЕ ENTER ИЛИ КЛИКНИТЕ',
-      menuNewStory: 'НАЧАТЬ ИСТОРИЮ',
-      menuContinue: 'ПРОДОЛЖИТЬ',
-      menuReplayIntro: 'ПОВТОРИТЬ ИНТРО',
-      menuSoundOn: 'ЗВУК: ВКЛ',
-      menuSoundOff: 'ЗВУК: ВЫКЛ',
-      skipHint: '[ESC / ТАП] ПРОПУСТИТЬ',
-      pausedTitle: 'ПАУЗА',
-      resume: 'ПРОДОЛЖИТЬ',
-      replayIntro: 'ПОВТОРИТЬ ВСТУПЛЕНИЕ',
-      backToMenu: 'ГЛАВНОЕ МЕНЮ',
-      interactPrompt: '[E] ПОГОВОРИТЬ',
-      controlsHintDesktop: 'WASD / СТРЕЛКИ: ХОДЬБА   E / ПРОБЕЛ: ДЕЙСТВИЕ   ESC: ПАУЗА',
-      controlsHintMobile: 'ДЖОЙСТИК: ХОДЬБА   E: ДЕЙСТВИЕ   II: ПАУЗА',
-      chapterBanner: 'ГЛАВА 01 — КОМНАТА ЧАТА',
-    },
-    cinematic: {
-      streetCaption: 'ОБЫЧНЫЙ ВЕЧЕР',
-      unayLabel: 'UNAY',
-      floor1Badge: '1 ЭТАЖ',
-      floor2Badge: '2 ЭТАЖ',
-      anticafeCaption: 'ДВА ЭТАЖА ВВЕРХ',
-      firstSightLines: [
+    epilogueNov2: {
+      dateBadge: 'NOVEMBER 2, 2025',
+      roomCaption: 'NOVEMBER 2, 2025 — AT HOME',
+      thoughtsInBed: [
         {
-          id: 'first_sight_1',
-          speaker: '???',
+          id: 'nov2_t1',
+          speaker: 'THOUGHTS',
           portraitKey: 'portrait_protagonist_ch01',
-          text: 'Подожди...',
-          style: 'thought',
-        },
-        {
-          id: 'first_sight_2',
-          speaker: '???',
-          portraitKey: 'portrait_protagonist_ch01',
-          text: '...а это КТО?',
+          text: 'Lying in bed thinking about the meetup. I should text Ayla.',
           style: 'thought',
         },
       ],
-      titleCardMain: 'TWO FLOORS UP',
-      titleCardSub: 'НАЧАЛО',
-    },
-    playable: {
-      objectiveBanner: 'КОМНАТА ЧАТА — ОСМОТРИСЬ И ПОГОВОРИ',
-      protagonistName: 'ТЫ',
-      girlfriendName: 'ОНА',
-      unayName: 'UNAY',
-      interactions: {
-        girlfriend: [
-          {
-            id: 'gf_1',
-            speaker: 'ОНА',
-            portraitKey: 'portrait_girlfriend_ch01',
-            text: 'Привет. Ты же из общего чата?',
-            style: 'speech',
-          },
-          {
-            id: 'gf_2',
-            speaker: 'ТЫ',
-            portraitKey: 'portrait_protagonist_ch01',
-            text: 'Да, я пришёл с Unay. Еле нашли нужный поворот.',
-            style: 'speech',
-          },
-        ],
-        unay: [
-          {
-            id: 'unay_1',
-            speaker: 'UNAY',
-            portraitKey: 'portrait_unay_ch01',
-            text: 'Говорила же, что стоило подняться на два этажа.',
-            style: 'speech',
-          },
-        ],
-        boardGames: [
-          {
-            id: 'games_1',
-            text: 'Стопка настолок: Уно, карты для Мафии и коробка без крышки.',
-            style: 'narration',
-          },
-        ],
-        teaTable: [
-          {
-            id: 'tea_1',
-            text: 'Бумажные стаканчики, чай с лимоном и печенье из антикафе.',
-            style: 'narration',
-          },
-        ],
-        doorway: [
-          {
-            id: 'door_1',
-            text: 'Коридор обратно в антикафе. Может, пока остаться ещё немного.',
-            style: 'narration',
-          },
-        ],
-        chatMemberA: [
-          {
-            id: 'npc_a_1',
-            speaker: 'УЧАСТНИК ЧАТА',
-            text: 'О, вы реально дошли! Половина чата уже час «выходит из дома».',
-            style: 'speech',
-          },
-        ],
-        chatMemberB: [
-          {
-            id: 'npc_b_1',
-            speaker: 'УЧАСТНИК ЧАТА',
-            text: 'Мы выбираем между Мафией и Алиасом. Присаживайся!',
-            style: 'speech',
-          },
-        ],
-        chatMemberC: [
-          {
-            id: 'npc_c_1',
-            speaker: 'УЧАСТНИК ЧАТА',
-            text: 'Крутые рожки у твоей подруги!',
-            style: 'speech',
-          },
-        ],
-      },
+      chatHeaderName: 'Ayla',
+      chatHeaderStatus: 'online',
+      messages: [
+        {
+          sender: 'me',
+          time: '13:12',
+          text: 'приятно было познакомиться со всеми вами . Надеюсь ещё буду видеться с вами на след сходках',
+          reaction: '🎉',
+          delayBeforeMs: 650,
+        },
+        {
+          sender: 'me',
+          time: '13:12',
+          text: 'все было шикарно , спасибо за такой флуд',
+          delayBeforeMs: 1100,
+        },
+        {
+          sender: 'ayla',
+          time: '13:16',
+          voiceDuration: '0:04',
+          reaction: '💘',
+          delayBeforeMs: 1550,
+        },
+        {
+          sender: 'me',
+          time: '13:17',
+          replyTo: 'Энд ./  Voice Message',
+          text: 'хыыххы благодарю',
+          delayBeforeMs: 1200,
+        },
+        {
+          sender: 'me',
+          time: '13:17',
+          text: 'вы все очень красивые йоу , лучшая сходка в моей жизни',
+          reaction: '🎉',
+          delayBeforeMs: 1150,
+        },
+      ],
+      closingThought: [
+        {
+          id: 'nov2_t4',
+          speaker: 'THOUGHTS',
+          portraitKey: 'portrait_protagonist_ch01',
+          text: 'From that day on, we started talking every day.',
+          style: 'thought',
+        },
+      ],
+      dailyTalkCaption: 'FROM THAT DAY ON, WE TALKED EVERY DAY.',
+      endCardMain: 'TWO FLOORS UP',
+      endCardSub: 'END OF PHASE 01 — TO BE CONTINUED',
+      btnBackToRoom: 'BACK TO GROUP ROOM',
+      btnReplayAll: 'REPLAY ALL',
+      btnMainMenu: 'MAIN MENU',
     },
   },
 };
 
-let activeLocale: SupportedLocale = 'en';
+let activeLocale: SupportedLocale = 'ru';
 
 export function getLocale(): SupportedLocale {
   return activeLocale;

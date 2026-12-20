@@ -729,6 +729,24 @@ export const TILES = {
   GROUP_DOOR_OPEN: 78,
   WALL_POSTER_MUSIC: 79,
   NIGHT_SKY: 80,
+
+  // Row 5 (81..96): Protagonist's Home Bedroom
+  BED_WALL_TOP: 81,
+  BED_WALL_MID: 82,
+  BED_WALL_BOT: 83,
+  BED_WINDOW_NIGHT: 84,
+  BED_WINDOW_DAY: 85,
+  BED_FLOOR: 86,
+  BED_RUG: 87,
+  DESK_LEFT: 88,
+  DESK_MONITOR: 89,
+  DESK_RIGHT: 90,
+  BED_HEAD_L: 91,
+  BED_HEAD_R: 92,
+  BED_BODY_L: 93,
+  BED_BODY_R: 94,
+  NIGHTSTAND: 95,
+  WARDROBE_TOP: 96,
 };
 
 function drawTile(c, tileId, fn) {
@@ -1337,7 +1355,290 @@ function generateTileset() {
     c.px(x + 11, y + 9, '#ffdca6');
   });
 
+  // --- ROW 5: Protagonist's Home Bedroom ---
+  drawTile(c, TILES.BED_WALL_TOP, (x, y) => {
+    c.rect(x, y, 16, 16, '#171b29');
+    c.hline(x, y + 14, 16, '#2f3750');
+    c.hline(x, y + 15, 16, '#121521');
+  });
+
+  drawTile(c, TILES.BED_WALL_MID, (x, y) => {
+    c.rect(x, y, 16, 16, '#283147');
+    c.vline(x + 4, y, 16, '#232b3e');
+    c.vline(x + 12, y, 16, '#232b3e');
+    c.hline(x, y + 14, 16, '#3c4661');
+  });
+
+  drawTile(c, TILES.BED_WALL_BOT, (x, y) => {
+    c.rect(x, y, 16, 16, '#363d52');
+    c.hline(x, y, 16, '#4c5570');
+    c.hline(x, y + 13, 16, '#242938');
+    c.rect(x, y + 14, 16, 2, '#1d212e');
+  });
+
+  drawTile(c, TILES.BED_WINDOW_NIGHT, (x, y) => {
+    c.rect(x, y, 16, 16, '#283147');
+    c.rect(x + 2, y + 2, 12, 12, '#14192b');
+    c.rect(x + 3, y + 3, 10, 10, '#101d3b');
+    c.px(x + 5, y + 5, '#ffe7a8');
+    c.px(x + 10, y + 6, '#c2d8ff');
+    c.rect(x + 9, y + 4, 2, 2, '#f5ebd6'); // tiny crescent moon hint
+    c.vline(x + 8, y + 3, 10, '#2a334d');
+    c.hline(x + 3, y + 8, 10, '#2a334d');
+    c.rect(x + 1, y + 13, 14, 2, '#4c5570');
+  });
+
+  drawTile(c, TILES.BED_WINDOW_DAY, (x, y) => {
+    c.rect(x, y, 16, 16, '#283147');
+    c.rect(x + 2, y + 2, 12, 12, '#2a334d');
+    c.rect(x + 3, y + 3, 10, 10, '#6a8cb8');
+    c.rect(x + 3, y + 3, 10, 4, '#8db1db');
+    c.rect(x + 5, y + 5, 4, 2, '#e6eef7'); // cloud
+    c.vline(x + 8, y + 3, 10, '#3e4a6b');
+    c.hline(x + 3, y + 8, 10, '#3e4a6b');
+    c.rect(x + 1, y + 13, 14, 2, '#5c6682');
+  });
+
+  drawTile(c, TILES.BED_FLOOR, (x, y) => {
+    c.rect(x, y, 16, 16, '#47362b');
+    c.hline(x, y + 4, 16, '#3a2b22');
+    c.hline(x, y + 9, 16, '#3a2b22');
+    c.hline(x, y + 14, 16, '#3a2b22');
+    c.vline(x + 6, y, 4, '#3a2b22');
+    c.vline(x + 13, y + 5, 4, '#3a2b22');
+    c.vline(x + 3, y + 10, 4, '#3a2b22');
+  });
+
+  drawTile(c, TILES.BED_RUG, (x, y) => {
+    c.rect(x, y, 16, 16, '#27354a');
+    c.outlineRect(x + 1, y + 1, 14, 14, '#384b69');
+    c.px(x + 4, y + 4, '#50688c');
+    c.px(x + 11, y + 11, '#50688c');
+  });
+
+  drawTile(c, TILES.DESK_LEFT, (x, y) => {
+    c.rect(x, y, 16, 16, '#47362b');
+    c.rect(x + 2, y + 2, 14, 11, '#735038');
+    c.hline(x + 2, y + 2, 14, '#8f664a');
+    c.rect(x + 3, y + 13, 2, 3, '#452e1f');
+    // Lamp or notebook
+    c.rect(x + 5, y + 4, 6, 5, '#d9d2c5');
+    c.hline(x + 6, y + 6, 4, '#4c5570');
+  });
+
+  drawTile(c, TILES.DESK_MONITOR, (x, y) => {
+    c.rect(x, y, 16, 16, '#47362b');
+    c.rect(x, y + 2, 16, 11, '#735038');
+    c.hline(x, y + 2, 16, '#8f664a');
+    // Glowing monitor & keyboard
+    c.rect(x + 3, y + 1, 10, 6, '#151926');
+    c.rect(x + 4, y + 2, 8, 4, '#588cd4');
+    c.hline(x + 5, y + 3, 5, '#a8d1ff');
+    c.rect(x + 4, y + 9, 8, 2, '#222838');
+  });
+
+  drawTile(c, TILES.DESK_RIGHT, (x, y) => {
+    c.rect(x, y, 16, 16, '#47362b');
+    c.rect(x, y + 2, 14, 11, '#735038');
+    c.hline(x, y + 2, 14, '#8f664a');
+    c.rect(x + 11, y + 13, 2, 3, '#452e1f');
+    // Mug
+    c.rect(x + 4, y + 5, 4, 4, '#e8dfd0');
+    c.px(x + 8, y + 6, '#e8dfd0');
+  });
+
+  drawTile(c, TILES.BED_HEAD_L, (x, y) => {
+    c.rect(x, y, 16, 16, '#47362b');
+    c.rect(x + 2, y + 1, 14, 4, '#5e3d28');
+    c.rect(x + 2, y + 5, 14, 11, '#d9d5cc');
+    c.rect(x + 4, y + 6, 10, 6, '#f0ece1'); // pillow left
+  });
+
+  drawTile(c, TILES.BED_HEAD_R, (x, y) => {
+    c.rect(x, y, 16, 16, '#47362b');
+    c.rect(x, y + 1, 14, 4, '#5e3d28');
+    c.rect(x, y + 5, 14, 11, '#d9d5cc');
+    c.rect(x + 2, y + 6, 10, 6, '#f0ece1'); // pillow right
+  });
+
+  drawTile(c, TILES.BED_BODY_L, (x, y) => {
+    c.rect(x, y, 16, 16, '#47362b');
+    c.rect(x + 2, y, 14, 14, '#2f3d5e'); // dark navy blanket
+    c.hline(x + 2, y, 14, '#475b87');
+    c.hline(x + 2, y + 13, 14, '#1e273d');
+    c.rect(x + 2, y + 14, 14, 2, '#4a301f');
+  });
+
+  drawTile(c, TILES.BED_BODY_R, (x, y) => {
+    c.rect(x, y, 16, 16, '#47362b');
+    c.rect(x, y, 14, 14, '#2f3d5e');
+    c.hline(x, y, 14, '#475b87');
+    c.hline(x, y + 13, 14, '#1e273d');
+    c.rect(x, y + 14, 14, 2, '#4a301f');
+  });
+
+  drawTile(c, TILES.NIGHTSTAND, (x, y) => {
+    c.rect(x, y, 16, 16, '#47362b');
+    c.rect(x + 3, y + 4, 10, 10, '#63432e');
+    c.outlineRect(x + 3, y + 4, 10, 10, '#3b2619');
+    c.hline(x + 5, y + 9, 6, '#3b2619');
+    c.px(x + 8, y + 7, '#e2c799');
+    // Warm bedside lamp
+    c.rect(x + 5, y + 1, 6, 3, '#f2c777');
+    c.rect(x + 7, y + 4, 2, 2, '#222633');
+  });
+
+  drawTile(c, TILES.WARDROBE_TOP, (x, y) => {
+    c.rect(x, y, 16, 16, '#4d3527');
+    c.outlineRect(x + 1, y + 1, 14, 14, '#2e1e15');
+    c.vline(x + 8, y + 2, 12, '#2e1e15');
+    c.px(x + 6, y + 8, '#e2c799');
+    c.px(x + 10, y + 8, '#e2c799');
+  });
+
   c.save(path.join(ASSETS, 'tilesets', 'twofloorsup_tileset.png'));
+}
+
+// ============================================================================
+// 3B. PROTAGONIST LYING IN BED WITH PHONE (2 frames x 32x32 = 64x32)
+// ============================================================================
+function generateProtagonistInBed() {
+  const c = new PixelCanvas(64, 32);
+
+  for (let frame = 0; frame < 2; frame++) {
+    const ox = frame * 32;
+    // Bed frame + pillow + dark navy blanket
+    c.rect(ox + 2, 1, 28, 4, '#5e3d28');
+    c.rect(ox + 3, 5, 26, 24, '#38496e');
+    c.rect(ox + 4, 5, 24, 9, '#ebe6da'); // pillow
+    c.hline(ox + 4, 13, 24, '#c9c2b4');
+
+    // Protagonist head resting on pillow (fluffy dark hair + glasses!)
+    c.ellipse(ox + 16, 10, 6, 5, '#d9a480');
+    c.rect(ox + 10, 4, 12, 5, '#1b1d26');
+    c.px(ox + 12, 4, '#3b4054');
+    c.px(ox + 18, 4, '#3b4054');
+    // Glasses
+    c.outlineRect(ox + 11, 8, 4, 3, '#141620');
+    c.outlineRect(ox + 17, 8, 4, 3, '#141620');
+    c.hline(ox + 15, 9, 2, '#141620');
+    c.px(ox + 10, 9, '#3a72c8');
+    c.px(ox + 21, 9, '#3a72c8');
+    c.px(ox + 12, 9, '#b8dcff');
+    c.px(ox + 18, 9, '#b8dcff');
+    // Small warm smile
+    c.hline(ox + 15, 13, 2, '#a36b54');
+
+    // Blanket folded across chest
+    c.rect(ox + 3, 14, 26, 15, '#2b3959');
+    c.hline(ox + 3, 14, 26, '#4c6291');
+    c.hline(ox + 3, 15, 26, '#3c4f78');
+    c.hline(ox + 3, 28, 26, '#1a2338');
+    c.rect(ox + 2, 29, 28, 2, '#4a301f');
+
+    // Hands holding glowing smartphone above blanket
+    const handY = frame === 0 ? 17 : 16;
+    c.rect(ox + 11, handY + 2, 3, 3, '#d9a480');
+    c.rect(ox + 18, handY + 2, 3, 3, '#d9a480');
+    // Phone body + bright Telegram blue/white glow
+    c.rect(ox + 13, handY, 6, 8, '#12151f');
+    c.rect(ox + 14, handY + 1, 4, 6, frame === 0 ? '#7ec4ff' : '#a8dcff');
+    c.hline(ox + 14, handY + 2, 3, '#ffffff');
+  }
+
+  c.save(path.join(ASSETS, 'characters', 'protagonist', 'in_bed.png'));
+}
+
+// ============================================================================
+// 3C. CUTE 8-BIT PIXEL STICKER: "япи." white cat from August 7 Telegram screenshot (48x44)
+// ============================================================================
+function generateYapiSticker() {
+  const c = new PixelCanvas(48, 44);
+  c.rect(0, 0, 48, 44, '#f7f7f5');
+  c.outlineRect(0, 0, 48, 44, '#c7ccd9');
+
+  const ink = '#1a1b24';
+  const shade = '#b8bec9';
+
+  // Tiny "япи." handwritten pixel text at top right
+  // я
+  c.rect(25, 4, 3, 4, ink);
+  c.px(26, 5, '#f7f7f5');
+  c.px(25, 7, ink);
+  c.px(24, 8, ink);
+  c.px(27, 8, ink);
+  // п
+  c.vline(30, 4, 5, ink);
+  c.vline(33, 4, 5, ink);
+  c.hline(30, 4, 4, ink);
+  // и
+  c.vline(36, 4, 5, ink);
+  c.vline(39, 4, 5, ink);
+  c.px(37, 7, ink);
+  c.px(38, 6, ink);
+  // .
+  c.px(41, 8, ink);
+
+  // Cute round cat body & raised tail
+  c.ellipse(22, 31, 12, 8, '#ffffff');
+  c.rect(10, 29, 24, 10, '#ffffff');
+  // Tail curling up on the right
+  c.rect(32, 21, 5, 11, '#ffffff');
+  c.rect(35, 19, 5, 5, '#ffffff');
+  c.vline(37, 22, 9, ink);
+  c.hline(35, 19, 5, ink);
+  c.vline(39, 19, 5, ink);
+  c.px(34, 21, ink);
+  c.px(33, 22, ink);
+
+  // Cat head outline + ears
+  c.ellipse(20, 20, 11, 9, '#ffffff');
+  // Left ear
+  c.rect(10, 10, 5, 5, '#ffffff');
+  c.hline(10, 10, 4, ink);
+  c.vline(10, 10, 5, ink);
+  c.px(14, 11, ink);
+  c.rect(11, 12, 2, 2, shade);
+  // Right ear
+  c.rect(26, 11, 5, 5, '#ffffff');
+  c.hline(27, 11, 4, ink);
+  c.vline(30, 11, 5, ink);
+  c.px(26, 12, ink);
+  c.rect(28, 13, 2, 2, shade);
+
+  // Head contour lines
+  c.hline(14, 12, 13, ink);
+  c.vline(9, 15, 10, ink);
+  c.vline(31, 16, 8, ink);
+  c.hline(11, 27, 17, shade);
+  c.hline(12, 28, 14, shade);
+
+  // Big sparkling cute dark eyes!
+  c.rect(12, 18, 5, 5, ink);
+  c.rect(13, 19, 2, 2, '#ffffff');
+  c.px(15, 21, '#d8e4ff');
+
+  c.rect(22, 19, 5, 5, ink);
+  c.rect(23, 20, 2, 2, '#ffffff');
+  c.px(25, 22, '#d8e4ff');
+
+  // Tiny :3 cat smile
+  c.px(17, 23, ink);
+  c.px(18, 24, ink);
+  c.px(19, 23, ink);
+  c.px(20, 24, ink);
+  c.px(21, 23, ink);
+
+  // Little paws at bottom
+  c.vline(10, 29, 10, ink);
+  c.hline(10, 39, 7, ink);
+  c.vline(16, 35, 4, ink);
+  c.hline(18, 39, 6, ink);
+  c.vline(24, 34, 5, ink);
+  c.hline(25, 38, 10, ink);
+  c.vline(34, 30, 9, ink);
+
+  c.save(path.join(ASSETS, 'ui', 'yapi_sticker.png'));
 }
 
 // ============================================================================
@@ -1660,6 +1961,32 @@ function generateAudio() {
     }
     writeWav(path.join(ASSETS, 'audio', 'sfx_notice.wav'), s, sr);
   }
+
+  // SFX: Retro Telegram message send (crisp rising pop)
+  {
+    const len = Math.floor(sr * 0.085);
+    const s = new Float32Array(len);
+    for (let i = 0; i < len; i++) {
+      const t = i / len;
+      const f = 480 + t * 340;
+      const env = Math.exp(-t * 4.5);
+      s[i] = Math.sin(2 * Math.PI * f * (i / sr)) * env * 0.24;
+    }
+    writeWav(path.join(ASSETS, 'audio', 'sfx_msg_send.wav'), s, sr);
+  }
+
+  // SFX: Retro Telegram message receive (gentle 2-tone chime)
+  {
+    const len = Math.floor(sr * 0.16);
+    const s = new Float32Array(len);
+    for (let i = 0; i < len; i++) {
+      const t = i / sr;
+      const f = i < len * 0.45 ? 740 : 988;
+      const env = Math.exp(-t * 14);
+      s[i] = Math.sin(2 * Math.PI * f * t) * env * 0.22;
+    }
+    writeWav(path.join(ASSETS, 'audio', 'sfx_msg_recv.wav'), s, sr);
+  }
 }
 
 // ============================================================================
@@ -1845,8 +2172,10 @@ function main() {
   generatePortrait('characters/girlfriend/portrait_first_meeting.png', 'girlfriend');
   generatePortrait('characters/unay/portrait_first_meeting.png', 'unay');
 
-  // 6. Tileset
+  // 6. Tileset & Special Story Assets
   generateTileset();
+  generateProtagonistInBed();
+  generateYapiSticker();
 
   // 7. Audio
   generateAudio();

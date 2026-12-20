@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -18,21 +18,44 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div id="app">
-      <div id="game-container" aria-label="TWO FLOORS UP game viewport"></div>
+      <div id="game-container" aria-label="Игровой экран TWO FLOORS UP"></div>
+
+      <!-- Crisp retro 8-bit Telegram phone overlay -->
+      <div id="telegram-overlay" class="tg-overlay hidden" aria-live="polite">
+        <div class="tg-phone">
+          <div class="tg-header">
+            <span class="tg-back" aria-hidden="true">‹</span>
+            <img id="tg-avatar" class="tg-avatar" alt="Айла" />
+            <div class="tg-contact">
+              <div id="tg-name" class="tg-name">Айла</div>
+              <div id="tg-status" class="tg-status">в сети</div>
+            </div>
+            <span class="tg-badge">TG</span>
+          </div>
+          <div class="tg-date-row">
+            <span id="tg-date-pill" class="tg-date-pill">7 АВГУСТА 2025</span>
+          </div>
+          <div id="tg-feed" class="tg-feed"></div>
+          <div class="tg-input-bar">
+            <span class="tg-input-placeholder">Сообщение…</span>
+            <span class="tg-send-icon" aria-hidden="true">➤</span>
+          </div>
+        </div>
+      </div>
 
       <!-- Orientation hint for narrow portrait mobile viewports -->
       <div id="rotate-overlay" class="rotate-overlay hidden" role="dialog" aria-live="polite">
         <div class="rotate-card">
           <div class="rotate-icon" aria-hidden="true">⟳</div>
-          <p class="rotate-title">LANDSCAPE RECOMMENDED</p>
-          <p class="rotate-desc">Rotate your device for the best view of TWO FLOORS UP.</p>
-          <button id="rotate-dismiss" type="button" class="pixel-btn">PLAY ANYWAY</button>
+          <p class="rotate-title">ЛУЧШЕ В ГОРИЗОНТАЛЬНОМ РЕЖИМЕ</p>
+          <p class="rotate-desc">Поверни телефон горизонтально для лучшего вида TWO FLOORS UP.</p>
+          <button id="rotate-dismiss" type="button" class="pixel-btn">ИГРАТЬ ТАК</button>
         </div>
       </div>
 
@@ -44,14 +67,14 @@
           </div>
         </div>
         <div class="action-zone">
-          <button id="btn-pause" type="button" class="touch-btn touch-btn-small" aria-label="Pause">
+          <button id="btn-pause" type="button" class="touch-btn touch-btn-small" aria-label="Пауза">
             II
           </button>
           <button
             id="btn-interact"
             type="button"
             class="touch-btn touch-btn-primary"
-            aria-label="Interact"
+            aria-label="Действие"
           >
             E
           </button>

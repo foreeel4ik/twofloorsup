@@ -8,7 +8,9 @@ export type SfxKey =
   | 'sfx_door'
   | 'sfx_blip'
   | 'sfx_select'
-  | 'sfx_notice';
+  | 'sfx_notice'
+  | 'sfx_msg_send'
+  | 'sfx_msg_recv';
 
 const BGM_FILES: Record<BgmKey, string> = {
   bgm_menu: 'assets/audio/bgm_menu.wav',
@@ -24,6 +26,8 @@ const SFX_FILES: Record<SfxKey, string> = {
   sfx_blip: 'assets/audio/sfx_blip.wav',
   sfx_select: 'assets/audio/sfx_select.wav',
   sfx_notice: 'assets/audio/sfx_notice.wav',
+  sfx_msg_send: 'assets/audio/sfx_msg_send.wav',
+  sfx_msg_recv: 'assets/audio/sfx_msg_recv.wav',
 };
 
 class AudioSystemManager {

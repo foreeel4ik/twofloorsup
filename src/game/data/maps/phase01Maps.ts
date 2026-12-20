@@ -568,3 +568,107 @@ export function buildGroupRoomMap(): TiledCompatibleMap {
     objects,
   };
 }
+
+/**
+ * HOME BEDROOM — Used for August 7 Prologue (night) and November 2 Epilogue (daytime in bed)
+ */
+export function buildBedroomMap(mode: 'night' | 'day' = 'night'): TiledCompatibleMap {
+  const w = 24;
+  const h = 14;
+  const ground = createGrid(w, h, TILES.WALL_VOID);
+  const walls = createGrid(w, h, 0);
+  const decor = createGrid(w, h, 0);
+  const overlay = createGrid(w, h, 0);
+  const objects: TiledRectObject[] = [];
+
+  // Cozy bedroom wooden floor (x = 5..18, y = 4..11)
+  fillRect(ground, w, 5, 4, 14, 8, TILES.BED_FLOOR);
+  // Central bedroom rug
+  fillRect(ground, w, 9, 7, 6, 4, TILES.BED_RUG);
+
+  // Perimeter bedroom walls
+  fillRect(walls, w, 4, 1, 16, 1, TILES.BED_WALL_TOP);
+  fillRect(walls, w, 4, 2, 16, 1, TILES.BED_WALL_MID);
+  fillRect(walls, w, 4, 3, 16, 1, TILES.BED_WALL_BOT);
+
+  // Windows (night stars for Aug 7, bright daylight sky for Nov 2 at 1:12 PM!)
+  const winTile = mode === 'night' ? TILES.BED_WINDOW_NIGHT : TILES.BED_WINDOW_DAY;
+  setTile(walls, w, 10, 2, winTile);
+  setTile(walls, w, 11, 2, winTile);
+  setTile(walls, w, 7, 2, TILES.WALL_POSTER_MUSIC);
+  setTile(walls, w, 14, 2, TILES.POSTER_WALL);
+
+  // Side walls & bottom border
+  for (let y = 2; y <= 12; y++) {
+    setTile(walls, w, 4, y, TILES.BED_WALL_BOT);
+    setTile(walls, w, 19, y, TILES.BED_WALL_BOT);
+  }
+  fillRect(walls, w, 4, 12, 16, 1, TILES.BED_WALL_TOP);
+
+  // Desk with glowing computer monitor on left side (x = 6..8, y = 4)
+  setTile(decor, w, 6, 4, TILES.DESK_LEFT);
+  setTile(decor, w, 7, 4, TILES.DESK_MONITOR);
+  setTile(decor, w, 8, 4, TILES.DESK_RIGHT);
+  setTile(decor, w, 7, 5, TILES.CHAIR_WOOD);
+
+  // Bookshelf / Wardrobe & potted plant
+  setTile(walls, w, 17, 2, TILES.BOOKSHELF_TOP);
+  setTile(walls, w, 17, 3, TILES.BOOKSHELF_BOT);
+  setTile(decor, w, 5, 10, TILES.PLANT_POT);
+  setTile(decor, w, 18, 10, TILES.POUF_BLUE);
+
+  // Bed & Nightstand on right side (x = 14..15, y = 4..5, nightstand at x = 13, y = 4)
+  setTile(decor, w, 13, 4, TILES.NIGHTSTAND);
+  setTile(decor, w, 14, 4, TILES.BED_HEAD_L);
+  setTile(decor, w, 15, 4, TILES.BED_HEAD_R);
+  setTile(decor, w, 14, 5, TILES.BED_BODY_L);
+  setTile(decor, w, 15, 5, TILES.BED_BODY_R);
+
+  // Warm ambient lighting (desk glow + bedside lamp + daylight window beam on Nov 2)
+  objects.push(
+    {
+      id: 'desk_glow',
+      name: 'Monitor Glow',
+      type: 'light',
+      x: 7.5 * TILE_SIZE,
+      y: 4.5 * TILE_SIZE,
+      width: 16,
+      height: 16,
+      properties: { radius: 42, color: 0x6ea8ff, alpha: mode === 'night' ? 0.18 : 0.1 },
+    },
+    {
+      id: 'bedside_lamp',
+      name: 'Bedside Lamp',
+      type: 'light',
+      x: 13.5 * TILE_SIZE,
+      y: 4.5 * TILE_SIZE,
+      width: 16,
+      height: 16,
+      properties: { radius: 48, color: 0xffcf7a, alpha: mode === 'night' ? 0.2 : 0.15 },
+    }
+  );
+
+  if (mode === 'day') {
+    objects.push({
+      id: 'window_daylight',
+      name: 'Daylight Window',
+      type: 'light',
+      x: 11 * TILE_SIZE,
+      y: 5 * TILE_SIZE,
+      width: 16,
+      height: 16,
+      properties: { radius: 64, color: 0xd9ebff, alpha: 0.16 },
+    });
+  }
+
+  return {
+    name: `bedroom_${mode}`,
+    width: w,
+    height: h,
+    tilewidth: TILE_SIZE,
+    tileheight: TILE_SIZE,
+    layers: { ground, walls, decor, overlay },
+    objects,
+  };
+}
+

@@ -20,12 +20,13 @@ import { mobileControls } from '../../ui/MobileControls';
 
 interface InteractableTarget {
   id: string;
-  label: string;
+  label: () => string;
   x: number;
   y: number;
   radius: number;
   entity?: CharacterEntity;
-  lines: () => DialogueLine[];
+  onInteract?: () => void;
+  lines?: () => DialogueLine[];
 }
 
 export class FirstPlayableScene extends Phaser.Scene {
@@ -45,6 +46,16 @@ export class FirstPlayableScene extends Phaser.Scene {
   private pauseMenuIdx = 0;
   private pauseItems: Array<{ label: string; text: Phaser.GameObjects.Text; action: () => void }> =
     [];
+
+  private goHomeOverlay?: Phaser.GameObjects.Container;
+  private goHomeOpen = false;
+  private goHomeLockMs = 0;
+  private goHomeIdx = 0;
+  private goHomeButtons: Array<{ label: string; text: Phaser.GameObjects.Text; action: () => void }> =
+    [];
+
+  private talkedToAyla = false;
+  private transitioning = false;
 
   private cursors?: Phaser.Types.Input.Keyboard.CursorKeys;
   private keyW?: Phaser.Input.Keyboard.Key;
@@ -70,15 +81,15 @@ export class FirstPlayableScene extends Phaser.Scene {
     this.interactables = [];
     this.nearestTarget = null;
     this.paused = false;
+    this.goHomeOpen = false;
+    this.transitioning = false;
+    this.talkedToAyla = saveSystem.load().talkedTo.includes('ayla');
 
-    // Enable mobile virtual joystick + E / Pause buttons on touch/compact viewports
     mobileControls.setEnabled(true);
 
-    // Build Group Room with Arcade Physics colliders
     const roomMap = buildGroupRoomMap();
     this.mapBuilt = buildPhaserMap(this, roomMap, { withPhysicsColliders: true });
 
-    // Spawn player in the exact spot from the end of Scene 07
     this.player = new CharacterEntity({
       scene: this,
       characterId: 'protagonist',
@@ -92,8 +103,7 @@ export class FirstPlayableScene extends Phaser.Scene {
       this.physics.add.collider(this.player.sprite, this.mapBuilt.colliders);
     }
 
-    // Spawn key characters & group members in the room
-    const girlfriend = this.spawnNpc('girlfriend', 17.8, 6.0, 'down');
+    const ayla = this.spawnNpc('girlfriend', 17.8, 6.0, 'down');
     const unay = this.spawnNpc('unay', 4.5, 8.6, 'right');
     const npc1 = this.spawnNpc('npc_1', 6.4, 6.7, 'right');
     const npc2 = this.spawnNpc('npc_2', 8.0, 6.7, 'left');
@@ -102,7 +112,6 @@ export class FirstPlayableScene extends Phaser.Scene {
     const npc5 = this.spawnNpc('npc_5', 14.8, 6.2, 'right');
     const npc6 = this.spawnNpc('npc_6', 16.0, 10.6, 'up');
 
-    // Static collision circles/rects around NPCs so player doesn't overlap their feet
     const npcColliders = this.physics.add.staticGroup();
     for (const npc of this.npcs) {
       const box = this.add.rectangle(npc.sprite.x, npc.sprite.y - 3, 12, 8, 0x000000, 0);
@@ -111,20 +120,21 @@ export class FirstPlayableScene extends Phaser.Scene {
     }
     this.physics.add.collider(this.player.sprite, npcColliders);
 
-    // Register interactables (characters + room objects)
     this.interactables = [
       {
-        id: 'girlfriend',
-        label: '[E] TALK',
-        x: girlfriend.sprite.x,
-        y: girlfriend.sprite.y,
+        id: 'ayla',
+        label: () => getNarrative().playable.labels.ayla,
+        x: ayla.sprite.x,
+        y: ayla.sprite.y,
         radius: 30,
-        entity: girlfriend,
-        lines: () => getNarrative().playable.interactions.girlfriend,
+        entity: ayla,
+        onInteract: () => {
+          void this.handleAylaConversation(ayla);
+        },
       },
       {
         id: 'unay',
-        label: '[E] UNAY',
+        label: () => getNarrative().playable.labels.unay,
         x: unay.sprite.x,
         y: unay.sprite.y,
         radius: 28,
@@ -133,7 +143,7 @@ export class FirstPlayableScene extends Phaser.Scene {
       },
       {
         id: 'chat_member_a',
-        label: '[E] TALK',
+        label: () => getNarrative().playable.labels.talk,
         x: npc1.sprite.x,
         y: npc1.sprite.y,
         radius: 26,
@@ -142,7 +152,7 @@ export class FirstPlayableScene extends Phaser.Scene {
       },
       {
         id: 'chat_member_b',
-        label: '[E] TALK',
+        label: () => getNarrative().playable.labels.talk,
         x: npc3.sprite.x,
         y: npc3.sprite.y,
         radius: 26,
@@ -151,7 +161,7 @@ export class FirstPlayableScene extends Phaser.Scene {
       },
       {
         id: 'chat_member_c',
-        label: '[E] TALK',
+        label: () => getNarrative().playable.labels.talk,
         x: npc5.sprite.x,
         y: npc5.sprite.y,
         radius: 26,
@@ -160,7 +170,7 @@ export class FirstPlayableScene extends Phaser.Scene {
       },
       {
         id: 'board_games',
-        label: '[E] GAMES',
+        label: () => getNarrative().playable.labels.games,
         x: 11 * TILE_SIZE,
         y: 8.5 * TILE_SIZE,
         radius: 28,
@@ -168,7 +178,7 @@ export class FirstPlayableScene extends Phaser.Scene {
       },
       {
         id: 'tea_table',
-        label: '[E] TEA',
+        label: () => getNarrative().playable.labels.tea,
         x: 6.5 * TILE_SIZE,
         y: 5.0 * TILE_SIZE,
         radius: 26,
@@ -176,15 +186,23 @@ export class FirstPlayableScene extends Phaser.Scene {
       },
       {
         id: 'doorway',
-        label: '[E] HALLWAY',
+        label: () =>
+          this.talkedToAyla
+            ? getNarrative().playable.labels.goHomeDoor
+            : getNarrative().playable.labels.doorway,
         x: 1.8 * TILE_SIZE,
         y: 11.4 * TILE_SIZE,
-        radius: 24,
-        lines: () => getNarrative().playable.interactions.doorway,
+        radius: 26,
+        onInteract: () => {
+          if (this.talkedToAyla) {
+            this.goHomeToNov2();
+          } else {
+            this.playSimpleDialogue(getNarrative().playable.interactions.doorway);
+          }
+        },
       },
     ];
 
-    // Keep unused NPC refs happy while giving gentle ambient idle variation
     [npc2, npc4, npc6].forEach((npc, idx) => {
       this.time.addEvent({
         delay: 2600 + idx * 500,
@@ -197,64 +215,69 @@ export class FirstPlayableScene extends Phaser.Scene {
       });
     });
 
-    // Camera setup
     const cam = this.cameras.main;
     cam.setBounds(0, 0, this.mapBuilt.worldWidth, this.mapBuilt.worldHeight);
     cam.startFollow(this.player.sprite, true, 0.12, 0.12);
 
-    // Floating interaction prompt above nearest target
     this.promptText = this.add
       .text(0, 0, nar.ui.interactPrompt, {
-        fontFamily: FONT_FAMILY,
-        fontSize: '6px',
+        fontFamily: PIXEL_FONT_SMALL,
+        fontSize: '7px',
+        fontStyle: 'bold',
         color: '#f2b866',
+        resolution: 4,
+        padding: { top: 2, bottom: 2 },
       })
       .setOrigin(0.5);
     this.promptBg = this.add
-      .rectangle(0, 0, this.promptText.width + 10, 12, 0x0f1422, 0.92)
-      .setStrokeStyle(1, 0xe2c799, 0.9);
+      .rectangle(0, 0, this.promptText.width + 12, 14, 0x0f1422, 0.94)
+      .setStrokeStyle(1, 0xe2c799, 0.92);
     this.promptContainer = this.add
       .container(0, 0, [this.promptBg, this.promptText])
       .setDepth(6000)
       .setVisible(false);
 
-    // HUD top-left chapter banner & bottom subtle controls bar
-    this.add
-      .rectangle(8, 12, 174, 14, 0x0d1220, 0.78)
-      .setOrigin(0, 0.5)
-      .setStrokeStyle(1, 0xe2c799, 0.55)
-      .setScrollFactor(0)
-      .setDepth(7000);
-    this.add
+    // Top-left chapter banner (crisp Russian)
+    const bannerTxt = this.add
       .text(14, 12, nar.ui.chapterBanner, {
         fontFamily: PIXEL_FONT_SMALL,
         fontSize: '7px',
+        fontStyle: 'bold',
         color: '#f2b866',
+        resolution: 4,
+        padding: { top: 2, bottom: 2 },
       })
       .setOrigin(0, 0.5)
       .setScrollFactor(0)
       .setDepth(7001);
+    this.add
+      .rectangle(8, 12, bannerTxt.width + 14, 15, 0x0d1220, 0.86)
+      .setOrigin(0, 0.5)
+      .setStrokeStyle(1, 0xe2c799, 0.65)
+      .setScrollFactor(0)
+      .setDepth(7000);
 
     const controlsText = mobileControls.isTouchDevice()
       ? nar.ui.controlsHintMobile
       : nar.ui.controlsHintDesktop;
     this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT - 8, controlsText, {
+      .text(GAME_WIDTH / 2, GAME_HEIGHT - 9, controlsText, {
         fontFamily: PIXEL_FONT_SMALL,
         fontSize: '6px',
-        color: '#a3acc7',
-        backgroundColor: '#0b0e18aa',
-        padding: { x: 6, y: 2 },
+        fontStyle: 'bold',
+        color: '#c8d0e6',
+        backgroundColor: '#0b0e18d4',
+        padding: { x: 6, y: 3 },
+        resolution: 4,
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
       .setDepth(7000);
 
-    // Dialogue & Pause Menu
     this.dialogue = new DialogueSystem(this);
     this.buildPauseOverlay();
+    this.buildGoHomeOverlay();
 
-    // Keyboard bindings
     if (this.input.keyboard) {
       this.cursors = this.input.keyboard.createCursorKeys();
       this.keyW = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.W);
@@ -267,14 +290,12 @@ export class FirstPlayableScene extends Phaser.Scene {
       this.keyEnter = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER);
     }
 
-    // Tap anywhere on canvas to advance active dialogue
     this.input.on('pointerdown', () => {
       if (this.dialogue.isActive()) {
         this.dialogue.handleAdvanceInput();
       }
     });
 
-    // Cozy room BGM
     audioSystem.playBgm('bgm_anticafe', 1000, 0.38);
     cam.fadeIn(650, 9, 11, 18);
 
@@ -303,9 +324,21 @@ export class FirstPlayableScene extends Phaser.Scene {
   }
 
   public update(_time: number, delta: number): void {
+    if (this.transitioning) return;
+
     const virtualInput = mobileControls.consumeState();
 
-    // Pause toggle
+    // Go-home prompt overlay navigation
+    if (this.goHomeOpen) {
+      this.stopPlayerVelocity();
+      if (this.goHomeLockMs > 0) {
+        this.goHomeLockMs = Math.max(0, this.goHomeLockMs - delta);
+        return;
+      }
+      this.updateGoHomeInput();
+      return;
+    }
+
     const escJust = this.keyEsc ? Phaser.Input.Keyboard.JustDown(this.keyEsc) : false;
     if ((escJust || virtualInput.pausePressed) && !this.dialogue.isActive()) {
       this.setPaused(!this.paused);
@@ -323,7 +356,6 @@ export class FirstPlayableScene extends Phaser.Scene {
       (this.keyEnter ? Phaser.Input.Keyboard.JustDown(this.keyEnter) : false) ||
       virtualInput.interactPressed;
 
-    // Active dialogue blocks movement and consumes interact press
     if (this.dialogue.isActive()) {
       this.stopPlayerVelocity();
       if (interactJust) {
@@ -332,7 +364,6 @@ export class FirstPlayableScene extends Phaser.Scene {
       return;
     }
 
-    // Movement input (Desktop WASD / Arrows + Mobile Virtual Joystick)
     let vx = 0;
     let vy = 0;
     if (this.cursors?.left.isDown || this.keyA?.isDown) vx -= 1;
@@ -346,7 +377,7 @@ export class FirstPlayableScene extends Phaser.Scene {
     }
 
     const body = this.player.sprite.body as Phaser.Physics.Arcade.Body;
-    const speed = 72;
+    const speed = 74;
 
     if (Math.abs(vx) > 0.05 || Math.abs(vy) > 0.05) {
       const mag = Math.hypot(vx, vy);
@@ -407,12 +438,69 @@ export class FirstPlayableScene extends Phaser.Scene {
     this.nearestTarget = best;
 
     if (best) {
-      this.promptText.setText(best.label);
-      this.promptBg.setSize(this.promptText.width + 10, 12);
+      this.promptText.setText(best.label());
+      this.promptBg.setSize(this.promptText.width + 12, 14);
       this.promptContainer.setPosition(Math.round(best.x), Math.round(best.y - 34));
       this.promptContainer.setVisible(true);
     } else {
       this.promptContainer.setVisible(false);
+    }
+  }
+
+  private faceEachOther(targetEntity: CharacterEntity): void {
+    const dx = this.player.sprite.x - targetEntity.sprite.x;
+    const dy = this.player.sprite.y - targetEntity.sprite.y;
+    const npcDir: Direction =
+      Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : dy >= 0 ? 'down' : 'up';
+    const playerDir: Direction =
+      npcDir === 'left'
+        ? 'right'
+        : npcDir === 'right'
+          ? 'left'
+          : npcDir === 'up'
+            ? 'down'
+            : 'up';
+    targetEntity.playIdle(npcDir);
+    this.player.playIdle(playerDir);
+  }
+
+  private playSimpleDialogue(lines: DialogueLine[]): void {
+    void this.dialogue
+      .playLines(lines, {
+        allowManualAdvance: true,
+        charDelayMs: 22,
+      })
+      .finally(() => {
+        this.interactCooldownMs = 280;
+      });
+  }
+
+  private async handleAylaConversation(ayla: CharacterEntity): Promise<void> {
+    this.faceEachOther(ayla);
+    const nar = getNarrative();
+
+    if (!this.talkedToAyla) {
+      await this.dialogue.playLines(nar.playable.interactions.girlfriend, {
+        allowManualAdvance: true,
+        charDelayMs: 22,
+      });
+      this.talkedToAyla = true;
+      saveSystem.recordInteraction('ayla');
+
+      await this.dialogue.playLines(nar.playable.interactions.afterAylaThought, {
+        allowManualAdvance: true,
+        charDelayMs: 22,
+      });
+
+      this.interactCooldownMs = 280;
+      this.openGoHomeOverlay();
+    } else {
+      await this.dialogue.playLines(nar.playable.interactions.girlfriendRepeat, {
+        allowManualAdvance: true,
+        charDelayMs: 22,
+      });
+      this.interactCooldownMs = 280;
+      this.openGoHomeOverlay();
     }
   }
 
@@ -422,32 +510,148 @@ export class FirstPlayableScene extends Phaser.Scene {
     audioSystem.playSfx('sfx_select', 1.1, 0.45);
     saveSystem.recordInteraction(target.id);
 
-    // Face each other naturally when talking to a character
-    if (target.entity) {
-      const dx = this.player.sprite.x - target.entity.sprite.x;
-      const dy = this.player.sprite.y - target.entity.sprite.y;
-      const npcDir: Direction =
-        Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : dy >= 0 ? 'down' : 'up';
-      const playerDir: Direction =
-        npcDir === 'left'
-          ? 'right'
-          : npcDir === 'right'
-            ? 'left'
-            : npcDir === 'up'
-              ? 'down'
-              : 'up';
-      target.entity.playIdle(npcDir);
-      this.player.playIdle(playerDir);
+    if (target.onInteract) {
+      target.onInteract();
+      return;
     }
 
-    void this.dialogue
-      .playLines(target.lines(), {
-        allowManualAdvance: true,
-        charDelayMs: 24,
+    if (target.entity) {
+      this.faceEachOther(target.entity);
+    }
+
+    if (target.lines) {
+      this.playSimpleDialogue(target.lines());
+    }
+  }
+
+  private goHomeToNov2(): void {
+    if (this.transitioning) return;
+    this.transitioning = true;
+    this.goHomeOpen = false;
+    this.goHomeOverlay?.setVisible(false);
+    this.paused = false;
+    this.pauseOverlay?.setVisible(false);
+    mobileControls.setEnabled(false);
+
+    audioSystem.playSfx('sfx_door');
+    this.cameras.main.fadeOut(650, 9, 11, 18);
+    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+      this.scene.start(SCENE_KEYS.HOME_AFTER_MEETUP);
+    });
+  }
+
+  private buildGoHomeOverlay(): void {
+    const nar = getNarrative();
+    const dim = this.add.rectangle(
+      GAME_WIDTH / 2,
+      GAME_HEIGHT / 2,
+      GAME_WIDTH,
+      GAME_HEIGHT,
+      0x070912,
+      0.66
+    );
+    const panel = this.add
+      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, 246, 94, 0x101526, 0.96)
+      .setStrokeStyle(2, 0xe2c799, 0.92);
+    const title = this.add
+      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 26, nar.ui.goHomePromptTitle, {
+        fontFamily: PIXEL_FONT_SMALL,
+        fontSize: '8px',
+        fontStyle: 'bold',
+        color: '#f2b866',
+        align: 'center',
+        wordWrap: { width: 224 },
+        resolution: 4,
+        padding: { top: 2, bottom: 2 },
       })
-      .finally(() => {
-        this.interactCooldownMs = 260;
+      .setOrigin(0.5);
+
+    const defs = [
+      { label: nar.ui.goHomeChoiceYes, action: () => this.goHomeToNov2() },
+      {
+        label: nar.ui.goHomeChoiceStay,
+        action: () => {
+          this.goHomeOpen = false;
+          this.goHomeOverlay?.setVisible(false);
+          this.interactCooldownMs = 300;
+        },
+      },
+    ];
+
+    const children: Phaser.GameObjects.GameObject[] = [dim, panel, title];
+    this.goHomeButtons = [];
+
+    defs.forEach((d, idx) => {
+      const y = GAME_HEIGHT / 2 + 4 + idx * 22;
+      const text = this.add
+        .text(GAME_WIDTH / 2, y, d.label, {
+          fontFamily: FONT_FAMILY,
+          fontSize: '7px',
+          color: '#d8def0',
+          resolution: 3,
+        })
+        .setOrigin(0.5)
+        .setInteractive({ useHandCursor: true });
+
+      text.on('pointerover', () => {
+        this.goHomeIdx = idx;
+        this.refreshGoHomeSelection();
       });
+      text.on('pointerdown', () => {
+        audioSystem.playSfx('sfx_select');
+        d.action();
+      });
+
+      this.goHomeButtons.push({ label: d.label, text, action: d.action });
+      children.push(text);
+    });
+
+    this.goHomeOverlay = this.add
+      .container(0, 0, children)
+      .setScrollFactor(0)
+      .setDepth(9250)
+      .setVisible(false);
+  }
+
+  private openGoHomeOverlay(): void {
+    this.goHomeOpen = true;
+    this.goHomeLockMs = 340;
+    this.goHomeIdx = 0;
+    this.refreshGoHomeSelection();
+    this.goHomeOverlay?.setVisible(true);
+  }
+
+  private refreshGoHomeSelection(): void {
+    this.goHomeButtons.forEach((b, idx) => {
+      b.text.setColor(idx === this.goHomeIdx ? '#f2b866' : '#cfd6ea');
+      b.text.setText(idx === this.goHomeIdx ? `▶ ${b.label}` : b.label);
+    });
+  }
+
+  private updateGoHomeInput(): void {
+    const up =
+      (this.cursors?.up ? Phaser.Input.Keyboard.JustDown(this.cursors.up) : false) ||
+      (this.keyW ? Phaser.Input.Keyboard.JustDown(this.keyW) : false);
+    const down =
+      (this.cursors?.down ? Phaser.Input.Keyboard.JustDown(this.cursors.down) : false) ||
+      (this.keyS ? Phaser.Input.Keyboard.JustDown(this.keyS) : false);
+    const confirm =
+      (this.keyEnter ? Phaser.Input.Keyboard.JustDown(this.keyEnter) : false) ||
+      (this.keySpace ? Phaser.Input.Keyboard.JustDown(this.keySpace) : false) ||
+      (this.keyE ? Phaser.Input.Keyboard.JustDown(this.keyE) : false);
+    const esc = this.keyEsc ? Phaser.Input.Keyboard.JustDown(this.keyEsc) : false;
+
+    if (up || down) {
+      this.goHomeIdx = (this.goHomeIdx + 1) % this.goHomeButtons.length;
+      audioSystem.playSfx('sfx_blip', 1.1, 0.4);
+      this.refreshGoHomeSelection();
+    } else if (confirm) {
+      audioSystem.playSfx('sfx_select');
+      this.goHomeButtons[this.goHomeIdx]?.action();
+    } else if (esc) {
+      this.goHomeOpen = false;
+      this.goHomeOverlay?.setVisible(false);
+    }
   }
 
   private buildPauseOverlay(): void {
@@ -461,13 +665,14 @@ export class FirstPlayableScene extends Phaser.Scene {
       0.72
     );
     const panel = this.add
-      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, 184, 120, 0x101526, 0.96)
+      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, 224, 140, 0x101526, 0.96)
       .setStrokeStyle(2, 0xe2c799, 0.9);
     const heading = this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 42, nar.ui.pausedTitle, {
+      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 52, nar.ui.pausedTitle, {
         fontFamily: FONT_FAMILY,
-        fontSize: '10px',
+        fontSize: '9px',
         color: '#f2b866',
+        resolution: 3,
       })
       .setOrigin(0.5);
 
@@ -475,6 +680,10 @@ export class FirstPlayableScene extends Phaser.Scene {
       {
         label: nar.ui.resume,
         action: () => this.setPaused(false),
+      },
+      {
+        label: nar.ui.goHomeNow,
+        action: () => this.goHomeToNov2(),
       },
       {
         label: nar.ui.replayIntro,
@@ -488,7 +697,7 @@ export class FirstPlayableScene extends Phaser.Scene {
         label: audioSystem.isMuted() ? nar.ui.menuSoundOff : nar.ui.menuSoundOn,
         action: () => {
           const muted = audioSystem.toggleMute();
-          const audioRow = this.pauseItems[2];
+          const audioRow = this.pauseItems[3];
           if (audioRow) {
             audioRow.label = muted ? nar.ui.menuSoundOff : nar.ui.menuSoundOn;
             audioRow.text.setText(audioRow.label);
@@ -509,12 +718,13 @@ export class FirstPlayableScene extends Phaser.Scene {
     this.pauseItems = [];
 
     defs.forEach((d, idx) => {
-      const y = GAME_HEIGHT / 2 - 14 + idx * 19;
+      const y = GAME_HEIGHT / 2 - 26 + idx * 19;
       const text = this.add
         .text(GAME_WIDTH / 2, y, d.label, {
           fontFamily: FONT_FAMILY,
           fontSize: '7px',
           color: '#d8def0',
+          resolution: 3,
         })
         .setOrigin(0.5)
         .setInteractive({ useHandCursor: true });

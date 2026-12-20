@@ -128,21 +128,22 @@ export class CinematicDirector {
     });
   }
 
-  public showBanner(text: string, durationMs = 2000, y = 22): void {
+  public showBanner(text: string, durationMs = 2000, y = 24): void {
     if (this.cancelled) return;
     const label = this.scene.add
       .text(GAME_WIDTH / 2, y, text, {
         fontFamily: FONT_FAMILY,
         fontSize: '7px',
         color: '#f2b866',
+        resolution: 3,
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
       .setDepth(8500);
 
     const bg = this.scene.add
-      .rectangle(GAME_WIDTH / 2, y, label.width + 18, 16, 0x0b0e18, 0.78)
-      .setStrokeStyle(1, 0xe2c799, 0.65)
+      .rectangle(GAME_WIDTH / 2, y, label.width + 20, 17, 0x0b0e18, 0.84)
+      .setStrokeStyle(1, 0xe2c799, 0.72)
       .setScrollFactor(0)
       .setDepth(8499);
 
@@ -171,7 +172,12 @@ export class CinematicDirector {
     });
   }
 
-  public async showTitleCard(mainText: string, subText: string, holdMs = 2600): Promise<void> {
+  public async showTitleCard(
+    mainText: string,
+    subText: string,
+    holdMs = 2400,
+    mainSize = '15px'
+  ): Promise<void> {
     this.assertActive();
 
     const backdrop = this.scene.add
@@ -183,9 +189,10 @@ export class CinematicDirector {
     const main = this.scene.add
       .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 12, mainText, {
         fontFamily: FONT_FAMILY,
-        fontSize: '16px',
+        fontSize: mainSize,
         color: '#f4eee1',
-        letterSpacing: 2,
+        resolution: 3,
+        align: 'center',
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
@@ -193,39 +200,40 @@ export class CinematicDirector {
       .setAlpha(0);
 
     const rule = this.scene.add
-      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 4, 132, 1, 0xf2b866, 0.85)
+      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 5, 148, 1, 0xf2b866, 0.85)
       .setScrollFactor(0)
       .setDepth(9502)
       .setAlpha(0);
 
     const sub = this.scene.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 16, subText, {
+      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 18, subText, {
         fontFamily: FONT_FAMILY,
-        fontSize: '8px',
+        fontSize: '7px',
         color: '#f2b866',
-        letterSpacing: 3,
+        resolution: 3,
+        align: 'center',
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
       .setDepth(9502)
       .setAlpha(0);
 
-    this.scene.tweens.add({ targets: backdrop, alpha: 1, duration: 750 });
+    this.scene.tweens.add({ targets: backdrop, alpha: 1, duration: 700 });
+    await this.wait(480);
+    this.scene.tweens.add({ targets: main, alpha: 1, duration: 800 });
     await this.wait(500);
-    this.scene.tweens.add({ targets: main, alpha: 1, duration: 850 });
-    await this.wait(550);
-    this.scene.tweens.add({ targets: [rule, sub], alpha: 1, duration: 750 });
+    this.scene.tweens.add({ targets: [rule, sub], alpha: 1, duration: 700 });
     await this.wait(holdMs);
 
     this.scene.tweens.add({
       targets: [main, rule, sub],
       alpha: 0,
-      duration: 700,
+      duration: 650,
     });
-    await this.wait(750);
-    backdrop.destroy();
-    main.destroy();
-    rule.destroy();
-    sub.destroy();
+    await this.wait(700);
+    if (backdrop.active) backdrop.destroy();
+    if (main.active) main.destroy();
+    if (rule.active) rule.destroy();
+    if (sub.active) sub.destroy();
   }
 }

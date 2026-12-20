@@ -41,18 +41,15 @@ export class MainMenuScene extends Phaser.Scene {
     const nar = getNarrative();
     this.cameras.main.setBackgroundColor(PALETTE.darkBackdrop);
 
-    // Live evening street backdrop (framed on the cozy building & glowing streetlamps!)
     const street = buildStreetMap();
     this.backdropMap = buildPhaserMap(this, street);
     this.cameras.main.centerOn(13 * 16, 8.5 * 16);
 
-    // Soft dark evening vignette so menu typography reads clearly
     this.add
       .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x090b14, 0.58)
       .setScrollFactor(0)
       .setDepth(7000);
 
-    // Gentle drifting ambient evening light motes
     for (let i = 0; i < 14; i++) {
       const mote = this.add
         .rectangle(
@@ -76,14 +73,13 @@ export class MainMenuScene extends Phaser.Scene {
       });
     }
 
-    // Title plaque
-    const titleY = 56;
+    const titleY = 48;
     const titleShadow = this.add
       .text(GAME_WIDTH / 2 + 1, titleY + 1, nar.ui.gameTitle, {
         fontFamily: FONT_FAMILY,
-        fontSize: '18px',
+        fontSize: '17px',
         color: '#090b12',
-        letterSpacing: 2,
+        resolution: 3,
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
@@ -92,9 +88,9 @@ export class MainMenuScene extends Phaser.Scene {
     const title = this.add
       .text(GAME_WIDTH / 2, titleY, nar.ui.gameTitle, {
         fontFamily: FONT_FAMILY,
-        fontSize: '18px',
+        fontSize: '17px',
         color: '#f4eee1',
-        letterSpacing: 2,
+        resolution: 3,
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
@@ -110,21 +106,23 @@ export class MainMenuScene extends Phaser.Scene {
     });
 
     this.add
-      .rectangle(GAME_WIDTH / 2, titleY + 17, 174, 1, 0xf2b866, 0.85)
+      .rectangle(GAME_WIDTH / 2, titleY + 17, 196, 1, 0xf2b866, 0.85)
       .setScrollFactor(0)
       .setDepth(7501);
 
     this.add
-      .text(GAME_WIDTH / 2, titleY + 26, nar.ui.phaseSubtitle, {
+      .text(GAME_WIDTH / 2, titleY + 29, nar.ui.phaseSubtitle, {
         fontFamily: PIXEL_FONT_SMALL,
         fontSize: '8px',
+        fontStyle: 'bold',
         color: '#e2c799',
+        resolution: 4,
+        padding: { top: 2, bottom: 2 },
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
       .setDepth(7501);
 
-    // Build menu options depending on whether intro has been completed
     const hasCompleted = saveSystem.hasCompletedIntro();
     if (hasCompleted) {
       this.entries.push({
@@ -137,6 +135,13 @@ export class MainMenuScene extends Phaser.Scene {
         label: nar.ui.menuReplayIntro,
         action: () => this.launchScene(SCENE_KEYS.FIRST_MEETING),
       });
+      if (saveSystem.hasCompletedEpilogue()) {
+        this.entries.push({
+          id: 'nov2',
+          label: nar.ui.menuPlayNov2,
+          action: () => this.launchScene(SCENE_KEYS.HOME_AFTER_MEETUP),
+        });
+      }
     } else {
       this.entries.push({
         id: 'begin',
@@ -162,23 +167,24 @@ export class MainMenuScene extends Phaser.Scene {
       },
     });
 
-    // Menu panel frame
-    const panelH = this.entries.length * 22 + 18;
-    const panelY = 128 + Math.round((this.entries.length - 2) * 8);
+    const rowGap = 20;
+    const panelH = this.entries.length * rowGap + 18;
+    const panelY = 134;
     this.add
-      .rectangle(GAME_WIDTH / 2, panelY, 172, panelH, 0x0d1220, 0.86)
-      .setStrokeStyle(1, 0xe2c799, 0.8)
+      .rectangle(GAME_WIDTH / 2, panelY, 224, panelH, 0x0d1220, 0.88)
+      .setStrokeStyle(1, 0xe2c799, 0.84)
       .setScrollFactor(0)
       .setDepth(7490);
 
     const startY = panelY - panelH / 2 + 18;
     this.entries.forEach((entry, idx) => {
-      const y = startY + idx * 22;
+      const y = startY + idx * rowGap;
       const txt = this.add
         .text(GAME_WIDTH / 2, y, entry.label, {
           fontFamily: FONT_FAMILY,
-          fontSize: '8px',
+          fontSize: '7px',
           color: '#cfd6ea',
+          resolution: 3,
         })
         .setOrigin(0.5)
         .setScrollFactor(0)
@@ -200,10 +206,11 @@ export class MainMenuScene extends Phaser.Scene {
     });
 
     this.cursorObj = this.add
-      .text(GAME_WIDTH / 2 - 70, startY, '▶', {
+      .text(GAME_WIDTH / 2 - 80, startY, '▶', {
         fontFamily: FONT_FAMILY,
         fontSize: '7px',
         color: '#f2b866',
+        resolution: 3,
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
@@ -211,18 +218,19 @@ export class MainMenuScene extends Phaser.Scene {
 
     this.refreshSelection();
 
-    // Footer hint
     this.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT - 12, '↑/↓ SELECT   ENTER / TAP START', {
+      .text(GAME_WIDTH / 2, GAME_HEIGHT - 13, nar.ui.menuFooterHint, {
         fontFamily: PIXEL_FONT_SMALL,
         fontSize: '7px',
-        color: '#8f99b5',
+        fontStyle: 'bold',
+        color: '#a3adc9',
+        resolution: 4,
+        padding: { top: 2, bottom: 2 },
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
       .setDepth(7500);
 
-    // Keyboard navigation
     this.input.keyboard?.on('keydown-UP', () => this.moveCursor(-1));
     this.input.keyboard?.on('keydown-W', () => this.moveCursor(-1));
     this.input.keyboard?.on('keydown-DOWN', () => this.moveCursor(1));
@@ -230,7 +238,6 @@ export class MainMenuScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-ENTER', () => this.triggerSelected());
     this.input.keyboard?.on('keydown-SPACE', () => this.triggerSelected());
 
-    // Start menu music on first user gesture (or immediately if unlocked)
     this.input.once('pointerdown', () => this.unlockAudio());
     this.input.keyboard?.once('keydown', () => this.unlockAudio());
     audioSystem.playBgm('bgm_menu', 900);
@@ -262,7 +269,7 @@ export class MainMenuScene extends Phaser.Scene {
       entry.textObj?.setColor(isSelected ? '#f2b866' : '#cfd6ea');
       if (isSelected && this.cursorObj && entry.textObj) {
         this.cursorObj.setPosition(
-          Math.round(entry.textObj.x - entry.textObj.width / 2 - 12),
+          Math.round(entry.textObj.x - entry.textObj.width / 2 - 11),
           entry.textObj.y
         );
       }

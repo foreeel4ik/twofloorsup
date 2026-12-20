@@ -3,6 +3,7 @@ import type { SupportedLocale } from '../data/narrative';
 export interface SaveData {
   version: number;
   introCompleted: boolean;
+  epilogueCompleted: boolean;
   activeChapter: string;
   lastScene: string;
   locale: SupportedLocale;
@@ -11,14 +12,15 @@ export interface SaveData {
   updatedAt: number;
 }
 
-const STORAGE_KEY = 'two_floors_up_save_v1';
+const STORAGE_KEY = 'two_floors_up_save_v2';
 
 const DEFAULT_SAVE: SaveData = {
-  version: 1,
+  version: 2,
   introCompleted: false,
+  epilogueCompleted: false,
   activeChapter: 'chapter_01',
   lastScene: 'FirstMeetingScene',
-  locale: 'en',
+  locale: 'ru',
   muted: false,
   talkedTo: [],
   updatedAt: Date.now(),
@@ -39,6 +41,7 @@ class SaveSystemManager {
       this.cache = {
         ...DEFAULT_SAVE,
         ...parsed,
+        locale: parsed.locale ?? 'ru',
         talkedTo: Array.isArray(parsed.talkedTo) ? parsed.talkedTo : [],
       };
       return this.cache;
@@ -70,6 +73,12 @@ class SaveSystemManager {
     });
   }
 
+  public markEpilogueCompleted(): void {
+    this.save({
+      epilogueCompleted: true,
+    });
+  }
+
   public recordInteraction(id: string): void {
     const current = this.load();
     if (!current.talkedTo.includes(id)) {
@@ -81,10 +90,15 @@ class SaveSystemManager {
     return this.load().introCompleted;
   }
 
+  public hasCompletedEpilogue(): boolean {
+    return this.load().epilogueCompleted;
+  }
+
   public resetStoryProgress(): void {
     const current = this.load();
     this.save({
       introCompleted: false,
+      epilogueCompleted: false,
       activeChapter: 'chapter_01',
       lastScene: 'FirstMeetingScene',
       talkedTo: [],

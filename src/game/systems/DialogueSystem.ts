@@ -69,13 +69,18 @@ export class DialogueSystem {
         fontFamily: FONT_FAMILY,
         fontSize: '7px',
         color: '#f2b866',
+        resolution: 4,
+        padding: { top: 2, bottom: 2 },
       })
       .setOrigin(0, 0.5);
 
-    this.bodyText = scene.add.text(28 - cx, boxRelY - 20, '', {
+    this.bodyText = scene.add.text(28 - cx, boxRelY - 22, '', {
       fontFamily: PIXEL_FONT_SMALL,
-      fontSize: '10px',
+      fontSize: '9px',
+      fontStyle: 'bold',
       color: '#f4eee1',
+      resolution: 4,
+      padding: { top: 2, bottom: 2, left: 1, right: 1 },
       wordWrap: { width: boxW - 24 },
       lineSpacing: 3,
     });
@@ -85,6 +90,7 @@ export class DialogueSystem {
         fontFamily: FONT_FAMILY,
         fontSize: '7px',
         color: '#f2b866',
+        resolution: 4,
       })
       .setOrigin(0.5);
 

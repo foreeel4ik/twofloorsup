@@ -172,6 +172,7 @@ export class CharacterEntity {
         fontFamily: FONT_FAMILY,
         fontSize: '7px',
         color: '#f4eee1',
+        resolution: 3,
       })
       .setOrigin(0.5);
 

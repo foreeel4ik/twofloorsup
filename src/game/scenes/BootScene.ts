@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { FONT_FAMILY, GAME_HEIGHT, GAME_WIDTH, PALETTE, SCENE_KEYS } from '../config/gameConfig';
-import { setLocale } from '../data/narrative';
+import { getNarrative, setLocale } from '../data/narrative';
 import { audioSystem } from '../systems/AudioSystem';
 import { characterAppearanceSystem } from '../systems/CharacterAppearanceSystem';
 import { saveSystem } from '../systems/SaveSystem';
@@ -11,19 +11,23 @@ export class BootScene extends Phaser.Scene {
   }
 
   public preload(): void {
+    const saved = saveSystem.load();
+    setLocale(saved.locale);
+    const nar = getNarrative();
+
     this.cameras.main.setBackgroundColor(PALETTE.darkBackdrop);
 
-    // Retro loading bar
     const barW = 160;
     const barH = 10;
     const cx = GAME_WIDTH / 2;
     const cy = GAME_HEIGHT / 2;
 
     this.add
-      .text(cx, cy - 18, 'LOADING...', {
+      .text(cx, cy - 18, nar.ui.loadingText, {
         fontFamily: FONT_FAMILY,
         fontSize: '8px',
         color: '#e2c799',
+        resolution: 3,
       })
       .setOrigin(0.5);
 
@@ -38,6 +42,13 @@ export class BootScene extends Phaser.Scene {
     // Core 16x16 tileset
     this.load.image('tileset_main', 'assets/tilesets/twofloorsup_tileset.png');
 
+    // Special story assets (hero lying in bed with phone + "япи." sticker)
+    this.load.spritesheet('protagonist_in_bed', 'assets/characters/protagonist/in_bed.png', {
+      frameWidth: 32,
+      frameHeight: 32,
+    });
+    this.load.image('yapi_sticker', 'assets/ui/yapi_sticker.png');
+
     // All character spritesheets & portraits via appearance system
     characterAppearanceSystem.preloadAllAssets(this.load);
   }
@@ -48,7 +59,6 @@ export class BootScene extends Phaser.Scene {
     characterAppearanceSystem.setChapter(saved.activeChapter);
     audioSystem.init();
 
-    // Ensure web fonts have a moment to load without blocking offline play
     const goNext = () => {
       this.scene.start(SCENE_KEYS.MAIN_MENU);
     };
@@ -56,7 +66,7 @@ export class BootScene extends Phaser.Scene {
     if (document.fonts && document.fonts.ready) {
       Promise.race([
         document.fonts.ready,
-        new Promise((resolve) => window.setTimeout(resolve, 400)),
+        new Promise((resolve) => window.setTimeout(resolve, 500)),
       ]).finally(goNext);
     } else {
       goNext();
