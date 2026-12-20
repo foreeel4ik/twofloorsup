@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0d16" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>TWO FLOORS UP</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0e18'/%3E%3Crect x='1' y='1' width='14' height='14' fill='none' stroke='%23e2c799' stroke-width='1'/%3E%3Cpath d='M3 5h4v2H5v2h2v2H3V8h2V6H3zm6 0h4v2h-2v1h2v1h-2v2H9z' fill='%23f2b866'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-container" aria-label="TWO FLOORS UP game viewport"></div>
+
+      <!-- Orientation hint for narrow portrait mobile viewports -->
+      <div id="rotate-overlay" class="rotate-overlay hidden" role="dialog" aria-live="polite">
+        <div class="rotate-card">
+          <div class="rotate-icon" aria-hidden="true">⟳</div>
+          <p class="rotate-title">LANDSCAPE RECOMMENDED</p>
+          <p class="rotate-desc">Rotate your device for the best view of TWO FLOORS UP.</p>
+          <button id="rotate-dismiss" type="button" class="pixel-btn">PLAY ANYWAY</button>
+        </div>
+      </div>
+
+      <!-- Mobile virtual controls overlay (shown only during active gameplay on touch / small devices) -->
+      <div id="mobile-controls" class="mobile-controls hidden" aria-hidden="true">
+        <div id="joystick-zone" class="joystick-zone">
+          <div id="joystick-base" class="joystick-base">
+            <div id="joystick-knob" class="joystick-knob"></div>
+          </div>
+        </div>
+        <div class="action-zone">
+          <button id="btn-pause" type="button" class="touch-btn touch-btn-small" aria-label="Pause">
+            II
+          </button>
+          <button
+            id="btn-interact"
+            type="button"
+            class="touch-btn touch-btn-primary"
+            aria-label="Interact"
+          >
+            E
+          </button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
