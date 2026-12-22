@@ -28,6 +28,7 @@ export interface NarrativeBundle {
     menuContinue: string;
     menuReplayIntro: string;
     menuPlayNov2: string;
+    menuChapter02: string;
     menuSoundOn: string;
     menuSoundOff: string;
     menuFooterHint: string;
@@ -120,6 +121,7 @@ export interface NarrativeBundle {
     dailyTalkCaption: string;
     endCardMain: string;
     endCardSub: string;
+    btnNextChapter02: string;
     btnBackToRoom: string;
     btnReplayAll: string;
     btnMainMenu: string;
@@ -133,12 +135,13 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
   ru: {
     ui: {
       gameTitle: 'TWO FLOORS UP',
-      phaseSubtitle: 'ФАЗА 01 — ПЕРВАЯ ВСТРЕЧА',
+      phaseSubtitle: 'ГЛАВА 01 И ГЛАВА 02',
       loadingText: 'ЗАГРУЗКА...',
-      menuNewStory: 'НАЧАТЬ ИСТОРИЮ',
-      menuContinue: 'ПРОДОЛЖИТЬ',
-      menuReplayIntro: 'СНАЧАЛА (7 АВГУСТА)',
+      menuNewStory: 'ГЛАВА 01 — ПЕРВАЯ ВСТРЕЧА',
+      menuContinue: 'ПРОДОЛЖИТЬ ГЛАВУ 01',
+      menuReplayIntro: 'ГЛАВА 01 — СНАЧАЛА (7 АВГ)',
       menuPlayNov2: '2 НОЯБРЯ — ДОМА',
+      menuChapter02: 'ГЛАВА 02 — МОЛЛ И МЕТРО',
       menuSoundOn: 'ЗВУК: ВКЛ',
       menuSoundOff: 'ЗВУК: ВЫКЛ',
       menuFooterHint: '↑/↓ ВЫБОР  •  ENTER / ТАП — СТАРТ',
@@ -492,7 +495,8 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
       ],
       dailyTalkCaption: 'С ЭТОГО ДНЯ МЫ НАЧАЛИ ОБЩАТЬСЯ КАЖДЫЙ ДЕНЬ.',
       endCardMain: 'TWO FLOORS UP',
-      endCardSub: 'КОНЕЦ ФАЗЫ 01 — ПРОДОЛЖЕНИЕ СЛЕДУЕТ',
+      endCardSub: 'КОНЕЦ ГЛАВЫ 01',
+      btnNextChapter02: 'ГЛАВА 02 — МОЛЛ И МЕТРО',
       btnBackToRoom: 'В КОМНАТУ ЧАТА',
       btnReplayAll: 'ПРОЙТИ СНАЧАЛА',
       btnMainMenu: 'ГЛАВНОЕ МЕНЮ',
@@ -502,12 +506,13 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
     // Fallback copy pointing to Russian primary content unless localized later
     ui: {
       gameTitle: 'TWO FLOORS UP',
-      phaseSubtitle: 'PHASE 01 — THE FIRST MEETING',
+      phaseSubtitle: 'CHAPTER 01 & CHAPTER 02',
       loadingText: 'LOADING...',
-      menuNewStory: 'BEGIN STORY',
-      menuContinue: 'CONTINUE',
+      menuNewStory: 'CHAPTER 01 — FIRST MEETING',
+      menuContinue: 'CONTINUE CHAPTER 01',
       menuReplayIntro: 'REPLAY FROM AUG 7',
       menuPlayNov2: 'NOV 2 — AT HOME',
+      menuChapter02: 'CHAPTER 02 — MALL & METRO',
       menuSoundOn: 'AUDIO: ON',
       menuSoundOff: 'AUDIO: OFF',
       menuFooterHint: '↑/↓ SELECT   ENTER / TAP START',
@@ -721,7 +726,8 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
       ],
       dailyTalkCaption: 'FROM THAT DAY ON, WE TALKED EVERY DAY.',
       endCardMain: 'TWO FLOORS UP',
-      endCardSub: 'END OF PHASE 01 — TO BE CONTINUED',
+      endCardSub: 'END OF CHAPTER 01',
+      btnNextChapter02: 'CHAPTER 02 — MALL & METRO',
       btnBackToRoom: 'BACK TO GROUP ROOM',
       btnReplayAll: 'REPLAY ALL',
       btnMainMenu: 'MAIN MENU',

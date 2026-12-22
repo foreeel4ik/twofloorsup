@@ -49,6 +49,17 @@ export class BootScene extends Phaser.Scene {
     });
     this.load.image('yapi_sticker', 'assets/ui/yapi_sticker.png');
 
+    // Chapter 02 special story & mini-game assets
+    this.load.image('miniso_panda_photo', 'assets/ui/miniso_panda_photo.png');
+    this.load.image('icherisheher_pyramid', 'assets/environments/icherisheher_pyramid.png');
+    this.load.spritesheet('first_hug', 'assets/characters/special/first_hug.png', {
+      frameWidth: 36,
+      frameHeight: 34,
+    });
+    this.load.image('panda_plush', 'assets/ui/panda_plush.png');
+    this.load.image('panda_gold', 'assets/ui/panda_gold.png');
+    this.load.image('neck_pillow', 'assets/ui/neck_pillow.png');
+
     // All character spritesheets & portraits via appearance system
     characterAppearanceSystem.preloadAllAssets(this.load);
   }

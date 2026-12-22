@@ -4,6 +4,8 @@ export type CharacterId =
   | 'protagonist'
   | 'girlfriend'
   | 'unay'
+  | 'boni'
+  | 'validol'
   | 'npc_1'
   | 'npc_2'
   | 'npc_3'
@@ -86,6 +88,30 @@ export const CHARACTER_REGISTRY: Record<CharacterId, CharacterIdentity> = {
         accessories: ['rectangular_glasses', 'crossbody_bag'],
         notes: 'Crisp white collared shirt and dark trousers — ready for future chapters.',
       },
+      mall_hoodie: {
+        outfitId: 'mall_hoodie',
+        label: 'Chapter 02 — Mall & Miniso (Black Hoodie)',
+        textureKey: 'char_protagonist_mall_hoodie',
+        spriteSheetPath: 'assets/characters/protagonist/mall_hoodie.png',
+        asepriteMetaPath: 'assets/characters/protagonist/mall_hoodie.json',
+        portraitKey: 'portrait_protagonist_ch02',
+        portraitPath: 'assets/characters/protagonist/portrait_mall_hoodie.png',
+        hairVariant: 'fluffy_wavy',
+        accessories: ['rectangular_glasses', 'black_sd_hoodie'],
+        notes: 'Oversized black hoodie with dark-red chest emblem from the mall & Miniso day.',
+      },
+      mall_hoodie_panda: {
+        outfitId: 'mall_hoodie_panda',
+        label: 'Chapter 02 — Holding Plush Panda',
+        textureKey: 'char_protagonist_mall_hoodie_panda',
+        spriteSheetPath: 'assets/characters/protagonist/mall_hoodie_panda.png',
+        asepriteMetaPath: 'assets/characters/protagonist/mall_hoodie_panda.json',
+        portraitKey: 'portrait_protagonist_ch02',
+        portraitPath: 'assets/characters/protagonist/portrait_mall_hoodie.png',
+        hairVariant: 'fluffy_wavy',
+        accessories: ['rectangular_glasses', 'black_sd_hoodie', 'plush_panda'],
+        notes: 'Holding the We Bare Bears plush panda inside Miniso for the photo!',
+      },
     },
   },
   girlfriend: {
@@ -111,6 +137,18 @@ export const CHARACTER_REGISTRY: Record<CharacterId, CharacterIdentity> = {
         accessories: ['black_lipstick', 'spiked_choker'],
         notes: 'Historical first meeting appearance: entirely black outfit and black lipstick.',
       },
+      mall_pink: {
+        outfitId: 'mall_pink',
+        label: 'Chapter 02 — Mall & Metro (Dusty Pink)',
+        textureKey: 'char_girlfriend_mall_pink',
+        spriteSheetPath: 'assets/characters/girlfriend/mall_pink.png',
+        asepriteMetaPath: 'assets/characters/girlfriend/mall_pink.json',
+        portraitKey: 'portrait_girlfriend_ch02',
+        portraitPath: 'assets/characters/girlfriend/portrait_mall_pink.png',
+        hairVariant: 'wolfcut_bob_pink_clips',
+        accessories: ['pink_hair_clips', 'dusty_pink_jacket'],
+        notes: 'Dusty-pink collared jacket over light-pink star top, cute pink clips, dark wide jeans.',
+      },
     },
   },
   unay: {
@@ -135,6 +173,56 @@ export const CHARACTER_REGISTRY: Record<CharacterId, CharacterIdentity> = {
         hairVariant: 'cosplay_long',
         accessories: ['curved_horns', 'cosplay_capelet'],
         notes: 'Cosplay-inspired outfit with prominent horns sticking out from her head.',
+      },
+    },
+  },
+  boni: {
+    id: 'boni',
+    displayName: 'Бони',
+    baseTraits: {
+      heightProfile: 'tall',
+      hairColor: 'light-brown',
+      hairStyle: 'curly-fluffy',
+      signatureDetails: ['wire-glasses', 'cream-halfzip'],
+    },
+    defaultOutfitId: 'mall',
+    outfits: {
+      mall: {
+        outfitId: 'mall',
+        label: 'Mall Day (Light Sweatshirt & Glasses)',
+        textureKey: 'char_boni_mall',
+        spriteSheetPath: 'assets/characters/boni/mall.png',
+        asepriteMetaPath: 'assets/characters/boni/mall.json',
+        portraitKey: 'portrait_boni',
+        portraitPath: 'assets/characters/boni/portrait_boni.png',
+        hairVariant: 'curly_fluffy',
+        accessories: ['wire_glasses'],
+        notes: 'Light cream half-zip sweatshirt with dark navy collar and wire-frame glasses.',
+      },
+    },
+  },
+  validol: {
+    id: 'validol',
+    displayName: 'Волидол',
+    baseTraits: {
+      heightProfile: 'tall',
+      hairColor: 'ash-light-brown',
+      hairStyle: 'straight-fringe',
+      signatureDetails: ['wire-glasses', 'white-neck-headphones'],
+    },
+    defaultOutfitId: 'mall',
+    outfits: {
+      mall: {
+        outfitId: 'mall',
+        label: 'Mall Day (Dark Jacket & Headphones)',
+        textureKey: 'char_validol_mall',
+        spriteSheetPath: 'assets/characters/validol/mall.png',
+        asepriteMetaPath: 'assets/characters/validol/mall.json',
+        portraitKey: 'portrait_validol',
+        portraitPath: 'assets/characters/validol/portrait_validol.png',
+        hairVariant: 'straight_fringe',
+        accessories: ['wire_glasses', 'white_neck_headphones'],
+        notes: 'Dark olive/charcoal jacket with tan shoulder panels, wire glasses, white headphones around neck.',
       },
     },
   },
@@ -184,6 +272,16 @@ export const CHAPTER_APPEARANCES: Record<string, ChapterAppearanceConfig> = {
       protagonist: 'first_meeting',
       girlfriend: 'first_meeting',
       unay: 'first_meeting',
+    },
+  },
+  chapter_02: {
+    chapterId: 'chapter_02',
+    chapterTitle: 'Mall, Miniso & Icherisheher',
+    outfits: {
+      protagonist: 'mall_hoodie',
+      girlfriend: 'mall_pink',
+      boni: 'mall',
+      validol: 'mall',
     },
   },
 };

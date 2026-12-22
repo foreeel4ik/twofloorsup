@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import './ui/styles.css';
 import { GAME_HEIGHT, GAME_WIDTH, PALETTE } from './game/config/gameConfig';
 import { BootScene } from './game/scenes/BootScene';
+import { Chapter02MallScene } from './game/scenes/Chapter02MallScene';
 import { FirstMeetingScene } from './game/scenes/FirstMeetingScene';
 import { FirstPlayableScene } from './game/scenes/FirstPlayableScene';
 import { HomeAfterMeetupScene } from './game/scenes/HomeAfterMeetupScene';
@@ -37,7 +38,14 @@ const config: Phaser.Types.Core.GameConfig = {
       debug: false,
     },
   },
-  scene: [BootScene, MainMenuScene, FirstMeetingScene, FirstPlayableScene, HomeAfterMeetupScene],
+  scene: [
+    BootScene,
+    MainMenuScene,
+    FirstMeetingScene,
+    FirstPlayableScene,
+    HomeAfterMeetupScene,
+    Chapter02MallScene,
+  ],
 };
 
 export const game = new Phaser.Game(config);

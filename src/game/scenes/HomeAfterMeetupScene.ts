@@ -174,6 +174,15 @@ export class HomeAfterMeetupScene extends Phaser.Scene {
       solidBackdrop: true,
       options: [
         {
+          id: 'chapter_02',
+          label: epi.btnNextChapter02,
+          action: () => {
+            audioSystem.playSfx('sfx_select');
+            gameUI.hideMenu();
+            this.scene.start(SCENE_KEYS.CHAPTER_02_MALL);
+          },
+        },
+        {
           id: 'room',
           label: epi.btnBackToRoom,
           action: () => {

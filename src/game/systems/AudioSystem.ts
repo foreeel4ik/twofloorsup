@@ -1,7 +1,7 @@
 import { Howl, Howler } from 'howler';
 import { saveSystem } from './SaveSystem';
 
-export type BgmKey = 'bgm_menu' | 'bgm_street' | 'bgm_anticafe' | 'bgm_first_sight';
+export type BgmKey = 'bgm_menu' | 'bgm_street' | 'bgm_anticafe' | 'bgm_first_sight' | 'bgm_mall';
 export type SfxKey =
   | 'sfx_step'
   | 'sfx_stair'
@@ -10,13 +10,18 @@ export type SfxKey =
   | 'sfx_select'
   | 'sfx_notice'
   | 'sfx_msg_send'
-  | 'sfx_msg_recv';
+  | 'sfx_msg_recv'
+  | 'sfx_buzzer'
+  | 'sfx_camera'
+  | 'sfx_catch'
+  | 'sfx_miss';
 
 const BGM_FILES: Record<BgmKey, string> = {
   bgm_menu: 'assets/audio/bgm_menu.wav',
   bgm_street: 'assets/audio/bgm_street.wav',
   bgm_anticafe: 'assets/audio/bgm_anticafe.wav',
   bgm_first_sight: 'assets/audio/bgm_first_sight.wav',
+  bgm_mall: 'assets/audio/bgm_mall.wav',
 };
 
 const SFX_FILES: Record<SfxKey, string> = {
@@ -28,6 +33,10 @@ const SFX_FILES: Record<SfxKey, string> = {
   sfx_notice: 'assets/audio/sfx_notice.wav',
   sfx_msg_send: 'assets/audio/sfx_msg_send.wav',
   sfx_msg_recv: 'assets/audio/sfx_msg_recv.wav',
+  sfx_buzzer: 'assets/audio/sfx_buzzer.wav',
+  sfx_camera: 'assets/audio/sfx_camera.wav',
+  sfx_catch: 'assets/audio/sfx_catch.wav',
+  sfx_miss: 'assets/audio/sfx_miss.wav',
 };
 
 class AudioSystemManager {

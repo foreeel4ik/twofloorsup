@@ -938,4 +938,279 @@ body {
     height: 52px;
     font-size: 14px;
   }
+  .panda-card {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .panda-title {
+    font-size: 9px;
+  }
+  .panda-pill {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+  .panda-stage-wrap {
+    max-height: 54vh;
+  }
+  .panda-dir-btn {
+    width: 56px;
+    height: 36px;
+    font-size: 15px;
+  }
+  .polaroid-frame {
+    padding: 10px 10px 12px;
+    width: min(300px, 82vw);
+  }
+  .polaroid-caption {
+    font-size: 11px;
+    margin-top: 8px;
+  }
+  .polaroid-subcaption {
+    font-size: 10px;
+  }
 }
+
+/* =========================================================================
+   CHAPTER 02: MINISO PANDA MINI-GAME OVERLAY
+   ========================================================================= */
+.panda-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 38;
+  background: rgba(8, 10, 18, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+
+.panda-card {
+  width: min(560px, 94vw);
+  background: #14192b;
+  border: 3px solid var(--panel-border);
+  box-shadow:
+    0 0 0 4px #090b12,
+    0 18px 48px rgba(0, 0, 0, 0.82);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panda-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.panda-title {
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+  font-size: clamp(10px, 1.45vw, 13px);
+  color: var(--accent-warm);
+  letter-spacing: 0.6px;
+}
+
+.panda-stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.panda-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-light);
+  background: #1f2740;
+  border: 2px solid rgba(226, 199, 153, 0.7);
+  padding: 3px 9px;
+}
+
+.panda-pill-combo {
+  color: #161822;
+  background: #ffd166;
+  border-color: #fff0b3;
+}
+
+.panda-pill-lives {
+  color: #ff6b81;
+  letter-spacing: 2px;
+}
+
+.panda-stage-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 360 / 220;
+  max-height: 58vh;
+  background: #f5ebe6;
+  border: 3px solid #e63946;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#panda-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.panda-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 17, 30, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px 20px;
+  gap: 10px;
+}
+
+.panda-modal-title {
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+  font-size: clamp(11px, 1.8vw, 15px);
+  color: var(--accent-warm);
+  line-height: 1.5;
+}
+
+.panda-modal-desc {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(12px, 1.6vw, 14px);
+  font-weight: 600;
+  color: var(--text-light);
+  max-width: 420px;
+  line-height: 1.45;
+}
+
+.panda-modal-hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.panda-btn {
+  margin-top: 4px;
+  padding: 10px 22px;
+  font-size: 13px;
+}
+
+.panda-touch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.panda-dir-btn {
+  width: 74px;
+  height: 42px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-light);
+  background: #222b47;
+  border: 2px solid var(--panel-border);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.panda-dir-btn:active,
+.panda-dir-btn.pressed {
+  background: #354570;
+  color: var(--accent-warm);
+}
+
+.panda-footer-hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(10px, 1.3vw, 12px);
+  color: var(--text-muted);
+  text-align: center;
+  flex: 1;
+}
+
+/* =========================================================================
+   CHAPTER 02: RETRO POLAROID PHOTO OVERLAY (MINISO PANDA PHOTO)
+   ========================================================================= */
+.polaroid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(7, 9, 16, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: polaroid-fade 0.32s ease;
+}
+
+@keyframes polaroid-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.polaroid-frame {
+  width: min(370px, 88vw);
+  background: #f7f3eb;
+  border: 3px solid #2b2730;
+  box-shadow:
+    0 0 0 3px #e2c799,
+    0 22px 60px rgba(0, 0, 0, 0.82);
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.polaroid-photo-wrap {
+  width: 100%;
+  aspect-ratio: 96 / 76;
+  background: #1a1d28;
+  border: 2px solid #2b2730;
+  overflow: hidden;
+}
+
+.polaroid-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.polaroid-caption {
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+  font-size: clamp(10px, 1.4vw, 12px);
+  color: #1f1c26;
+  margin-top: 12px;
+  line-height: 1.45;
+}
+
+.polaroid-subcaption {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #7d5c68;
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
+
+.polaroid-btn {
+  padding: 9px 22px;
+  font-size: 12px;
+}
+

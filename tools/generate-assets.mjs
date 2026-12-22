@@ -215,11 +215,36 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
       if (spec.innerShirt) {
         canvas.rect(ox + 11, torsoY + 1, 2, torsoH - 2, spec.innerShirt);
       }
+      if (spec.collarColor) {
+        canvas.hline(ox + 9, torsoY + 1, 6, spec.collarColor);
+        canvas.px(ox + 11, torsoY + 2, spec.collarColor);
+        canvas.px(ox + 12, torsoY + 2, spec.collarColor);
+      }
+      if (spec.chestEmblem) {
+        canvas.px(ox + 10, torsoY + 3, spec.chestEmblem);
+        canvas.px(ox + 11, torsoY + 4, spec.chestEmblem);
+        canvas.px(ox + 12, torsoY + 3, spec.chestEmblem);
+        canvas.px(ox + 13, torsoY + 4, spec.chestEmblem);
+        canvas.px(ox + 11, torsoY + 5, spec.chestEmblem);
+        canvas.px(ox + 12, torsoY + 5, spec.chestEmblem);
+      }
+      if (spec.shoulderPatch) {
+        canvas.rect(ox + 8, torsoY + 1, 2, 2, spec.shoulderPatch);
+        canvas.rect(ox + 14, torsoY + 1, 2, 2, spec.shoulderPatch);
+      }
       if (spec.choker) {
         canvas.hline(ox + 9, torsoY, 6, '#0b0b10');
         canvas.px(ox + 10, torsoY, '#d8dde8');
         canvas.px(ox + 12, torsoY, '#d8dde8');
         canvas.px(ox + 14, torsoY, '#d8dde8');
+      }
+      if (spec.neckHeadphones) {
+        // White over-ear headphones resting around neck!
+        canvas.rect(ox + 8, torsoY, 2, 3, '#eff2f8');
+        canvas.rect(ox + 14, torsoY, 2, 3, '#eff2f8');
+        canvas.px(ox + 8, torsoY + 2, '#bcc4d4');
+        canvas.px(ox + 15, torsoY + 2, '#bcc4d4');
+        canvas.hline(ox + 10, torsoY + 1, 4, '#d8dee8');
       }
       if (spec.cosplayTrim) {
         canvas.hline(ox + 8, torsoY + 1, 8, spec.cosplayTrim);
@@ -232,9 +257,18 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
           canvas.px(ox + 9 + i, torsoY + 1 + i, spec.crossbodyStrap);
         }
       }
-    } else if (dir === 'up' && spec.capelet) {
-      canvas.rect(ox + 8, torsoY + 1, 8, 5, spec.capelet);
-      canvas.hline(ox + 8, torsoY + 5, 8, spec.cosplayTrim || spec.topShade);
+    } else if (dir === 'up') {
+      if (spec.shoulderPatch) {
+        canvas.rect(ox + 8, torsoY + 1, 2, 2, spec.shoulderPatch);
+        canvas.rect(ox + 14, torsoY + 1, 2, 2, spec.shoulderPatch);
+      }
+      if (spec.neckHeadphones) {
+        canvas.hline(ox + 9, torsoY, 6, '#eff2f8');
+      }
+      if (spec.capelet) {
+        canvas.rect(ox + 8, torsoY + 1, 8, 5, spec.capelet);
+        canvas.hline(ox + 8, torsoY + 5, 8, spec.cosplayTrim || spec.topShade);
+      }
     }
 
     // Arms with swing
@@ -244,10 +278,31 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
     canvas.rect(ox + 5, lArmY + 5, 2, 2, spec.skin);
     canvas.rect(ox + 17, rArmY, 2, 6, spec.sleeve || spec.topShade);
     canvas.rect(ox + 17, rArmY + 5, 2, 2, spec.skin);
+
+    // Cute plush panda held in front of chest (Miniso moment!)
+    if (spec.holdingPanda && dir === 'down') {
+      // Panda head + ears + body
+      canvas.rect(ox + 9, torsoY + 1, 6, 7, '#f7f7f5');
+      canvas.outlineRect(ox + 9, torsoY + 1, 6, 7, '#181920');
+      canvas.px(ox + 9, torsoY, '#181920'); // left ear
+      canvas.px(ox + 14, torsoY, '#181920'); // right ear
+      canvas.px(ox + 10, torsoY + 2, '#181920'); // left eye patch
+      canvas.px(ox + 13, torsoY + 2, '#181920'); // right eye patch
+      canvas.hline(ox + 10, torsoY + 5, 4, '#181920'); // panda chest band
+      // Hugging hands
+      canvas.rect(ox + 7, torsoY + 4, 2, 2, spec.skin);
+      canvas.rect(ox + 15, torsoY + 4, 2, 2, spec.skin);
+    }
   } else {
     // Side torso
     canvas.rect(ox + 8, torsoY, 8, torsoH, ink);
     canvas.rect(ox + 9, torsoY + 1, 6, torsoH - 2, spec.top);
+    if (spec.shoulderPatch) {
+      canvas.rect(ox + 9, torsoY + 1, 6, 2, spec.shoulderPatch);
+    }
+    if (spec.neckHeadphones) {
+      canvas.rect(ox + 10, torsoY, 4, 2, '#eff2f8');
+    }
     if (spec.cosplayTrim) {
       canvas.hline(ox + 9, torsoY + 1, 6, spec.cosplayTrim);
       canvas.hline(ox + 9, torsoY + torsoH - 2, 6, spec.cosplayTrim);
@@ -260,6 +315,15 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
     const armX = ox + 11 - stride;
     canvas.rect(armX, torsoY + 2, 3, 5, spec.sleeve || spec.topShade);
     canvas.rect(armX, torsoY + 6, 2, 2, spec.skin);
+
+    if (spec.holdingPanda) {
+      const px = dir === 'right' ? ox + 14 : ox + 5;
+      canvas.rect(px, torsoY + 1, 5, 6, '#f7f7f5');
+      canvas.outlineRect(px, torsoY + 1, 5, 6, '#181920');
+      canvas.px(px + 1, torsoY, '#181920');
+      canvas.px(px + (dir === 'right' ? 3 : 1), torsoY + 2, '#181920');
+      canvas.hline(px + 1, torsoY + 4, 3, '#181920');
+    }
   }
 
   // --- HEAD ---
@@ -295,17 +359,19 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
   // --- FACE DETAILS ---
   if (dir === 'down') {
     if (spec.glasses) {
+      const frameColor = spec.glassesStyle === 'wire' ? '#7b8294' : '#141620';
+      const templeColor = spec.glassesStyle === 'wire' ? '#9ba3b5' : '#3a72c8';
       // Crisp rectangular glasses showing warm skin & dark eyes clearly!
-      canvas.hline(ox + 8, headY + 5, 8, '#141620');
-      canvas.hline(ox + 8, headY + 8, 3, '#141620');
-      canvas.hline(ox + 13, headY + 8, 3, '#141620');
-      canvas.vline(ox + 8, headY + 5, 4, '#141620');
-      canvas.vline(ox + 15, headY + 5, 4, '#141620');
-      canvas.px(ox + 11, headY + 6, '#141620');
-      canvas.px(ox + 12, headY + 6, '#141620');
-      // Blue temple accents on outside
-      canvas.px(ox + 7, headY + 6, '#3a72c8');
-      canvas.px(ox + 16, headY + 6, '#3a72c8');
+      canvas.hline(ox + 8, headY + 5, 8, frameColor);
+      canvas.hline(ox + 8, headY + 8, 3, frameColor);
+      canvas.hline(ox + 13, headY + 8, 3, frameColor);
+      canvas.vline(ox + 8, headY + 5, 4, frameColor);
+      canvas.vline(ox + 15, headY + 5, 4, frameColor);
+      canvas.px(ox + 11, headY + 6, frameColor);
+      canvas.px(ox + 12, headY + 6, frameColor);
+      // Temple accents on outside
+      canvas.px(ox + 7, headY + 6, templeColor);
+      canvas.px(ox + 16, headY + 6, templeColor);
       // Lens interior: warm skin + dark pupil + tiny highlight
       canvas.rect(ox + 9, headY + 6, 2, 2, spec.skin);
       canvas.rect(ox + 13, headY + 6, 2, 2, spec.skin);
@@ -328,6 +394,8 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
     // Mouth / Black lipstick (Female protagonist first-meeting signature!)
     if (spec.blackLipstick) {
       canvas.hline(ox + 11, headY + 9, 2, '#100c14');
+    } else if (spec.rosyLips) {
+      canvas.hline(ox + 11, headY + 9, 2, '#cf7686');
     } else {
       canvas.hline(ox + 11, headY + 9, 2, spec.skinShade);
     }
@@ -339,17 +407,21 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
       canvas.px(dir === 'right' ? faceX - 1 : faceX + 2, headY + 6, '#0d0b12');
     }
     if (spec.glasses) {
+      const frameColor = spec.glassesStyle === 'wire' ? '#7b8294' : '#141620';
+      const templeColor = spec.glassesStyle === 'wire' ? '#9ba3b5' : '#3a72c8';
       const gx = dir === 'right' ? ox + 12 : ox + 8;
-      canvas.outlineRect(gx, headY + 5, 4, 4, '#141620');
+      canvas.outlineRect(gx, headY + 5, 4, 4, frameColor);
       canvas.rect(gx + 1, headY + 6, 2, 2, spec.skin);
       canvas.px(dir === 'right' ? gx + 2 : gx + 1, headY + 6, '#14121c');
       canvas.px(dir === 'right' ? gx + 1 : gx + 2, headY + 6, '#d8ebff');
       const armStart = dir === 'right' ? ox + 9 : ox + 12;
-      canvas.hline(armStart, headY + 6, 3, '#141620');
-      canvas.px(dir === 'right' ? ox + 10 : ox + 13, headY + 6, '#3a72c8');
+      canvas.hline(armStart, headY + 6, 3, frameColor);
+      canvas.px(dir === 'right' ? ox + 10 : ox + 13, headY + 6, templeColor);
     }
     if (spec.blackLipstick) {
       canvas.px(dir === 'right' ? ox + 14 : ox + 9, headY + 9, '#100c14');
+    } else if (spec.rosyLips) {
+      canvas.px(dir === 'right' ? ox + 14 : ox + 9, headY + 9, '#cf7686');
     }
   }
 
@@ -388,6 +460,50 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
       canvas.hline(ox + 7, headY + 4, 10, spec.hair);
       canvas.px(dir === 'right' ? ox + 15 : ox + 8, headY + 5, spec.hair);
     }
+  } else if (spec.hairStyle === 'curly_fluffy') {
+    // Boni's bouncy curly light-brown hair
+    canvas.rect(ox + 6, headY - 1, 12, 5, spec.hair);
+    canvas.rect(ox + 7, headY - 2, 10, 2, spec.hair);
+    canvas.px(ox + 6, headY - 1, spec.hairHighlight);
+    canvas.px(ox + 9, headY - 2, spec.hairHighlight);
+    canvas.px(ox + 13, headY - 2, spec.hairHighlight);
+    canvas.px(ox + 17, headY - 1, spec.hairHighlight);
+    canvas.px(ox + 8, headY + 1, spec.hairShade);
+    canvas.px(ox + 12, headY + 1, spec.hairHighlight);
+    canvas.px(ox + 15, headY + 1, spec.hairShade);
+    if (dir === 'up') {
+      canvas.rect(ox + 6, headY + 2, 12, 7, spec.hair);
+      canvas.rect(ox + 7, headY + 4, 10, 4, spec.hairShade);
+    } else if (dir === 'down') {
+      canvas.hline(ox + 7, headY + 4, 10, spec.hair);
+      canvas.px(ox + 9, headY + 4, spec.hairHighlight);
+      canvas.px(ox + 14, headY + 4, spec.hairShade);
+      canvas.vline(ox + 6, headY + 2, 5, spec.hairShade);
+      canvas.vline(ox + 17, headY + 2, 5, spec.hairShade);
+    } else {
+      const backX = dir === 'right' ? ox + 6 : ox + 13;
+      canvas.rect(backX, headY + 1, 5, 7, spec.hairShade);
+      canvas.hline(ox + 7, headY + 4, 10, spec.hair);
+    }
+  } else if (spec.hairStyle === 'straight_fringe') {
+    // Validol's straight light-brown / ash-blond hair with clean side-parted fringe
+    canvas.rect(ox + 6, headY, 12, 5, spec.hair);
+    canvas.rect(ox + 7, headY - 1, 10, 2, spec.hair);
+    canvas.hline(ox + 9, headY, 6, spec.hairHighlight);
+    if (dir === 'up') {
+      canvas.rect(ox + 6, headY + 2, 12, 8, spec.hair);
+      canvas.rect(ox + 7, headY + 5, 10, 4, spec.hairShade);
+    } else if (dir === 'down') {
+      canvas.hline(ox + 7, headY + 4, 10, spec.hair);
+      canvas.px(ox + 8, headY + 5, spec.hair);
+      canvas.px(ox + 15, headY + 5, spec.hair);
+      canvas.vline(ox + 6, headY + 2, 6, spec.hairShade);
+      canvas.vline(ox + 17, headY + 2, 6, spec.hairShade);
+    } else {
+      const backX = dir === 'right' ? ox + 6 : ox + 13;
+      canvas.rect(backX, headY + 2, 5, 7, spec.hairShade);
+      canvas.hline(ox + 7, headY + 4, 10, spec.hair);
+    }
   } else if (spec.hairStyle === 'wolfcut') {
     // Female protagonist's layered dark espresso wolf-cut bob + curtain bangs
     canvas.rect(ox + 6, headY, 12, 5, spec.hair);
@@ -411,12 +527,19 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
       canvas.vline(ox + 17, headY + 5, 6, spec.hair);
       canvas.px(ox + 7, headY + 2, spec.hairHighlight);
       canvas.px(ox + 15, headY + 2, spec.hairHighlight);
+      if (spec.hairClips) {
+        canvas.hline(ox + 7, headY + 3, 2, spec.hairClips);
+        canvas.hline(ox + 15, headY + 3, 2, spec.hairClips);
+      }
     } else {
       const backX = dir === 'right' ? ox + 5 : ox + 12;
       canvas.rect(backX, headY + 2, 7, 9, spec.hair);
       const bangX = dir === 'right' ? ox + 14 : ox + 8;
       canvas.rect(bangX, headY + 3, 2, 4, spec.hair);
       canvas.px(ox + 10, headY + 1, spec.hairHighlight);
+      if (spec.hairClips) {
+        canvas.hline(dir === 'right' ? ox + 13 : ox + 9, headY + 3, 2, spec.hairClips);
+      }
     }
   } else if (spec.hairStyle === 'cosplay_long') {
     // UNAY's stylized cosplay hair + prominent curved horns!
@@ -630,6 +753,160 @@ function generatePortrait(outRelPath, type) {
     c.hline(21, 28, 6, '#a85a5a');
     c.px(20, 27, '#a85a5a');
     c.px(27, 27, '#a85a5a');
+  } else if (type === 'protagonist_mall') {
+    // Chapter 02 Protagonist: black oversized hoodie w/ red chest emblem, fluffy dark wavy hair, black glasses w/ blue temple
+    c.rect(7, 35, 34, 11, '#14161e');
+    c.rect(9, 36, 30, 10, '#1c1f29');
+    // Hood collar & dark-red gothic emblem
+    c.hline(14, 36, 20, '#0e1017');
+    c.rect(20, 40, 8, 4, '#8f2430');
+    c.px(22, 41, '#1c1f29');
+    c.px(25, 42, '#1c1f29');
+    // Neck & head
+    c.rect(20, 31, 8, 6, '#c28d6b');
+    c.ellipse(24, 22, 10, 11, '#d9a480');
+    c.rect(14, 15, 20, 13, '#d9a480');
+    c.hline(19, 32, 10, '#bd8765');
+    c.rect(13, 21, 2, 4, '#c7906e');
+    c.rect(33, 21, 2, 4, '#c7906e');
+    // Fluffy wavy dark hair
+    c.ellipse(24, 13, 13, 8, '#1a1c26');
+    c.rect(12, 10, 24, 8, '#1a1c26');
+    c.rect(15, 7, 4, 2, '#34394d');
+    c.rect(22, 6, 5, 2, '#34394d');
+    c.rect(29, 8, 4, 2, '#34394d');
+    c.rect(13, 13, 3, 5, '#13151e');
+    c.rect(32, 13, 3, 5, '#13151e');
+    c.rect(15, 16, 4, 3, '#1a1c26');
+    c.rect(20, 16, 5, 3, '#252938');
+    c.rect(26, 16, 6, 3, '#1a1c26');
+    // Eyes & signature rectangular glasses w/ blue temple
+    c.rect(17, 22, 4, 2, '#14121c');
+    c.rect(27, 22, 4, 2, '#14121c');
+    c.px(18, 22, '#ffffff');
+    c.px(28, 22, '#ffffff');
+    c.outlineRect(15, 20, 8, 6, '#0f1118');
+    c.outlineRect(25, 20, 8, 6, '#0f1118');
+    c.hline(23, 21, 2, '#0f1118');
+    c.hline(13, 21, 2, '#3a72c8');
+    c.hline(33, 21, 2, '#3a72c8');
+    c.vline(24, 24, 3, '#b88261');
+    c.hline(21, 29, 6, '#9c634e');
+    c.hline(22, 30, 4, '#b87660');
+  } else if (type === 'girlfriend_mall') {
+    // Chapter 02 Ayla: dusty-pink collared jacket over light-pink star top, wolf-cut dark brown bob w/ cute pink clips, natural rosy smile
+    c.ellipse(24, 25, 16, 13, '#1f1512');
+    c.rect(8, 22, 32, 16, '#2b1d18');
+    c.rect(6, 31, 4, 5, '#2b1d18');
+    c.rect(38, 31, 4, 5, '#2b1d18');
+    // Dusty-pink jacket + light-pink inner shirt
+    c.rect(9, 36, 30, 10, '#cf7e96');
+    c.rect(11, 37, 26, 9, '#b86880');
+    c.rect(19, 36, 10, 10, '#f5cbd9');
+    c.px(22, 40, '#e28aa6');
+    c.px(25, 42, '#e28aa6');
+    // Jacket collar flaps
+    c.rect(15, 35, 5, 4, '#d98ca3');
+    c.rect(28, 35, 5, 4, '#d98ca3');
+    // Neck & face
+    c.rect(20, 31, 8, 6, '#e2bca4');
+    c.ellipse(24, 22, 9, 10, '#f0ccb6');
+    c.hline(19, 31, 10, '#d8b099');
+    // Top hair & curtain bangs
+    c.ellipse(24, 14, 13, 7, '#2f201b');
+    c.rect(12, 13, 6, 12, '#2f201b');
+    c.rect(30, 13, 6, 12, '#2f201b');
+    c.rect(16, 10, 5, 2, '#4f372e');
+    c.rect(27, 10, 5, 2, '#4f372e');
+    c.vline(19, 15, 5, '#2f201b');
+    c.vline(28, 15, 5, '#2f201b');
+    // Cute pink hair clips!
+    c.rect(12, 15, 4, 2, '#ff9ec2');
+    c.rect(32, 15, 4, 2, '#ff9ec2');
+    c.px(13, 15, '#ffd4e6');
+    c.px(33, 15, '#ffd4e6');
+    // Expressive dark eyes & soft liner
+    c.hline(16, 20, 6, '#1c1520');
+    c.hline(26, 20, 6, '#1c1520');
+    c.rect(17, 21, 4, 3, '#17121b');
+    c.rect(27, 21, 4, 3, '#17121b');
+    c.px(18, 21, '#f4f0ff');
+    c.px(28, 21, '#f4f0ff');
+    // Subtle cheek blush + warm natural rosy smile
+    c.rect(15, 25, 2, 1, '#e8a8a8');
+    c.rect(31, 25, 2, 1, '#e8a8a8');
+    c.px(24, 25, '#cf9f88');
+    c.hline(21, 28, 6, '#c96f7f');
+    c.px(20, 27, '#c96f7f');
+    c.px(27, 27, '#c96f7f');
+  } else if (type === 'boni') {
+    // Boni: curly fluffy light-brown hair, thin wire glasses, cream half-zip w/ navy collar
+    c.rect(8, 35, 32, 11, '#dfd7c8');
+    c.rect(10, 36, 28, 10, '#e8e1d3');
+    // Dark navy collar + half-zip line
+    c.rect(16, 34, 16, 4, '#24304a');
+    c.vline(24, 37, 6, '#5c667a');
+    c.hline(17, 42, 14, '#364566');
+    // Neck & face
+    c.rect(20, 31, 8, 5, '#d6a584');
+    c.ellipse(24, 22, 10, 10, '#e8ba9b');
+    c.rect(14, 15, 20, 12, '#e8ba9b');
+    // Curly bouncy light-brown hair
+    c.ellipse(24, 12, 13, 8, '#6e5038');
+    c.ellipse(15, 13, 5, 5, '#593e2a');
+    c.ellipse(33, 13, 5, 5, '#593e2a');
+    c.rect(16, 7, 5, 3, '#8c694d');
+    c.rect(25, 6, 6, 3, '#8c694d');
+    c.rect(14, 15, 4, 4, '#593e2a');
+    c.rect(30, 15, 4, 4, '#593e2a');
+    // Eyes & thin wire glasses
+    c.rect(17, 22, 3, 2, '#1f1816');
+    c.rect(28, 22, 3, 2, '#1f1816');
+    c.px(18, 22, '#ffffff');
+    c.px(29, 22, '#ffffff');
+    c.outlineRect(15, 20, 8, 6, '#7a8296');
+    c.outlineRect(25, 20, 8, 6, '#7a8296');
+    c.hline(23, 22, 2, '#7a8296');
+    // Friendly grin
+    c.px(24, 25, '#c48d6c');
+    c.hline(21, 29, 6, '#9c604e');
+    c.px(20, 28, '#9c604e');
+    c.px(27, 28, '#9c604e');
+  } else if (type === 'validol') {
+    // Validol: straight light-brown hair, thin wire glasses, white headphones around neck, dark olive/charcoal jacket w/ tan shoulders
+    c.rect(8, 35, 32, 11, '#262b28');
+    c.rect(10, 36, 28, 10, '#313632');
+    c.rect(9, 36, 6, 4, '#7d6b52');
+    c.rect(33, 36, 6, 4, '#7d6b52');
+    c.rect(19, 36, 10, 10, '#7c828c');
+    // Signature white over-ear headphones resting around neck!
+    c.rect(14, 33, 5, 7, '#eff2f8');
+    c.rect(29, 33, 5, 7, '#eff2f8');
+    c.rect(15, 34, 3, 5, '#cfd6e3');
+    c.rect(30, 34, 3, 5, '#cfd6e3');
+    c.hline(18, 35, 12, '#e2e6f0');
+    // Neck & slim face
+    c.rect(20, 31, 8, 5, '#deb496');
+    c.ellipse(24, 22, 9, 10, '#f0cbb0');
+    // Straight light-brown / ash-blond hair
+    c.ellipse(24, 13, 12, 7, '#7d6348');
+    c.rect(13, 12, 22, 6, '#7d6348');
+    c.rect(13, 15, 3, 8, '#664f38');
+    c.rect(32, 15, 3, 8, '#664f38');
+    c.hline(17, 9, 14, '#9c7e5e');
+    c.rect(16, 16, 6, 2, '#7d6348');
+    c.rect(25, 16, 7, 2, '#7d6348');
+    // Eyes & thin wire glasses
+    c.rect(17, 22, 3, 2, '#241e1a');
+    c.rect(28, 22, 3, 2, '#241e1a');
+    c.px(18, 22, '#ffffff');
+    c.px(29, 22, '#ffffff');
+    c.outlineRect(15, 20, 8, 6, '#848c9e');
+    c.outlineRect(25, 20, 8, 6, '#848c9e');
+    c.hline(23, 22, 2, '#848c9e');
+    // Calm chill smirk
+    c.px(24, 25, '#c99b7d');
+    c.hline(21, 29, 6, '#a36b58');
   }
 
   c.save(path.join(ASSETS, outRelPath));
@@ -765,6 +1042,60 @@ export const TILES = {
   SIGN_WC: 110,
   KITCHEN_TABLE: 111,
   WATER_COOLER: 112,
+
+  // Row 7 (113..128): Chapter 02 — Mall Atrium, Escalator & White Stone Bench
+  MALL_FLOOR: 113,
+  MALL_FLOOR_ACCENT: 114,
+  MALL_WALL_TOP: 115,
+  MALL_WALL_MID: 116,
+  MALL_WALL_BOT: 117,
+  ESCALATOR_STEP: 118,
+  ESCALATOR_RAIL_L: 119,
+  ESCALATOR_RAIL_R: 120,
+  STONE_BENCH_TL: 121,
+  STONE_BENCH_TM: 122,
+  STONE_BENCH_TR: 123,
+  STONE_BENCH_BL: 124,
+  STONE_BENCH_BM: 125,
+  STONE_BENCH_BR: 126,
+  MALL_PLANTER: 127,
+  MALL_RAILING: 128,
+
+  // Row 8 (129..144): Chapter 02 — Square Food Court & Miniso Store
+  FC_FLOOR: 129,
+  FC_TABLE: 130,
+  FC_TABLE_FOOD: 131,
+  FC_CHAIR: 132,
+  FC_COUNTER_RED: 133,
+  FC_COUNTER_TEAL: 134,
+  FC_COUNTER_GOLD: 135,
+  FC_COUNTER_BROWN: 136,
+  FC_SIGN_BURGER: 137,
+  FC_SIGN_NOODLE: 138,
+  FC_SIGN_PIZZA: 139,
+  FC_SIGN_COFFEE: 140,
+  MINISO_FLOOR: 141,
+  MINISO_WALL: 142,
+  MINISO_SHELF_PLUSH: 143,
+  MINISO_SHELF_PILLOW: 144,
+
+  // Row 9 (145..160): Chapter 02 — Miniso Details & Baku Evening / Icherisheher
+  MINISO_SIGN_L: 145,
+  MINISO_SIGN_R: 146,
+  MINISO_REGISTER: 147,
+  MINISO_BASKET: 148,
+  BAKU_PAVER: 149,
+  BAKU_PAVER_ALT: 150,
+  OLD_CITY_WALL_TOP: 151,
+  OLD_CITY_WALL_MID: 152,
+  OLD_CITY_WALL_BOT: 153,
+  OLD_CITY_ARCH: 154,
+  BOULEVARD_BENCH_L: 155,
+  BOULEVARD_BENCH_R: 156,
+  METRO_PLAZA_TILE: 157,
+  METRO_SIGN_POST: 158,
+  EVENING_BUSH: 159,
+  FC_TRASH_BIN: 160,
 };
 
 function drawTile(c, tileId, fn) {
@@ -1662,6 +1993,436 @@ function generateTileset() {
     c.px(x + 9, y + 9, '#d9535f');
   });
 
+  // --- ROW 7: Chapter 02 — Mall Atrium, Escalator & White Stone Bench ---
+  drawTile(c, TILES.MALL_FLOOR, (x, y) => {
+    c.rect(x, y, 16, 16, '#dad6ce');
+    c.hline(x, y, 16, '#e8e4dc');
+    c.vline(x, y, 16, '#e8e4dc');
+    c.hline(x, y + 15, 16, '#c7c2b8');
+    c.vline(x + 15, y, 16, '#c7c2b8');
+    c.px(x + 4, y + 4, '#edeae3');
+    c.px(x + 11, y + 11, '#cfc9bf');
+  });
+
+  drawTile(c, TILES.MALL_FLOOR_ACCENT, (x, y) => {
+    c.rect(x, y, 16, 16, '#cfc8bc');
+    c.outlineRect(x + 1, y + 1, 14, 14, '#b8b0a2');
+    c.rect(x + 6, y + 6, 4, 4, '#e6e0d5');
+  });
+
+  drawTile(c, TILES.MALL_WALL_TOP, (x, y) => {
+    c.rect(x, y, 16, 16, '#394154');
+    c.hline(x, y + 13, 16, '#505b73');
+    c.hline(x, y + 14, 16, '#f5e2ba'); // warm mall cornice LED strip
+    c.hline(x, y + 15, 16, '#b8a88a');
+  });
+
+  drawTile(c, TILES.MALL_WALL_MID, (x, y) => {
+    c.rect(x, y, 16, 16, '#c4bfb5');
+    c.rect(x + 2, y + 2, 12, 12, '#8fa6bd'); // reflective mall glass storefront
+    c.hline(x + 3, y + 3, 10, '#bcd3e8');
+    c.vline(x + 4, y + 4, 8, '#a4bdd6');
+    c.outlineRect(x + 2, y + 2, 12, 12, '#5a6375');
+  });
+
+  drawTile(c, TILES.MALL_WALL_BOT, (x, y) => {
+    c.rect(x, y, 16, 16, '#b3ada2');
+    c.hline(x, y, 16, '#d1ccc2');
+    c.rect(x, y + 12, 16, 4, '#7d7870');
+    c.hline(x, y + 15, 16, '#4f4c48');
+  });
+
+  drawTile(c, TILES.ESCALATOR_STEP, (x, y) => {
+    c.rect(x, y, 16, 16, '#626875');
+    for (let sy = 0; sy < 16; sy += 4) {
+      c.hline(x, y + sy, 16, '#878f9e');
+      c.hline(x, y + sy + 1, 16, '#4c525e');
+      c.hline(x + 1, y + sy + 3, 14, '#e8c24a'); // yellow escalator step safety edge!
+    }
+    c.vline(x, y, 16, '#333842');
+    c.vline(x + 15, y, 16, '#333842');
+  });
+
+  drawTile(c, TILES.ESCALATOR_RAIL_L, (x, y) => {
+    c.rect(x, y, 16, 16, '#dad6ce');
+    c.rect(x + 10, y, 6, 16, '#7b99b5'); // glass side panel
+    c.rect(x + 11, y, 3, 16, '#b3cee6');
+    c.rect(x + 12, y, 3, 16, '#1f232b'); // black moving handrail
+    c.vline(x + 13, y, 16, '#474e5e');
+  });
+
+  drawTile(c, TILES.ESCALATOR_RAIL_R, (x, y) => {
+    c.rect(x, y, 16, 16, '#dad6ce');
+    c.rect(x, y, 6, 16, '#7b99b5');
+    c.rect(x + 2, y, 3, 16, '#b3cee6');
+    c.rect(x + 1, y, 3, 16, '#1f232b');
+    c.vline(x + 2, y, 16, '#474e5e');
+  });
+
+  // Sculptural WHITE STONE BENCH ("белая скамейкообразная каменная лавка" in mall atrium!)
+  drawTile(c, TILES.STONE_BENCH_TL, (x, y) => {
+    c.rect(x, y, 16, 16, '#dad6ce');
+    c.rect(x + 3, y + 3, 13, 13, '#f5f3ee');
+    c.rect(x + 5, y + 1, 11, 2, '#f5f3ee');
+    c.hline(x + 5, y + 1, 11, '#ffffff');
+    c.vline(x + 3, y + 3, 13, '#ffffff');
+    c.px(x + 4, y + 2, '#ffffff');
+    c.hline(x + 5, y + 12, 11, '#dfd9ce'); // seat bevel
+  });
+
+  drawTile(c, TILES.STONE_BENCH_TM, (x, y) => {
+    c.rect(x, y, 16, 16, '#dad6ce');
+    c.rect(x, y + 1, 16, 15, '#f5f3ee');
+    c.hline(x, y + 1, 16, '#ffffff');
+    c.hline(x, y + 12, 16, '#dfd9ce');
+    c.px(x + 6, y + 6, '#ebe7df');
+    c.px(x + 12, y + 8, '#ebe7df');
+  });
+
+  drawTile(c, TILES.STONE_BENCH_TR, (x, y) => {
+    c.rect(x, y, 16, 16, '#dad6ce');
+    c.rect(x, y + 3, 13, 13, '#f5f3ee');
+    c.rect(x, y + 1, 11, 2, '#f5f3ee');
+    c.hline(x, y + 1, 11, '#ffffff');
+    c.vline(x + 12, y + 3, 13, '#cbc5ba');
+    c.hline(x, y + 12, 12, '#dfd9ce');
+  });
+
+  drawTile(c, TILES.STONE_BENCH_BL, (x, y) => {
+    c.rect(x, y, 16, 16, '#dad6ce');
+    c.rect(x + 3, y, 13, 11, '#eae6de');
+    c.rect(x + 4, y + 11, 12, 3, '#c7c1b6'); // stone plinth shadow
+    c.hline(x + 5, y + 14, 11, '#9e988e');
+    c.vline(x + 3, y, 11, '#ffffff');
+  });
+
+  drawTile(c, TILES.STONE_BENCH_BM, (x, y) => {
+    c.rect(x, y, 16, 16, '#dad6ce');
+    c.rect(x, y, 16, 11, '#eae6de');
+    c.rect(x, y + 11, 16, 3, '#c7c1b6');
+    c.hline(x, y + 14, 16, '#9e988e');
+  });
+
+  drawTile(c, TILES.STONE_BENCH_BR, (x, y) => {
+    c.rect(x, y, 16, 16, '#dad6ce');
+    c.rect(x, y, 13, 11, '#eae6de');
+    c.rect(x, y + 11, 12, 3, '#c7c1b6');
+    c.hline(x, y + 14, 11, '#9e988e');
+    c.vline(x + 12, y, 11, '#bdb7ac');
+  });
+
+  drawTile(c, TILES.MALL_PLANTER, (x, y) => {
+    c.rect(x, y, 16, 16, '#dad6ce');
+    c.rect(x + 2, y + 7, 12, 8, '#f0ede6');
+    c.outlineRect(x + 2, y + 7, 12, 8, '#aba59a');
+    c.ellipse(x + 8, y + 5, 5, 4, '#2f6e49');
+    c.ellipse(x + 7, y + 4, 3, 2, '#4ea36d');
+    c.px(x + 10, y + 4, '#65bf84');
+  });
+
+  drawTile(c, TILES.MALL_RAILING, (x, y) => {
+    c.rect(x, y, 16, 16, '#dad6ce');
+    c.rect(x, y + 5, 16, 7, '#8db2cf');
+    c.hline(x, y + 4, 16, '#cfd5de');
+    c.hline(x, y + 5, 16, '#ffffff');
+    c.hline(x, y + 12, 16, '#626a78');
+  });
+
+  // --- ROW 8: Square Food Court & Miniso Store ---
+  drawTile(c, TILES.FC_FLOOR, (x, y) => {
+    c.rect(x, y, 16, 16, '#dfd8cc');
+    c.rect(x, y, 8, 8, '#d4ccbe');
+    c.rect(x + 8, y + 8, 8, 8, '#d4ccbe');
+    c.hline(x, y + 15, 16, '#c4bba9');
+  });
+
+  drawTile(c, TILES.FC_TABLE, (x, y) => {
+    c.rect(x, y, 16, 16, '#dfd8cc');
+    c.rect(x + 2, y + 2, 12, 11, '#ede8de');
+    c.outlineRect(x + 2, y + 2, 12, 11, '#8c7d6b');
+    c.hline(x + 3, y + 13, 10, '#a3998b');
+  });
+
+  drawTile(c, TILES.FC_TABLE_FOOD, (x, y) => {
+    c.rect(x, y, 16, 16, '#dfd8cc');
+    c.rect(x + 2, y + 2, 12, 11, '#ede8de');
+    c.outlineRect(x + 2, y + 2, 12, 11, '#8c7d6b');
+    // Red & teal food trays + burgers + cups!
+    c.rect(x + 3, y + 4, 5, 4, '#c7424a');
+    c.rect(x + 4, y + 5, 2, 2, '#e8b35a'); // burger
+    c.px(x + 7, y + 5, '#ffffff'); // drink cup
+    c.rect(x + 9, y + 7, 4, 4, '#3c7a89');
+    c.rect(x + 10, y + 8, 2, 2, '#f2d388'); // fries
+  });
+
+  drawTile(c, TILES.FC_CHAIR, (x, y) => {
+    c.rect(x, y, 16, 16, '#dfd8cc');
+    c.rect(x + 4, y + 4, 8, 8, '#c97b5d');
+    c.outlineRect(x + 4, y + 4, 8, 8, '#7a4532');
+    c.hline(x + 5, y + 5, 6, '#e09a7e');
+  });
+
+  const drawFcCounter = (x, y, main, dark, accent) => {
+    c.rect(x, y, 16, 16, main);
+    c.rect(x, y, 16, 5, '#ede7dc'); // bright marble service top
+    c.hline(x, y + 4, 16, '#b8b0a3');
+    c.hline(x, y + 5, 16, accent);
+    c.hline(x, y + 14, 16, dark);
+    c.hline(x, y + 15, 16, '#1a1a22');
+  };
+
+  drawTile(c, TILES.FC_COUNTER_RED, (x, y) => drawFcCounter(x, y, '#b83942', '#7d2027', '#f2c14e'));
+  drawTile(c, TILES.FC_COUNTER_TEAL, (x, y) => drawFcCounter(x, y, '#2f7378', '#1d4c50', '#8ee3d5'));
+  drawTile(c, TILES.FC_COUNTER_GOLD, (x, y) => drawFcCounter(x, y, '#c48635', '#87571d', '#ffe18c'));
+  drawTile(c, TILES.FC_COUNTER_BROWN, (x, y) => drawFcCounter(x, y, '#634334', '#40281d', '#e6b88a'));
+
+  const drawFcSign = (x, y, bg, border, iconColor) => {
+    c.rect(x, y, 16, 16, '#2b3040');
+    c.rect(x + 1, y + 2, 14, 11, bg);
+    c.outlineRect(x + 1, y + 2, 14, 11, border);
+    c.rect(x + 4, y + 5, 8, 5, iconColor);
+    c.hline(x + 5, y + 7, 6, bg);
+  };
+
+  drawTile(c, TILES.FC_SIGN_BURGER, (x, y) => {
+    drawFcSign(x, y, '#c73640', '#ffd266', '#ffd266');
+    c.rect(x + 5, y + 4, 6, 2, '#f2b857'); // bun top
+    c.hline(x + 5, y + 6, 6, '#4fa85a'); // lettuce
+    c.hline(x + 5, y + 7, 6, '#6e3a24'); // patty
+    c.rect(x + 5, y + 8, 6, 2, '#f2b857'); // bun bot
+  });
+
+  drawTile(c, TILES.FC_SIGN_NOODLE, (x, y) => {
+    drawFcSign(x, y, '#26696e', '#99f0e2', '#fff4d4');
+    c.rect(x + 5, y + 7, 6, 3, '#f7f3e8'); // bowl
+    c.hline(x + 4, y + 5, 8, '#f2c14e'); // chopsticks
+  });
+
+  drawTile(c, TILES.FC_SIGN_PIZZA, (x, y) => {
+    drawFcSign(x, y, '#c97f28', '#ffe89c', '#ffe89c');
+    c.rect(x + 5, y + 5, 6, 5, '#f2c249');
+    c.px(x + 7, y + 7, '#c73640');
+    c.px(x + 9, y + 8, '#c73640');
+  });
+
+  drawTile(c, TILES.FC_SIGN_COFFEE, (x, y) => {
+    drawFcSign(x, y, '#543528', '#e8be92', '#f7f1e6');
+    c.rect(x + 5, y + 6, 5, 4, '#f7f1e6');
+    c.px(x + 10, y + 7, '#f7f1e6');
+    c.px(x + 7, y + 4, '#e8be92');
+  });
+
+  drawTile(c, TILES.MINISO_FLOOR, (x, y) => {
+    c.rect(x, y, 16, 16, '#eddcc7');
+    c.hline(x, y + 5, 16, '#dec8ae');
+    c.hline(x, y + 11, 16, '#dec8ae');
+    c.vline(x + 7, y, 5, '#e3ceb6');
+    c.vline(x + 13, y + 6, 5, '#e3ceb6');
+  });
+
+  drawTile(c, TILES.MINISO_WALL, (x, y) => {
+    c.rect(x, y, 16, 16, '#f7eff0');
+    c.hline(x, y, 16, '#e63946'); // Miniso crisp red accent trim
+    c.hline(x, y + 1, 16, '#e63946');
+    c.hline(x, y + 14, 16, '#e3d3d6');
+  });
+
+  drawTile(c, TILES.MINISO_SHELF_PLUSH, (x, y) => {
+    c.rect(x, y, 16, 16, '#f2e8e6');
+    c.outlineRect(x, y, 16, 16, '#c7b5b0');
+    c.hline(x + 1, y + 7, 14, '#d9c5be');
+    c.hline(x + 1, y + 14, 14, '#d9c5be');
+    // Top row: two tiny plush PANDAS!
+    for (const px of [2, 9]) {
+      c.rect(x + px, y + 2, 5, 5, '#ffffff');
+      c.px(x + px, y + 1, '#1a1b24');
+      c.px(x + px + 4, y + 1, '#1a1b24');
+      c.px(x + px + 1, y + 3, '#1a1b24');
+      c.px(x + px + 3, y + 3, '#1a1b24');
+      c.hline(x + px + 1, y + 6, 3, '#1a1b24');
+    }
+    // Bottom row: brown bear + pink bunny plush
+    c.rect(x + 2, y + 9, 5, 5, '#a87650');
+    c.px(x + 3, y + 10, '#1a1b24');
+    c.px(x + 5, y + 10, '#1a1b24');
+    c.rect(x + 9, y + 9, 5, 5, '#f2a2ba');
+    c.px(x + 10, y + 10, '#1a1b24');
+    c.px(x + 12, y + 10, '#1a1b24');
+  });
+
+  drawTile(c, TILES.MINISO_SHELF_PILLOW, (x, y) => {
+    // Iconic Miniso wall of colorful neck pillows from the photo! (pink, red, panda, blue)
+    c.rect(x, y, 16, 16, '#f5ecee');
+    c.outlineRect(x, y, 16, 16, '#cbb8bc');
+    const drawPillow = (px, py, col, hole) => {
+      c.rect(px, py, 6, 5, col);
+      c.rect(px + 2, py + 2, 2, 3, hole);
+    };
+    drawPillow(x + 1, y + 2, '#f29cb8', '#f5ecee'); // pink pillow
+    drawPillow(x + 9, y + 2, '#e04856', '#f5ecee'); // red pillow
+    drawPillow(x + 1, y + 9, '#7db4e8', '#f5ecee'); // blue pillow
+    drawPillow(x + 9, y + 9, '#ffffff', '#1a1b24'); // panda pillow
+  });
+
+  // --- ROW 9: Miniso Sign + Baku Evening Boulevard & Old City Fortress Walls ---
+  drawTile(c, TILES.MINISO_SIGN_L, (x, y) => {
+    c.rect(x, y, 16, 16, '#f7eff0');
+    c.rect(x + 1, y + 2, 15, 12, '#e63946'); // iconic Miniso red box
+    // Pixel "MIN"
+    c.rect(x + 3, y + 5, 1, 6, '#ffffff');
+    c.px(x + 4, y + 6, '#ffffff');
+    c.rect(x + 5, y + 5, 1, 6, '#ffffff');
+    c.rect(x + 8, y + 5, 1, 6, '#ffffff');
+    c.rect(x + 11, y + 5, 1, 6, '#ffffff');
+    c.px(x + 12, y + 6, '#ffffff');
+    c.px(x + 13, y + 8, '#ffffff');
+    c.rect(x + 14, y + 5, 1, 6, '#ffffff');
+  });
+
+  drawTile(c, TILES.MINISO_SIGN_R, (x, y) => {
+    c.rect(x, y, 16, 16, '#f7eff0');
+    c.rect(x, y + 2, 15, 12, '#e63946');
+    // Pixel "ISO"
+    c.rect(x + 1, y + 5, 1, 6, '#ffffff');
+    c.hline(x + 4, y + 5, 3, '#ffffff');
+    c.px(x + 4, y + 6, '#ffffff');
+    c.hline(x + 4, y + 7, 3, '#ffffff');
+    c.px(x + 6, y + 8, '#ffffff');
+    c.hline(x + 4, y + 10, 3, '#ffffff');
+    c.outlineRect(x + 9, y + 5, 4, 6, '#ffffff');
+  });
+
+  drawTile(c, TILES.MINISO_REGISTER, (x, y) => {
+    c.rect(x, y, 16, 16, '#ffffff');
+    c.outlineRect(x, y, 16, 16, '#d1c2c4');
+    c.rect(x + 3, y + 3, 7, 5, '#2b3040'); // POS monitor
+    c.rect(x + 4, y + 4, 5, 3, '#9bd6ff');
+    c.hline(x, y + 13, 16, '#e63946');
+  });
+
+  drawTile(c, TILES.MINISO_BASKET, (x, y) => {
+    c.rect(x, y, 16, 16, '#eddcc7');
+    c.rect(x + 2, y + 3, 12, 11, '#f7f4f0');
+    c.outlineRect(x + 2, y + 3, 12, 11, '#e63946');
+    // Plush panda peeking out of display bin!
+    c.rect(x + 5, y + 4, 6, 6, '#ffffff');
+    c.px(x + 5, y + 3, '#1a1b24');
+    c.px(x + 10, y + 3, '#1a1b24');
+    c.px(x + 6, y + 6, '#1a1b24');
+    c.px(x + 9, y + 6, '#1a1b24');
+    c.hline(x + 6, y + 9, 4, '#1a1b24');
+  });
+
+  drawTile(c, TILES.BAKU_PAVER, (x, y) => {
+    c.rect(x, y, 16, 16, '#3b3946');
+    c.hline(x, y, 16, '#4b4857');
+    c.hline(x, y + 8, 16, '#2f2d38');
+    c.vline(x + 7, y, 8, '#2f2d38');
+    c.vline(x + 15, y + 8, 8, '#2f2d38');
+    c.px(x + 3, y + 3, '#575261');
+    c.px(x + 11, y + 11, '#575261');
+  });
+
+  drawTile(c, TILES.BAKU_PAVER_ALT, (x, y) => {
+    c.rect(x, y, 16, 16, '#474352');
+    c.outlineRect(x + 1, y + 1, 14, 14, '#5e5663');
+    c.rect(x + 6, y + 6, 4, 4, '#6b6069');
+  });
+
+  // Icherisheher Old City Limestone Fortress Walls (golden-lit at evening!)
+  drawTile(c, TILES.OLD_CITY_WALL_TOP, (x, y) => {
+    c.rect(x, y, 16, 16, '#111629'); // evening sky behind merlons
+    // Crenellated fortress battlements
+    c.rect(x, y + 5, 6, 11, '#8c7656');
+    c.rect(x + 10, y + 5, 6, 11, '#8c7656');
+    c.rect(x, y + 10, 16, 6, '#7a664a');
+    c.hline(x, y + 5, 6, '#baa078');
+    c.hline(x + 10, y + 5, 6, '#baa078');
+    c.hline(x, y + 15, 16, '#574732');
+  });
+
+  drawTile(c, TILES.OLD_CITY_WALL_MID, (x, y) => {
+    c.rect(x, y, 16, 16, '#7a664a');
+    c.hline(x, y + 5, 16, '#594933');
+    c.hline(x, y + 11, 16, '#594933');
+    c.vline(x + 6, y, 5, '#594933');
+    c.vline(x + 12, y + 6, 5, '#594933');
+    c.vline(x + 4, y + 12, 4, '#594933');
+    c.rect(x + 1, y + 1, 4, 3, '#8f7959');
+    c.rect(x + 7, y + 7, 4, 3, '#8f7959');
+  });
+
+  drawTile(c, TILES.OLD_CITY_WALL_BOT, (x, y) => {
+    c.rect(x, y, 16, 16, '#6e5b41');
+    c.hline(x, y + 6, 16, '#4f402d');
+    // Warm golden architectural uplight wash at base of fortress wall!
+    c.rect(x + 3, y + 10, 10, 5, '#a88959');
+    c.rect(x + 5, y + 12, 6, 3, '#d9b573');
+    c.hline(x, y + 15, 16, '#3d3123');
+  });
+
+  drawTile(c, TILES.OLD_CITY_ARCH, (x, y) => {
+    c.rect(x, y, 16, 16, '#7a664a');
+    c.rect(x + 3, y + 3, 10, 13, '#332820');
+    c.rect(x + 5, y + 1, 6, 3, '#332820');
+    c.outlineRect(x + 3, y + 3, 10, 13, '#b89b6e');
+    c.rect(x + 6, y + 7, 4, 4, '#e6b865'); // warm fortress lantern inside arch!
+  });
+
+  drawTile(c, TILES.BOULEVARD_BENCH_L, (x, y) => {
+    c.rect(x, y, 16, 16, '#3b3946');
+    c.rect(x + 2, y + 4, 14, 7, '#6e4930');
+    c.hline(x + 2, y + 4, 14, '#966949');
+    c.hline(x + 2, y + 7, 14, '#4f3320');
+    c.rect(x + 2, y + 3, 2, 10, '#1d202b'); // wrought iron armrest
+  });
+
+  drawTile(c, TILES.BOULEVARD_BENCH_R, (x, y) => {
+    c.rect(x, y, 16, 16, '#3b3946');
+    c.rect(x, y + 4, 14, 7, '#6e4930');
+    c.hline(x, y + 4, 14, '#966949');
+    c.hline(x, y + 7, 14, '#4f3320');
+    c.rect(x + 12, y + 3, 2, 10, '#1d202b');
+  });
+
+  drawTile(c, TILES.METRO_PLAZA_TILE, (x, y) => {
+    c.rect(x, y, 16, 16, '#2e3342');
+    c.hline(x, y, 16, '#3b4254');
+    c.vline(x, y, 16, '#3b4254');
+    c.hline(x, y + 15, 16, '#232733');
+    c.px(x + 8, y + 8, '#464e63');
+  });
+
+  drawTile(c, TILES.METRO_SIGN_POST, (x, y) => {
+    c.rect(x, y, 16, 16, '#2e3342');
+    c.rect(x + 7, y + 8, 2, 8, '#555e73');
+    c.rect(x + 3, y + 1, 10, 8, '#1a2030');
+    c.outlineRect(x + 3, y + 1, 10, 8, '#e2c799');
+    // Glowing Baku Metro red "M"
+    c.vline(x + 5, y + 3, 4, '#f04856');
+    c.vline(x + 10, y + 3, 4, '#f04856');
+    c.px(x + 6, y + 4, '#f04856');
+    c.px(x + 9, y + 4, '#f04856');
+    c.rect(x + 7, y + 5, 2, 2, '#f04856');
+  });
+
+  drawTile(c, TILES.EVENING_BUSH, (x, y) => {
+    c.rect(x, y, 16, 16, '#3b3946');
+    c.rect(x + 1, y + 2, 14, 12, '#1e4230');
+    c.rect(x + 2, y + 3, 12, 9, '#2b5c42');
+    c.px(x + 4, y + 5, '#ffd980'); // warm fairy light dots!
+    c.px(x + 10, y + 4, '#ffd980');
+    c.px(x + 8, y + 9, '#ffd980');
+    c.px(x + 12, y + 8, '#488564');
+  });
+
+  drawTile(c, TILES.FC_TRASH_BIN, (x, y) => {
+    c.rect(x, y, 16, 16, '#dfd8cc');
+    c.rect(x + 3, y + 2, 10, 12, '#5e4c41');
+    c.outlineRect(x + 3, y + 2, 10, 12, '#362a23');
+    c.rect(x + 5, y + 4, 6, 3, '#1e1918'); // tray slot
+  });
+
   c.save(path.join(ASSETS, 'tilesets', 'twofloorsup_tileset.png'));
 }
 
@@ -1805,6 +2566,425 @@ function generateYapiSticker() {
   c.vline(34, 30, 9, ink);
 
   c.save(path.join(ASSETS, 'ui', 'yapi_sticker.png'));
+}
+
+// ============================================================================
+// 3D. CHAPTER 02 SPECIAL PIXEL ART — MINISO PANDA PHOTO (96x76)
+// ============================================================================
+function generateMinisoPandaPhoto() {
+  const c = new PixelCanvas(96, 76);
+
+  // Warm bright Miniso interior wall & shelving backdrop
+  c.rect(0, 0, 96, 76, '#f2e8e4');
+  // Red Miniso accent top frieze
+  c.rect(0, 0, 96, 6, '#e63946');
+  c.hline(0, 6, 96, '#c72834');
+
+  // Left shelf wall: colorful rows of Miniso plushies & neck pillows (pink, red, blue, panda!)
+  const drawShelfRack = (sx, w) => {
+    c.rect(sx, 7, w, 69, '#e6d8d2');
+    for (let row = 0; row < 4; row++) {
+      const ry = 10 + row * 16;
+      c.hline(sx, ry + 13, w, '#baa8a0');
+      c.hline(sx, ry + 14, w, '#9c8982');
+      const colors = [
+        ['#f29cb8', '#e64c5c'],
+        ['#7eb4e8', '#ffffff'],
+        ['#f2b366', '#f29cb8'],
+        ['#ffffff', '#7eb4e8'],
+      ][row];
+      for (let i = 0; i < 2; i++) {
+        const px = sx + 2 + i * 11;
+        const col = colors[i];
+        // Neck pillow / plush silhouette
+        c.rect(px, ry + 2, 9, 10, col);
+        c.outlineRect(px, ry + 2, 9, 10, '#3a3038');
+        if (col === '#ffffff') {
+          // Panda pillow ears & eyes!
+          c.rect(px + 1, ry + 1, 2, 2, '#181920');
+          c.rect(px + 6, ry + 1, 2, 2, '#181920');
+          c.px(px + 3, ry + 5, '#181920');
+          c.px(px + 5, ry + 5, '#181920');
+        } else {
+          c.rect(px + 3, ry + 5, 3, 4, '#e6d8d2');
+        }
+      }
+    }
+  };
+
+  drawShelfRack(1, 24);
+  drawShelfRack(71, 24);
+
+  // Middle pastel store aisle wall behind hero
+  c.rect(25, 7, 46, 69, '#f7f0ed');
+  c.vline(25, 7, 69, '#cab8b2');
+  c.vline(70, 7, 69, '#cab8b2');
+  // Background warm store lighting glow
+  c.rect(34, 8, 28, 3, '#fff9eb');
+
+  // --- PROTAGONIST IN CENTER (Black oversized SD hoodie, fluffy hair, glasses, smiling!) ---
+  // Oversized black hoodie shoulders & torso
+  c.rect(28, 42, 40, 34, '#161820');
+  c.rect(31, 43, 34, 33, '#1e212c');
+  c.hline(35, 43, 26, '#101218');
+  // Subtle dark-red chest emblem peeking above the panda
+  c.rect(42, 46, 12, 5, '#8f2430');
+  c.px(45, 47, '#1e212c');
+  c.px(50, 48, '#1e212c');
+
+  // Neck & head
+  c.rect(44, 36, 8, 7, '#c28d6b');
+  c.ellipse(48, 26, 10, 11, '#d9a480');
+  c.rect(38, 19, 20, 13, '#d9a480');
+  c.rect(37, 25, 2, 4, '#c7906e');
+  c.rect(57, 25, 2, 4, '#c7906e');
+
+  // Fluffy dark wavy hair
+  c.ellipse(48, 16, 13, 8, '#191b24');
+  c.rect(36, 13, 24, 8, '#191b24');
+  c.rect(39, 10, 4, 2, '#34394d');
+  c.rect(46, 9, 5, 2, '#34394d');
+  c.rect(53, 11, 4, 2, '#34394d');
+  c.rect(37, 17, 3, 5, '#12141c');
+  c.rect(56, 17, 3, 5, '#12141c');
+  c.rect(39, 19, 4, 3, '#191b24');
+  c.rect(44, 19, 5, 3, '#252938');
+  c.rect(50, 19, 6, 3, '#191b24');
+
+  // Eyes & signature rectangular black glasses w/ blue temple
+  c.rect(41, 26, 4, 2, '#14121c');
+  c.rect(51, 26, 4, 2, '#14121c');
+  c.px(42, 26, '#ffffff');
+  c.px(52, 26, '#ffffff');
+  c.outlineRect(39, 24, 8, 6, '#0f1118');
+  c.outlineRect(49, 24, 8, 6, '#0f1118');
+  c.hline(47, 25, 2, '#0f1118');
+  c.hline(37, 25, 2, '#3a72c8');
+  c.hline(57, 25, 2, '#3a72c8');
+  c.vline(48, 28, 3, '#b88261');
+  // Warm genuine smile
+  c.hline(44, 33, 8, '#9c634e');
+  c.px(43, 32, '#9c634e');
+  c.px(52, 32, '#9c634e');
+
+  // --- BIG CUTE PLUSH PANDA IN HIS ARMS! (We Bare Bears style) ---
+  const ink = '#14161e';
+  // Panda black ears
+  c.ellipse(39, 46, 4, 4, ink);
+  c.ellipse(57, 46, 4, 4, ink);
+  // Plush round white head & body
+  c.ellipse(48, 53, 12, 9, '#ffffff');
+  c.ellipse(48, 66, 13, 10, '#ffffff');
+  // Black chest/arm stripe
+  c.rect(36, 61, 24, 6, '#1a1c26');
+  // Cute oval black eye patches + sparkly eyes
+  c.ellipse(43, 52, 3, 2, '#181920');
+  c.ellipse(53, 52, 3, 2, '#181920');
+  c.px(43, 51, '#ffffff');
+  c.px(53, 51, '#ffffff');
+  // Tiny nose + sweet panda smile + pink cheek blush
+  c.rect(47, 54, 2, 2, '#181920');
+  c.px(46, 56, '#181920');
+  c.px(49, 56, '#181920');
+  c.rect(39, 55, 2, 1, '#f2a2b6');
+  c.rect(55, 55, 2, 1, '#f2a2b6');
+  // Soft shading on plush belly
+  c.hline(40, 72, 16, '#dde2eb');
+  // Hero's hoodie sleeves & hands hugging the panda from left & right!
+  c.rect(28, 55, 9, 10, '#14161e');
+  c.rect(59, 55, 9, 10, '#14161e');
+  c.rect(35, 57, 5, 6, '#d9a480');
+  c.rect(56, 57, 5, 6, '#d9a480');
+  c.outlineRect(35, 57, 5, 6, '#9c6c50');
+  c.outlineRect(56, 57, 5, 6, '#9c6c50');
+
+  // Subtle pixel camera corner frame hints
+  c.hline(3, 3, 5, '#ffffff');
+  c.vline(3, 3, 5, '#ffffff');
+  c.hline(88, 3, 5, '#ffffff');
+  c.vline(92, 3, 5, '#ffffff');
+
+  c.save(path.join(ASSETS, 'ui', 'miniso_panda_photo.png'));
+}
+
+// ============================================================================
+// 3E. CHAPTER 02 SPECIAL SPRITE — FIRST HUG AT ICHERISHEHER METRO (2 frames x 36x34 = 72x34)
+// ============================================================================
+function generateFirstHugSprite() {
+  const c = new PixelCanvas(72, 34);
+  const ink = '#101018';
+
+  for (let frame = 0; frame < 2; frame++) {
+    const ox = frame * 36;
+    const sway = frame === 1 ? 1 : 0;
+
+    // Shared warm ground shadow
+    c.ellipse(ox + 18, 31, 10, 2, '#070912aa');
+
+    // --- TALL MALE PROTAGONIST (left side, leaning gently right into the hug) ---
+    const mx = ox + 8;
+    const my = 3 + sway;
+    // Dark trousers & shoes
+    c.rect(mx + 2, 23, 3, 8, '#232630');
+    c.rect(mx + 6, 23, 3, 8, '#1a1c24');
+    c.rect(mx + 1, 29, 4, 2, '#14161e');
+    c.rect(mx + 6, 29, 4, 2, '#14161e');
+    // Black oversized hoodie torso
+    c.rect(mx + 1, my + 11, 10, 10, ink);
+    c.rect(mx + 2, my + 12, 8, 8, '#1c1f29');
+    c.px(mx + 5, my + 14, '#8f2430');
+    c.px(mx + 6, my + 15, '#8f2430');
+    // Head tilted gently toward her
+    c.rect(mx + 2, my + 1, 9, 10, ink);
+    c.rect(mx + 3, my + 2, 7, 8, '#d9a480');
+    // Fluffy dark wavy hair
+    c.rect(mx + 1, my, 11, 5, '#1b1d26');
+    c.rect(mx + 2, my - 1, 9, 2, '#1b1d26');
+    c.px(mx + 4, my - 1, '#3b4054');
+    c.px(mx + 8, my - 1, '#3b4054');
+    c.rect(mx + 1, my + 2, 3, 6, '#12141c');
+    // Side profile glasses & closed happy eye!
+    c.outlineRect(mx + 7, my + 5, 4, 3, '#141620');
+    c.px(mx + 6, my + 6, '#3a72c8');
+    c.hline(mx + 8, my + 6, 2, '#14121c');
+    c.px(mx + 9, my + 8, '#9c634e');
+
+    // --- PETITE AYLA (right side, dusty-pink jacket, wolf-cut bob w/ pink clip, hugging him!) ---
+    const ax = ox + 17;
+    const ay = 6 + sway;
+    // Wide dark jeans & white/pink sneakers
+    c.rect(ax + 2, 24, 3, 7, '#22242d');
+    c.rect(ax + 6, 24, 3, 7, '#191b24');
+    c.rect(ax + 2, 29, 4, 2, '#f0e8ec');
+    c.rect(ax + 6, 29, 4, 2, '#f0e8ec');
+    c.hline(ax + 2, 30, 4, '#cf7e96');
+    // Back dark espresso wolf-cut hair
+    c.rect(ax + 2, ay + 4, 10, 9, '#1c120f');
+    // Dusty-pink jacket torso pressed close
+    c.rect(ax, ay + 11, 10, 9, ink);
+    c.rect(ax + 1, ay + 12, 8, 7, '#cf7e96');
+    c.vline(ax + 8, ay + 12, 7, '#a65d75');
+    // Her head resting gently against his shoulder!
+    c.rect(ax + 1, ay + 1, 9, 9, ink);
+    c.rect(ax + 2, ay + 2, 7, 7, '#f0ccb6');
+    // Layered dark brown hair + cute pink hair clip
+    c.rect(ax + 1, ay, 10, 5, '#2e1f1a');
+    c.rect(ax + 2, ay - 1, 8, 2, '#2e1f1a');
+    c.rect(ax + 5, ay + 2, 6, 8, '#2e1f1a');
+    c.px(ax + 7, ay + 1, '#543b32');
+    c.hline(ax + 6, ay + 3, 2, '#ff9ec2'); // pink hair clip!
+    // Soft happy closed eye & blush
+    c.hline(ax + 2, ay + 6, 2, '#1c1520');
+    c.px(ax + 4, ay + 7, '#e8a8a8');
+
+    // --- WRAPPED ARMS IN THE HUG! ---
+    // His dark hoodie arm wrapping warmly around her pink jacket back
+    c.rect(mx + 8, my + 14, 13, 3, '#161820');
+    c.hline(mx + 9, my + 14, 11, '#262a38');
+    c.rect(ax + 4, my + 14, 3, 3, '#d9a480'); // his hand on her shoulder/back
+    // Her pink sleeve arm hugging around his waist
+    c.rect(mx + 6, ay + 14, 11, 3, '#cf7e96');
+    c.hline(mx + 7, ay + 14, 9, '#e096ac');
+    c.rect(mx + 5, ay + 14, 2, 2, '#f0ccb6');
+
+    // Subtle floating tiny warm golden heart-sparkle on frame 1 (delicate, not cheesy!)
+    if (frame === 1) {
+      c.px(ox + 17, 1, '#ffd98a');
+      c.px(ox + 19, 1, '#ffd98a');
+      c.rect(ox + 17, 2, 3, 1, '#ffd98a');
+      c.px(ox + 18, 3, '#ffd98a');
+    }
+  }
+
+  c.save(path.join(ASSETS, 'characters', 'special', 'first_hug.png'));
+}
+
+// ============================================================================
+// 3F. ICONIC BAKU LANDMARK — ICHERISHEHER METRO GLASS PYRAMID (128x96)
+// ============================================================================
+function generateIcherisheherPyramid() {
+  const c = new PixelCanvas(128, 96);
+
+  // Subtle dark granite plaza apron along bottom
+  c.rect(8, 84, 112, 10, '#262b38');
+  c.hline(8, 84, 112, '#41495e');
+  c.hline(12, 93, 104, '#181c26');
+
+  // --- THE ICONIC 14-METER GLASS & STEEL PYRAMID OF ICHERISHEHER METRO ---
+  // Apex at (64, 6), base from x=12..116 at y=86
+  const apexX = 64;
+  const apexY = 6;
+  const baseY = 86;
+  const halfBase = 52;
+
+  for (let y = apexY; y <= baseY; y++) {
+    const t = (y - apexY) / (baseY - apexY);
+    const hw = Math.round(t * halfBase);
+    const lx = apexX - hw;
+    const rx = apexX + hw;
+
+    for (let x = lx; x <= rx; x++) {
+      // Three visible architectural facets (left shadow-blue glass, center bright glowing glass, right dusk-teal glass)
+      const rel = hw > 0 ? (x - apexX) / hw : 0;
+      let col;
+      if (rel < -0.38) {
+        // Left sloped glass face (deep evening blue-teal reflection)
+        col = t > 0.65 ? '#2c4c6b' : '#213a54';
+      } else if (rel > 0.38) {
+        // Right sloped glass face (cooler dark slate glass)
+        col = t > 0.65 ? '#24405c' : '#1b3047';
+      } else {
+        // Front glowing triangular glass facade (warm station interior light bleeding through!)
+        if (t > 0.72) col = '#6fb2cc';
+        else if (t > 0.45) col = '#4b86a8';
+        else col = '#336385';
+      }
+      c.px(x, y, col);
+    }
+
+    // Steel pyramid outer edges
+    c.rect(lx - 1, y, 3, 1, '#151a26');
+    c.rect(rx - 1, y, 3, 1, '#151a26');
+    c.px(lx, y, '#73829c');
+    c.px(rx, y, '#58667d');
+
+    // Inner front-face ridge beams separating left/center/right pyramid facets
+    const ridgeL = apexX - Math.round(t * halfBase * 0.38);
+    const ridgeR = apexX + Math.round(t * halfBase * 0.38);
+    c.rect(ridgeL, y, 2, 1, '#1b2230');
+    c.rect(ridgeR - 1, y, 2, 1, '#1b2230');
+    c.px(ridgeL + 1, y, '#8ea4bf');
+  }
+
+  // Horizontal steel mullion glass grid bars across the pyramid!
+  for (const gy of [22, 36, 50, 64, 76]) {
+    const t = (gy - apexY) / (baseY - apexY);
+    const hw = Math.round(t * halfBase);
+    c.hline(apexX - hw, gy, hw * 2 + 1, '#1b2230');
+    c.hline(apexX - hw + 1, gy + 1, Math.max(0, hw * 2 - 1), '#8cbcd6');
+  }
+
+  // Subtle diagonal glass highlight reflection streak
+  for (let i = 0; i < 24; i++) {
+    c.px(56 - Math.floor(i * 0.3), 24 + i, '#a3d9f0');
+    c.px(57 - Math.floor(i * 0.3), 24 + i, '#a3d9f0');
+  }
+
+  // Warm interior glow spilling from lower lobby behind glass
+  c.rect(46, 56, 36, 30, '#e8c48244');
+
+  // --- ILLUMINATED ENTRANCE PORTAL & GLOWING RED "M" METRO EMBLEM ---
+  // Metallic entrance canopy frame
+  c.rect(44, 52, 40, 34, '#181e2b');
+  c.outlineRect(44, 52, 40, 34, '#92a5bf');
+  c.hline(45, 53, 38, '#d4e2f2');
+
+  // Glowing "M" Metro badge header box above doors
+  c.rect(52, 42, 24, 13, '#141926');
+  c.outlineRect(52, 42, 24, 13, '#e2c799');
+  // Crisp glowing Baku Metro "M"
+  c.rect(58, 45, 2, 7, '#ff4d5a');
+  c.rect(68, 45, 2, 7, '#ff4d5a');
+  c.rect(60, 46, 2, 2, '#ff4d5a');
+  c.rect(66, 46, 2, 2, '#ff4d5a');
+  c.rect(62, 48, 4, 2, '#ff4d5a');
+  c.px(58, 45, '#ff9aa2');
+  c.px(69, 45, '#ff9aa2');
+
+  // Glass sliding metro doors + warm golden-lit escalator vestibule inside!
+  c.rect(48, 57, 32, 29, '#f2d08a');
+  c.rect(50, 59, 28, 27, '#ffe7b3');
+  // Subtle escalator stairs descending inside the station
+  for (let sy = 67; sy < 86; sy += 3) {
+    c.hline(53, sy, 22, '#c9a66b');
+    c.hline(55, sy + 1, 18, '#a6824e');
+  }
+  // Glass door vertical steel frames
+  c.vline(56, 57, 29, '#2c3547');
+  c.vline(64, 57, 29, '#2c3547');
+  c.vline(72, 57, 29, '#2c3547');
+  c.hline(48, 57, 32, '#2c3547');
+  // Glass sheen bars on doors
+  c.vline(51, 60, 14, '#ffffffaa');
+  c.vline(67, 60, 14, '#ffffffaa');
+
+  // Pyramid illuminated steel apex cap
+  c.rect(62, 4, 5, 4, '#d9e8f5');
+  c.px(64, 3, '#fff3c4');
+
+  c.save(path.join(ASSETS, 'environments', 'icherisheher_pyramid.png'));
+}
+
+// ============================================================================
+// 3G. PANDA MINI-GAME SPRITES (24x24: panda_plush, panda_gold, neck_pillow)
+// ============================================================================
+function generatePandaGameSprites() {
+  const drawPanda = (outName, gold) => {
+    const c = new PixelCanvas(24, 24);
+    const ink = '#14161e';
+    const body = gold ? '#fff4cf' : '#ffffff';
+    const shade = gold ? '#ebd394' : '#d8dee8';
+    // Ears
+    c.rect(3, 2, 5, 5, ink);
+    c.rect(16, 2, 5, 5, ink);
+    // Head + body
+    c.ellipse(12, 10, 8, 7, body);
+    c.ellipse(12, 18, 7, 5, body);
+    c.outlineRect(5, 5, 14, 16, ink);
+    c.ellipse(12, 10, 7, 6, body);
+    c.ellipse(12, 18, 6, 4, body);
+    // Black arms/belly band
+    c.rect(5, 15, 14, 4, ink);
+    c.rect(9, 17, 6, 4, shade);
+    // Cute eye patches & bright eyes
+    c.rect(7, 8, 4, 4, ink);
+    c.rect(13, 8, 4, 4, ink);
+    c.px(8, 9, '#ffffff');
+    c.px(14, 9, '#ffffff');
+    // Nose & tiny blush
+    c.rect(11, 11, 2, 2, ink);
+    c.px(6, 12, '#f59ab4');
+    c.px(17, 12, '#f59ab4');
+    // Golden crown sparkle for bonus Panda!
+    if (gold) {
+      c.rect(8, 1, 8, 3, '#f2b830');
+      c.px(8, 0, '#ffe885');
+      c.px(12, 0, '#ffe885');
+      c.px(15, 0, '#ffe885');
+    }
+    c.save(path.join(ASSETS, 'ui', outName));
+  };
+
+  drawPanda('panda_plush.png', false);
+  drawPanda('panda_gold.png', true);
+
+  // Miniso U-shaped pink/red neck pillow (obstacle to dodge in the mini-game!)
+  const p = new PixelCanvas(24, 24);
+  p.ellipse(12, 12, 9, 8, '#e64c5c');
+  p.ellipse(12, 11, 8, 7, '#f2798f');
+  p.ellipse(12, 13, 4, 4, '#00000000'); // transparent center punched below
+  // Re-draw clean U-shape neck pillow explicitly:
+  const u = new PixelCanvas(24, 24);
+  const rim = '#7d2232';
+  const main = '#f0677e';
+  const hi = '#ffa6b8';
+  // Top arch
+  u.rect(5, 4, 14, 6, rim);
+  u.rect(6, 5, 12, 4, main);
+  u.hline(7, 5, 10, hi);
+  // Left arm
+  u.rect(3, 8, 6, 12, rim);
+  u.rect(4, 9, 4, 10, main);
+  u.vline(4, 9, 8, hi);
+  // Right arm
+  u.rect(15, 8, 6, 12, rim);
+  u.rect(16, 9, 4, 10, main);
+  u.vline(16, 9, 8, hi);
+  // Tiny price tag hanging on right
+  u.rect(19, 16, 4, 5, '#fff6d6');
+  u.outlineRect(19, 16, 4, 5, '#8c7246');
+  u.px(21, 18, '#e63946');
+  u.save(path.join(ASSETS, 'ui', 'neck_pillow.png'));
 }
 
 // ============================================================================
@@ -2153,6 +3333,114 @@ function generateAudio() {
     }
     writeWav(path.join(ASSETS, 'audio', 'sfx_msg_recv.wav'), s, sr);
   }
+
+  // 5. Chapter 02 Mall & Miniso Theme — upbeat warm indie daytime hangout groove
+  {
+    const mallLead = [
+      { step: 0, midi: 74, len: 2 },
+      { step: 2, midi: 76, len: 2 },
+      { step: 4, midi: 79, len: 3 },
+      { step: 8, midi: 76, len: 2 },
+      { step: 10, midi: 74, len: 2 },
+      { step: 12, midi: 71, len: 4 },
+      { step: 16, midi: 72, len: 2 },
+      { step: 18, midi: 74, len: 2 },
+      { step: 20, midi: 76, len: 3 },
+      { step: 24, midi: 79, len: 2 },
+      { step: 26, midi: 76, len: 2 },
+      { step: 28, midi: 74, len: 4 },
+    ];
+    const mallChords = [
+      { step: 0, midi: 62, len: 6 },
+      { step: 8, midi: 59, len: 6 },
+      { step: 16, midi: 60, len: 6 },
+      { step: 24, midi: 62, len: 6 },
+    ];
+    const mallBass = [
+      { step: 0, midi: 43, len: 2 },
+      { step: 4, midi: 47, len: 2 },
+      { step: 8, midi: 47, len: 2 },
+      { step: 12, midi: 50, len: 2 },
+      { step: 16, midi: 48, len: 2 },
+      { step: 20, midi: 52, len: 2 },
+      { step: 24, midi: 50, len: 2 },
+      { step: 28, midi: 45, len: 2 },
+    ];
+    writeWav(
+      path.join(ASSETS, 'audio', 'bgm_mall.wav'),
+      synthTrack(
+        114,
+        2,
+        32,
+        [
+          { wave: 'pulse25', gain: 0.095, pluck: true, notes: mallLead },
+          { wave: 'sine', gain: 0.1, notes: mallChords },
+          { wave: 'triangle', gain: 0.19, notes: mallBass },
+        ],
+        sr
+      ),
+      sr
+    );
+  }
+
+  // SFX: Food-court order buzzer ("пищалка" beep-beep-beep!)
+  {
+    const len = Math.floor(sr * 0.62);
+    const s = new Float32Array(len);
+    for (let i = 0; i < len; i++) {
+      const t = i / sr;
+      const inBeep =
+        (t >= 0.0 && t < 0.11) || (t >= 0.18 && t < 0.29) || (t >= 0.36 && t < 0.56);
+      if (!inBeep) continue;
+      const f = 1480;
+      const vib = Math.sin(2 * Math.PI * 36 * t) * 0.15 + 0.85;
+      s[i] = oscSample('pulse25', t * f) * 0.2 * vib;
+    }
+    writeWav(path.join(ASSETS, 'audio', 'sfx_buzzer.wav'), s, sr);
+  }
+
+  // SFX: Retro camera shutter click + flash pop!
+  {
+    const len = Math.floor(sr * 0.18);
+    const s = new Float32Array(len);
+    for (let i = 0; i < len; i++) {
+      const t = i / sr;
+      const click1 = t < 0.025 ? (Math.random() * 2 - 1) * Math.exp(-t * 95) * 0.45 : 0;
+      const click2 =
+        t > 0.055 && t < 0.095
+          ? (Math.random() * 2 - 1) * Math.exp(-(t - 0.055) * 75) * 0.35
+          : 0;
+      const chime = t > 0.04 ? Math.sin(2 * Math.PI * 1046.5 * t) * Math.exp(-(t - 0.04) * 24) * 0.14 : 0;
+      s[i] = click1 + click2 + chime;
+    }
+    writeWav(path.join(ASSETS, 'audio', 'sfx_camera.wav'), s, sr);
+  }
+
+  // SFX: Panda mini-game catch chime
+  {
+    const len = Math.floor(sr * 0.15);
+    const s = new Float32Array(len);
+    for (let i = 0; i < len; i++) {
+      const t = i / sr;
+      const f = i < len * 0.45 ? 659.25 : 987.77;
+      const env = Math.exp(-t * 14);
+      s[i] = oscSample('pulse25', t * f) * env * 0.2;
+    }
+    writeWav(path.join(ASSETS, 'audio', 'sfx_catch.wav'), s, sr);
+  }
+
+  // SFX: Panda mini-game miss / pillow bump
+  {
+    const len = Math.floor(sr * 0.16);
+    const s = new Float32Array(len);
+    for (let i = 0; i < len; i++) {
+      const t = i / sr;
+      const f = 220 - t * 420;
+      const env = Math.exp(-t * 12);
+      s[i] = oscSample('triangle', t * Math.max(90, f)) * env * 0.28;
+    }
+    writeWav(path.join(ASSETS, 'audio', 'sfx_miss.wav'), s, sr);
+  }
 }
 
 // ============================================================================
@@ -2197,6 +3485,31 @@ function main() {
     shoeSole: '#ded9cf',
   });
 
+  // 1c. Male Protagonist — Chapter 02 Mall & Miniso (oversized black hoodie w/ red gothic emblem)
+  const protagonistMallSpec = {
+    heightOffset: 0,
+    skin: '#d9a480',
+    skinShade: '#ba8463',
+    hair: '#1b1d26',
+    hairShade: '#11121a',
+    hairHighlight: '#3b4054',
+    hairStyle: 'fluffy_wavy',
+    glasses: true,
+    top: '#1b1e28',
+    topShade: '#11131a',
+    sleeve: '#161820',
+    chestEmblem: '#962834',
+    pants: '#232630',
+    pantsShade: '#171921',
+    shoes: '#181a22',
+    shoeSole: '#c7c2b8',
+  };
+  generateCharacterSheet('characters/protagonist/mall_hoodie.png', protagonistMallSpec);
+  generateCharacterSheet('characters/protagonist/mall_hoodie_panda.png', {
+    ...protagonistMallSpec,
+    holdingPanda: true,
+  });
+
   // 2. Female Protagonist — Chapter 01 First Meeting (ALL BLACK outfit + BLACK LIPSTICK + layered dark brown wolf-cut bob)
   generateCharacterSheet('characters/girlfriend/first_meeting.png', {
     heightOffset: 3, // Shorter petite silhouette compared to male protagonist
@@ -2217,6 +3530,29 @@ function main() {
     pants: '#1a1a22',
     pantsShade: '#0f0f15',
     shoes: '#0d0d12',
+  });
+
+  // 2b. Female Protagonist — Chapter 02 Mall & Metro (DUSTY-PINK jacket over light-pink top + pink hair clips + dark wide jeans!)
+  generateCharacterSheet('characters/girlfriend/mall_pink.png', {
+    heightOffset: 3,
+    skin: '#f0ccb6',
+    skinShade: '#d4ab94',
+    hair: '#2e1f1a',
+    hairShade: '#1c120f',
+    hairHighlight: '#543b32',
+    hairStyle: 'wolfcut',
+    hairClips: '#ff9ec2',
+    eyeliner: true,
+    rosyLips: true,
+    top: '#cf7e96', // dusty-pink collared jacket
+    topShade: '#a65d75',
+    sleeve: '#c27189',
+    innerShirt: '#f5cbd9', // light-pink star top underneath
+    collarColor: '#e096ac',
+    pants: '#22242d', // dark charcoal wide jeans
+    pantsShade: '#15171f',
+    shoes: '#f0e8ec',
+    shoeSole: '#cf7e96',
   });
 
   // 3. UNAY — Chapter 01 First Meeting (Cosplay-inspired outfit + prominent curved horns!)
@@ -2240,6 +3576,50 @@ function main() {
     pants: '#1e1929',
     pantsShade: '#130f1c',
     shoes: '#241429',
+  });
+
+  // 3b. BONI — Chapter 02 Friend ("в светлом с очками бони": curly brown hair, wire glasses, cream half-zip w/ navy collar)
+  generateCharacterSheet('characters/boni/mall.png', {
+    heightOffset: 0,
+    skin: '#e8ba9b',
+    skinShade: '#c99878',
+    hair: '#6e5038',
+    hairShade: '#4a3322',
+    hairHighlight: '#916e50',
+    hairStyle: 'curly_fluffy',
+    glasses: true,
+    glassesStyle: 'wire',
+    top: '#e3dcd0', // light cream sweatshirt
+    topShade: '#c4bcb0',
+    sleeve: '#d9d1c3',
+    collarColor: '#24304a', // dark navy half-zip collar
+    pants: '#545866',
+    pantsShade: '#3d404d',
+    shoes: '#c9ccd4',
+    shoeSole: '#f0f2f7',
+  });
+
+  // 3c. VALIDOL — Chapter 02 Friend ("в темном с очками волидол": straight light-brown hair, wire glasses, white neck headphones, dark jacket)
+  generateCharacterSheet('characters/validol/mall.png', {
+    heightOffset: 0,
+    skin: '#f0cbb0',
+    skinShade: '#cfa68a',
+    hair: '#7d6348',
+    hairShade: '#574330',
+    hairHighlight: '#a18262',
+    hairStyle: 'straight_fringe',
+    glasses: true,
+    glassesStyle: 'wire',
+    neckHeadphones: true,
+    top: '#2a2f2c', // dark olive/charcoal jacket
+    topShade: '#1b1f1d',
+    sleeve: '#232825',
+    shoulderPatch: '#7d6b52',
+    innerShirt: '#7c828c',
+    pants: '#232630',
+    pantsShade: '#161820',
+    shoes: '#1a1c24',
+    shoeSole: '#9fa5b3',
   });
 
   // 4. Background Group Chat Members (6 distinct casual silhouettes)
@@ -2337,16 +3717,24 @@ function main() {
   generatePortrait('characters/protagonist/portrait_first_meeting.png', 'protagonist');
   generatePortrait('characters/girlfriend/portrait_first_meeting.png', 'girlfriend');
   generatePortrait('characters/unay/portrait_first_meeting.png', 'unay');
+  generatePortrait('characters/protagonist/portrait_mall_hoodie.png', 'protagonist_mall');
+  generatePortrait('characters/girlfriend/portrait_mall_pink.png', 'girlfriend_mall');
+  generatePortrait('characters/boni/portrait_boni.png', 'boni');
+  generatePortrait('characters/validol/portrait_validol.png', 'validol');
 
   // 6. Tileset & Special Story Assets
   generateTileset();
   generateProtagonistInBed();
   generateYapiSticker();
+  generateMinisoPandaPhoto();
+  generateFirstHugSprite();
+  generateIcherisheherPyramid();
+  generatePandaGameSprites();
 
   // 7. Audio
   generateAudio();
 
-  console.log('Generated all TWO FLOORS UP Phase 01 pixel-art sprites, tilesets, portraits, and 8-bit audio assets.');
+  console.log('Generated all TWO FLOORS UP Phase 01 & Chapter 02 pixel-art sprites, tilesets, portraits, and 8-bit audio assets.');
 }
 
 main();

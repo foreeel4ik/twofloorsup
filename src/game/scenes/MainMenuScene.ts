@@ -3,6 +3,7 @@ import { GAME_HEIGHT, GAME_WIDTH, PALETTE, SCENE_KEYS } from '../config/gameConf
 import { buildStreetMap } from '../data/maps/phase01Maps';
 import { getNarrative } from '../data/narrative';
 import { audioSystem } from '../systems/AudioSystem';
+import { characterAppearanceSystem } from '../systems/CharacterAppearanceSystem';
 import { saveSystem } from '../systems/SaveSystem';
 import { buildPhaserMap, type BuiltTilemap } from '../../services/TiledMapBuilder';
 import { gameUI, type MenuOption } from '../../ui/GameUI';
@@ -59,27 +60,49 @@ export class MainMenuScene extends Phaser.Scene {
       options.push({
         id: 'continue',
         label: nar.ui.menuContinue,
-        action: () => this.launchScene(SCENE_KEYS.FIRST_PLAYABLE),
+        action: () => {
+          characterAppearanceSystem.setChapter('chapter_01');
+          this.launchScene(SCENE_KEYS.FIRST_PLAYABLE);
+        },
       });
       options.push({
         id: 'replay',
         label: nar.ui.menuReplayIntro,
-        action: () => this.launchScene(SCENE_KEYS.FIRST_MEETING),
+        action: () => {
+          characterAppearanceSystem.setChapter('chapter_01');
+          this.launchScene(SCENE_KEYS.FIRST_MEETING);
+        },
       });
       if (saveSystem.hasCompletedEpilogue()) {
         options.push({
           id: 'nov2',
           label: nar.ui.menuPlayNov2,
-          action: () => this.launchScene(SCENE_KEYS.HOME_AFTER_MEETUP),
+          action: () => {
+            characterAppearanceSystem.setChapter('chapter_01');
+            this.launchScene(SCENE_KEYS.HOME_AFTER_MEETUP);
+          },
         });
       }
     } else {
       options.push({
         id: 'begin',
         label: nar.ui.menuNewStory,
-        action: () => this.launchScene(SCENE_KEYS.FIRST_MEETING),
+        action: () => {
+          characterAppearanceSystem.setChapter('chapter_01');
+          this.launchScene(SCENE_KEYS.FIRST_MEETING);
+        },
       });
     }
+
+    // Chapter 02 directly accessible from the Main Menu!
+    options.push({
+      id: 'chapter_02',
+      label: nar.ui.menuChapter02,
+      action: () => {
+        characterAppearanceSystem.setChapter('chapter_02');
+        this.launchScene(SCENE_KEYS.CHAPTER_02_MALL);
+      },
+    });
 
     options.push({
       id: 'audio',

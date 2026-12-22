@@ -4,6 +4,8 @@ export interface SaveData {
   version: number;
   introCompleted: boolean;
   epilogueCompleted: boolean;
+  chapter02Completed: boolean;
+  pandaBestScore: number;
   activeChapter: string;
   lastScene: string;
   locale: SupportedLocale;
@@ -18,6 +20,8 @@ const DEFAULT_SAVE: SaveData = {
   version: 2,
   introCompleted: false,
   epilogueCompleted: false,
+  chapter02Completed: false,
+  pandaBestScore: 0,
   activeChapter: 'chapter_01',
   lastScene: 'FirstMeetingScene',
   locale: 'ru',
@@ -79,6 +83,18 @@ class SaveSystemManager {
     });
   }
 
+  public markChapter02Completed(): void {
+    this.save({
+      chapter02Completed: true,
+    });
+  }
+
+  public recordPandaScore(score: number): number {
+    const best = Math.max(this.load().pandaBestScore ?? 0, score);
+    this.save({ pandaBestScore: best });
+    return best;
+  }
+
   public recordInteraction(id: string): void {
     const current = this.load();
     if (!current.talkedTo.includes(id)) {
@@ -94,11 +110,17 @@ class SaveSystemManager {
     return this.load().epilogueCompleted;
   }
 
+  public hasCompletedChapter02(): boolean {
+    return this.load().chapter02Completed;
+  }
+
   public resetStoryProgress(): void {
     const current = this.load();
     this.save({
       introCompleted: false,
       epilogueCompleted: false,
+      chapter02Completed: false,
+      pandaBestScore: 0,
       activeChapter: 'chapter_01',
       lastScene: 'FirstMeetingScene',
       talkedTo: [],

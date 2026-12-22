@@ -10,6 +10,7 @@ export const SCENE_KEYS = {
   FIRST_MEETING: 'FirstMeetingScene',
   FIRST_PLAYABLE: 'FirstPlayableScene',
   HOME_AFTER_MEETUP: 'HomeAfterMeetupScene',
+  CHAPTER_02_MALL: 'Chapter02MallScene',
 } as const;
 
 export const FONT_FAMILY = '"Press Start 2P", "JetBrains Mono", monospace';
