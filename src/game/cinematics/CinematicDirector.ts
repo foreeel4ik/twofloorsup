@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { FONT_FAMILY, GAME_HEIGHT, GAME_WIDTH } from '../config/gameConfig';
+import { gameUI } from '../../ui/GameUI';
 
 export class CinematicCancelledError extends Error {
   constructor() {
@@ -10,7 +10,7 @@ export class CinematicCancelledError extends Error {
 
 /**
  * Reusable async cinematic sequence controller.
- * Provides safe timed waits, camera pans, zooms, fades, and subtle captions
+ * Provides safe timed waits, camera pans, zooms, fades, and crisp native-DPI banners/title cards
  * that abort cleanly if a replay is skipped or the scene shuts down.
  */
 export class CinematicDirector {
@@ -28,6 +28,8 @@ export class CinematicDirector {
       t.remove(false);
     }
     this.activeTimers = [];
+    gameUI.hideBanner();
+    gameUI.hideTitleCard();
   }
 
   public assertActive(): void {
@@ -128,112 +130,26 @@ export class CinematicDirector {
     });
   }
 
-  public showBanner(text: string, durationMs = 2000, y = 24): void {
+  public showBanner(text: string, durationMs = 2200): void {
     if (this.cancelled) return;
-    const label = this.scene.add
-      .text(GAME_WIDTH / 2, y, text, {
-        fontFamily: FONT_FAMILY,
-        fontSize: '7px',
-        color: '#f2b866',
-        resolution: 3,
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(8500);
-
-    const bg = this.scene.add
-      .rectangle(GAME_WIDTH / 2, y, label.width + 20, 17, 0x0b0e18, 0.84)
-      .setStrokeStyle(1, 0xe2c799, 0.72)
-      .setScrollFactor(0)
-      .setDepth(8499);
-
-    label.setAlpha(0);
-    bg.setAlpha(0);
-
-    this.scene.tweens.add({
-      targets: [bg, label],
-      alpha: 1,
-      duration: 380,
-      onComplete: () => {
-        const t = this.scene.time.delayedCall(durationMs, () => {
-          if (!label.active) return;
-          this.scene.tweens.add({
-            targets: [bg, label],
-            alpha: 0,
-            duration: 450,
-            onComplete: () => {
-              bg.destroy();
-              label.destroy();
-            },
-          });
-        });
-        this.activeTimers.push(t);
-      },
-    });
+    gameUI.showBanner(text, durationMs);
   }
 
   public async showTitleCard(
     mainText: string,
     subText: string,
-    holdMs = 2400,
-    mainSize = '15px'
+    holdMs = 2300
   ): Promise<void> {
     this.assertActive();
-
-    const backdrop = this.scene.add
-      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, 0x090b12, 1)
-      .setScrollFactor(0)
-      .setDepth(9500)
-      .setAlpha(0);
-
-    const main = this.scene.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 - 12, mainText, {
-        fontFamily: FONT_FAMILY,
-        fontSize: mainSize,
-        color: '#f4eee1',
-        resolution: 3,
-        align: 'center',
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(9502)
-      .setAlpha(0);
-
-    const rule = this.scene.add
-      .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 5, 148, 1, 0xf2b866, 0.85)
-      .setScrollFactor(0)
-      .setDepth(9502)
-      .setAlpha(0);
-
-    const sub = this.scene.add
-      .text(GAME_WIDTH / 2, GAME_HEIGHT / 2 + 18, subText, {
-        fontFamily: FONT_FAMILY,
-        fontSize: '7px',
-        color: '#f2b866',
-        resolution: 3,
-        align: 'center',
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(9502)
-      .setAlpha(0);
-
-    this.scene.tweens.add({ targets: backdrop, alpha: 1, duration: 700 });
-    await this.wait(480);
-    this.scene.tweens.add({ targets: main, alpha: 1, duration: 800 });
+    gameUI.hideBanner();
+    gameUI.showTitleCardElements(mainText, subText);
+    await this.wait(450);
+    gameUI.setTitleCardStage('main');
     await this.wait(500);
-    this.scene.tweens.add({ targets: [rule, sub], alpha: 1, duration: 700 });
+    gameUI.setTitleCardStage('sub');
     await this.wait(holdMs);
-
-    this.scene.tweens.add({
-      targets: [main, rule, sub],
-      alpha: 0,
-      duration: 650,
-    });
-    await this.wait(700);
-    if (backdrop.active) backdrop.destroy();
-    if (main.active) main.destroy();
-    if (rule.active) rule.destroy();
-    if (sub.active) sub.destroy();
+    gameUI.setTitleCardStage('fadeout');
+    await this.wait(650);
+    gameUI.hideTitleCard();
   }
 }

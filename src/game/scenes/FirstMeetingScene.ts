@@ -4,15 +4,13 @@ import {
   GAME_HEIGHT,
   GAME_WIDTH,
   PALETTE,
-  PIXEL_FONT_SMALL,
   SCENE_KEYS,
   TILE_SIZE,
 } from '../config/gameConfig';
 import { CinematicCancelledError, CinematicDirector } from '../cinematics/CinematicDirector';
 import {
-  buildAntiCafeMap,
+  buildAntiCafeFullMap,
   buildBedroomMap,
-  buildGroupRoomMap,
   buildStaircaseMap,
   buildStreetMap,
   type TiledCompatibleMap,
@@ -25,6 +23,7 @@ import { DialogueSystem } from '../systems/DialogueSystem';
 import { saveSystem } from '../systems/SaveSystem';
 import { TelegramOverlay } from '../systems/TelegramOverlay';
 import { buildPhaserMap, type BuiltTilemap } from '../../services/TiledMapBuilder';
+import { gameUI } from '../../ui/GameUI';
 import { mobileControls } from '../../ui/MobileControls';
 
 interface AmbientChatBubble {
@@ -36,14 +35,11 @@ interface AmbientChatBubble {
  * PHASE 01 CINEMATIC INTRODUCTION — THE FIRST MEETING
  *
  * Non-interactive scripted sequence:
- *  Scene 00 — Prologue (Aug 7, 2025 at home): thoughts + first Telegram message to Ayla ("можно в арт?" + "япи." sticker)
+ *  Scene 00 — Prologue (Aug 7, 2025 at home): thoughts + first Telegram message to Ayla ("можно в арт?" + "япи.")
  *  Scene 01 — Evening Street (establishing shot -> walk UP -> TURN LEFT)
  *  Scene 02 — Meeting UNAY (cosplay + horns + floating UNAY label -> building entrance)
  *  Scene 03 — The Stairs (FLOOR 1 -> FLOOR 2 -> turn RIGHT -> enter anti-cafe)
- *  Scene 04 — The Anti-Cafe (ENTER -> RIGHT -> LEFT -> LEFT -> DOOR -> GROUP ROOM)
- *  Scene 05 — The Group Room (lively group gathering)
- *  Scene 06 — The First Sight (focus on Ayla in all-black & black lipstick -> "Подожди… …а это КТО?")
- *  Scene 07 — End of Introduction (title card TWO FLOORS UP / НАЧАЛО -> FirstPlayableScene)
+ *  Scene 04–07 — Seamless 6-Zone Anti-Cafe (Hall 1 w/ L-Reception -> Window Corridor 2 -> Main Room 3 -> Ayla First Sight -> Title Card -> FirstPlayableScene)
  */
 export class FirstMeetingScene extends Phaser.Scene {
   private director!: CinematicDirector;
@@ -56,7 +52,6 @@ export class FirstMeetingScene extends Phaser.Scene {
   private backgroundChatterPaused = false;
   private skipAllowed = false;
   private skipping = false;
-  private skipLabel?: Phaser.GameObjects.Text;
   private letterboxTop?: Phaser.GameObjects.Rectangle;
   private letterboxBottom?: Phaser.GameObjects.Rectangle;
 
@@ -66,6 +61,10 @@ export class FirstMeetingScene extends Phaser.Scene {
 
   public create(): void {
     mobileControls.setEnabled(false);
+    gameUI.hideMenu();
+    gameUI.hideHud();
+    gameUI.hideBanner();
+    gameUI.hideTitleCard();
 
     this.cameras.main.setBackgroundColor(PALETTE.darkBackdrop);
     this.director = new CinematicDirector(this);
@@ -88,7 +87,7 @@ export class FirstMeetingScene extends Phaser.Scene {
       .setDepth(8200);
 
     if (saveSystem.hasCompletedIntro()) {
-      this.time.delayedCall(3200, () => {
+      this.time.delayedCall(2800, () => {
         if (!this.sys.isActive() || this.skipping) return;
         this.enableReplaySkip();
       });
@@ -99,6 +98,9 @@ export class FirstMeetingScene extends Phaser.Scene {
       this.director.cancel();
       this.dialogue.close();
       this.telegram.close();
+      gameUI.hideHud();
+      gameUI.hideBanner();
+      gameUI.hideTitleCard();
     });
 
     this.time.delayedCall(20, () => {
@@ -109,35 +111,22 @@ export class FirstMeetingScene extends Phaser.Scene {
   private enableReplaySkip(): void {
     this.skipAllowed = true;
     const nar = getNarrative();
-    this.skipLabel = this.add
-      .text(GAME_WIDTH - 8, 7, nar.ui.skipHint, {
-        fontFamily: PIXEL_FONT_SMALL,
-        fontSize: '8px',
-        color: '#a3acc7',
-        resolution: 3,
-      })
-      .setOrigin(1, 0.5)
-      .setScrollFactor(0)
-      .setDepth(8600)
-      .setAlpha(0)
-      .setInteractive({ useHandCursor: true });
-
-    this.tweens.add({ targets: this.skipLabel, alpha: 0.85, duration: 500 });
 
     const doSkip = () => {
       if (!this.skipAllowed || this.skipping) return;
       this.skipping = true;
       audioSystem.playSfx('sfx_select', 1.0, 0.5);
+      gameUI.hideHud();
       this.director.cancel();
       this.dialogue.close();
       this.telegram.close();
-      this.cameras.main.fadeOut(400, 9, 11, 18);
+      this.cameras.main.fadeOut(380, 9, 11, 18);
       this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
         this.scene.start(SCENE_KEYS.FIRST_PLAYABLE);
       });
     };
 
-    this.skipLabel.on('pointerdown', doSkip);
+    gameUI.showSkipButton(nar.ui.skipHint, doSkip);
     this.input.keyboard?.once('keydown-ESC', doSkip);
   }
 
@@ -270,8 +259,7 @@ export class FirstMeetingScene extends Phaser.Scene {
       await this.playScene00PrologueAug7();
       await this.playScene01And02Street();
       await this.playScene03Staircase();
-      await this.playScene04AntiCafe();
-      await this.playScene05To07GroupRoom();
+      await this.playScene04To07AntiCafeAndFirstSight();
 
       saveSystem.markIntroCompleted();
       this.scene.start(SCENE_KEYS.FIRST_PLAYABLE);
@@ -293,10 +281,8 @@ export class FirstMeetingScene extends Phaser.Scene {
 
     audioSystem.playBgm('bgm_menu', 900, 0.34);
 
-    // Protagonist sitting at home by his desk / scrolling phone on August 7 evening
     const hero = this.spawnCharacter('protagonist', 7.5, 6.2, 'up');
 
-    // Subtle bluish phone/monitor glow around him
     const screenGlow = this.add
       .circle(hero.sprite.x, hero.sprite.y - 12, 26, 0x7ab8ff, 0.16)
       .setDepth(4250)
@@ -314,18 +300,16 @@ export class FirstMeetingScene extends Phaser.Scene {
     cam.centerOn(11.5 * TILE_SIZE, 6.8 * TILE_SIZE);
 
     await this.director.fadeIn(750);
-    this.director.showBanner(pro.roomCaption, 2600, 26);
+    this.director.showBanner(pro.roomCaption, 2600);
     await this.director.wait(700);
 
-    // Inner RPG thoughts before opening Telegram
     await this.dialogue.playLines(pro.thoughtsBeforePhone, {
       allowManualAdvance: false,
       autoAdvanceMs: 1450,
-      charDelayMs: 28,
+      charDelayMs: 26,
     });
     this.director.assertActive();
 
-    // Small pause, turns toward screen, opens 8-bit Telegram with real Aug 7 messages!
     hero.playIdle('down');
     await this.director.wait(280);
 
@@ -340,16 +324,14 @@ export class FirstMeetingScene extends Phaser.Scene {
     });
     this.director.assertActive();
 
-    // Warm inner thoughts after Ayla replies with "япи."
     await this.dialogue.playLines(pro.thoughtsAfterPhone, {
       allowManualAdvance: false,
       autoAdvanceMs: 1650,
-      charDelayMs: 28,
+      charDelayMs: 26,
     });
     this.director.assertActive();
 
-    // Time-skip title card into the meetup evening
-    await this.director.showTitleCard(pro.timeSkipMain, pro.timeSkipSub, 1700, '10px');
+    await this.director.showTitleCard(pro.timeSkipMain, pro.timeSkipSub, 1700);
     this.director.assertActive();
   }
 
@@ -369,9 +351,9 @@ export class FirstMeetingScene extends Phaser.Scene {
     const cam = this.cameras.main;
     cam.centerOn(21 * TILE_SIZE, 11.5 * TILE_SIZE);
     await this.director.fadeIn(850);
-    this.director.showBanner(nar.cinematic.streetCaption, 2200, 26);
+    this.director.showBanner(nar.cinematic.streetCaption, 2200);
 
-    await this.director.wait(950);
+    await this.director.wait(900);
 
     const approachPromise = Promise.all([
       hero.walkTo(20.5 * TILE_SIZE, 14.5 * TILE_SIZE, 48, 'sfx_step', 'up'),
@@ -389,10 +371,9 @@ export class FirstMeetingScene extends Phaser.Scene {
     ]);
     this.director.assertActive();
 
-    // Clear pause before turning LEFT
     hero.playIdle('left');
     unay.playIdle('left');
-    await this.director.wait(260);
+    await this.director.wait(240);
 
     // --- SCENE 02 — TURN LEFT & REVEAL UNAY ---
     const walkSegment1 = Promise.all([
@@ -471,7 +452,7 @@ export class FirstMeetingScene extends Phaser.Scene {
     ]);
     this.director.assertActive();
 
-    this.director.showBanner(nar.cinematic.floor1Badge, 1400, 26);
+    this.director.showBanner(nar.cinematic.floor1Badge, 1400);
 
     await Promise.all([
       hero.walkTo(14.5 * TILE_SIZE, 16.0 * TILE_SIZE, 52, 'sfx_step', 'right'),
@@ -486,10 +467,9 @@ export class FirstMeetingScene extends Phaser.Scene {
     ]);
     this.director.assertActive();
 
-    this.director.showBanner(nar.cinematic.floor2Badge, 1400, 26);
+    this.director.showBanner(nar.cinematic.floor2Badge, 1400);
     await this.director.wait(240);
 
-    // Turn RIGHT on Floor 2 into anti-cafe door
     hero.playIdle('right');
     unay.playIdle('right');
     await this.director.wait(180);
@@ -505,97 +485,25 @@ export class FirstMeetingScene extends Phaser.Scene {
   }
 
   // ==========================================================================
-  // SCENE 04 — THE ANTI-CAFE
-  // Exact Route: ENTER ANTI-CAFE -> RIGHT -> LEFT (up) -> LEFT (left) -> DOOR -> GROUP ROOM
+  // SCENE 04–07 — SEAMLESS 6-ZONE ANTI-CAFE
+  // Hall 1 (L-Reception) -> Window Corridor 2 -> Main Group Room 3 -> Ayla First Sight -> Title Card
   // ==========================================================================
-  private async playScene04AntiCafe(): Promise<void> {
-    this.loadStageMap(buildAntiCafeMap());
+  private async playScene04To07AntiCafeAndFirstSight(): Promise<void> {
+    const nar = getNarrative();
+    this.loadStageMap(buildAntiCafeFullMap({ bathroomUnlocked: false }));
     audioSystem.playBgm('bgm_anticafe', 900);
 
-    const receptionist = this.spawnCharacter('npc_4', 5.8, 10.4, 'down');
-    const guest1 = this.spawnCharacter('npc_1', 12.4, 11.4, 'right');
-    const guest2 = this.spawnCharacter('npc_2', 14.6, 11.4, 'left');
-    const guest3 = this.spawnCharacter('npc_5', 17.4, 16.4, 'right');
-    const guest4 = this.spawnCharacter('npc_6', 19.6, 16.4, 'left');
-    this.addNpcChatLoop(receptionist, ['down', 'right', 'down'], 2400);
-    this.addNpcChatLoop(guest1, ['right', 'down'], 2100);
-    this.addNpcChatLoop(guest2, ['left', 'down'], 2500);
-    this.addNpcChatLoop(guest3, ['right', 'up'], 2200);
-    this.addNpcChatLoop(guest4, ['left', 'up'], 2600);
+    // Receptionist behind the L-shaped counter in Hall 1
+    const receptionist = this.spawnCharacter('npc_4', 9.0, 7.6, 'left');
+    this.addNpcChatLoop(receptionist, ['left', 'down'], 2500);
 
-    const hero = this.spawnCharacter('protagonist', 2.1, 14.3, 'right');
-    const unay = this.spawnCharacter('unay', 1.3, 14.7, 'right');
-
-    const cam = this.cameras.main;
-    cam.centerOn(6 * TILE_SIZE, 13.5 * TILE_SIZE);
-    cam.startFollow(hero.sprite, true, 0.09, 0.09);
-
-    await this.director.fadeIn(550);
-
-    // 1. WALK RIGHT through the main anti-cafe lounge
-    await Promise.all([
-      hero.walkTo(25.2 * TILE_SIZE, 14.3 * TILE_SIZE, 60, 'sfx_step', 'right'),
-      unay.walkTo(24.0 * TILE_SIZE, 14.7 * TILE_SIZE, 60, undefined, 'right'),
-    ]);
-    this.director.assertActive();
-
-    // 2. TURN LEFT (facing UP)
-    hero.playIdle('up');
-    await this.director.wait(130);
-    await Promise.all([
-      hero.walkTo(25.2 * TILE_SIZE, 5.6 * TILE_SIZE, 58, 'sfx_step', 'up'),
-      unay.walkPath(
-        [
-          { x: 25.2 * TILE_SIZE, y: 14.7 * TILE_SIZE, forcedDir: 'right' },
-          { x: 25.2 * TILE_SIZE, y: 6.7 * TILE_SIZE, forcedDir: 'up' },
-        ],
-        58
-      ),
-    ]);
-    this.director.assertActive();
-
-    // 3. IMMEDIATELY TURN LEFT AGAIN (facing LEFT)
-    hero.playIdle('left');
-    await this.director.wait(130);
-    await Promise.all([
-      hero.walkTo(13.2 * TILE_SIZE, 5.6 * TILE_SIZE, 56, 'sfx_step', 'left'),
-      unay.walkPath(
-        [
-          { x: 25.2 * TILE_SIZE, y: 5.6 * TILE_SIZE, forcedDir: 'up' },
-          { x: 14.5 * TILE_SIZE, y: 5.6 * TILE_SIZE, forcedDir: 'left' },
-        ],
-        56
-      ),
-    ]);
-    this.director.assertActive();
-
-    // 4. APPROACH GROUP ROOM DOOR & ENTER
-    hero.playIdle('left');
-    unay.playIdle('left');
-    await this.director.wait(280);
-    audioSystem.playSfx('sfx_door');
-    await Promise.all([
-      hero.walkTo(12.2 * TILE_SIZE, 5.6 * TILE_SIZE, 46, 'sfx_step', 'left'),
-      unay.walkTo(13.1 * TILE_SIZE, 5.6 * TILE_SIZE, 46, undefined, 'left'),
-    ]);
-    this.director.assertActive();
-
-    await this.director.fadeOut(500);
-  }
-
-  // ==========================================================================
-  // SCENE 05 — THE GROUP ROOM, SCENE 06 — THE FIRST SIGHT (AYLA), SCENE 07 — TITLE CARD
-  // ==========================================================================
-  private async playScene05To07GroupRoom(): Promise<void> {
-    const nar = getNarrative();
-    this.loadStageMap(buildGroupRoomMap());
-
-    const npc1 = this.spawnCharacter('npc_1', 6.4, 6.7, 'right');
-    const npc2 = this.spawnCharacter('npc_2', 8.0, 6.7, 'left');
-    const npc3 = this.spawnCharacter('npc_3', 9.4, 9.6, 'up');
-    const npc4 = this.spawnCharacter('npc_4', 12.6, 9.6, 'left');
-    const npc5 = this.spawnCharacter('npc_5', 14.8, 6.2, 'right');
-    const npc6 = this.spawnCharacter('npc_6', 16.0, 10.6, 'up');
+    // Lively group-chat background members inside Main Room 3 (x = 12..25, y = 4..13)
+    const npc1 = this.spawnCharacter('npc_1', 15.0, 6.8, 'right');
+    const npc2 = this.spawnCharacter('npc_2', 16.6, 6.8, 'left');
+    const npc3 = this.spawnCharacter('npc_3', 17.8, 9.8, 'up');
+    const npc4 = this.spawnCharacter('npc_4', 20.8, 9.8, 'left');
+    const npc5 = this.spawnCharacter('npc_5', 20.0, 6.4, 'right');
+    const npc6 = this.spawnCharacter('npc_6', 23.6, 9.8, 'up');
 
     this.addNpcChatLoop(npc1, ['right', 'down'], 1700);
     this.addNpcChatLoop(npc2, ['left', 'down'], 2000);
@@ -604,43 +512,87 @@ export class FirstMeetingScene extends Phaser.Scene {
     this.addNpcChatLoop(npc5, ['right', 'down'], 1900);
     this.addNpcChatLoop(npc6, ['up', 'left'], 2300);
 
-    // AYLA in all-black aesthetic + black lipstick + layered dark brown wolf-cut bob
-    const ayla = this.spawnCharacter('girlfriend', 17.8, 6.0, 'down');
+    // AYLA in all-black aesthetic + black lipstick + layered dark brown wolf-cut bob in Main Room 3!
+    const ayla = this.spawnCharacter('girlfriend', 22.8, 6.0, 'down');
 
-    const hero = this.spawnCharacter('protagonist', 1.8, 11.4, 'right');
-    const unay = this.spawnCharacter('unay', 1.2, 11.8, 'right');
+    // Protagonist & UNAY enter Main Hall 1 from the top-left entrance door (facing L-reception!)
+    const hero = this.spawnCharacter('protagonist', 2.2, 6.0, 'right');
+    const unay = this.spawnCharacter('unay', 1.4, 6.5, 'right');
 
     const cam = this.cameras.main;
-    cam.centerOn(9 * TILE_SIZE, 10 * TILE_SIZE);
+    cam.centerOn(6.5 * TILE_SIZE, 8.5 * TILE_SIZE);
+    cam.startFollow(hero.sprite, true, 0.09, 0.09);
 
-    await this.director.fadeIn(600);
+    await this.director.fadeIn(550);
 
+    // 1. Walk RIGHT into Hall 1 past the L-shaped reception counter
     await Promise.all([
-      hero.walkTo(5.6 * TILE_SIZE, 11.2 * TILE_SIZE, 48, 'sfx_step', 'right'),
+      hero.walkTo(5.4 * TILE_SIZE, 6.0 * TILE_SIZE, 54, 'sfx_step', 'right'),
+      unay.walkTo(4.2 * TILE_SIZE, 6.5 * TILE_SIZE, 54, undefined, 'right'),
+    ]);
+    this.director.assertActive();
+
+    // 2. Head DOWN from Hall 1 into Corridor 2 (with evening panoramic windows along the bottom!)
+    await Promise.all([
+      hero.walkTo(5.4 * TILE_SIZE, 17.2 * TILE_SIZE, 56, 'sfx_step', 'down'),
       unay.walkPath(
         [
-          { x: 4.0 * TILE_SIZE, y: 11.6 * TILE_SIZE, forcedDir: 'right' },
-          { x: 4.5 * TILE_SIZE, y: 8.6 * TILE_SIZE, forcedDir: 'up' },
+          { x: 5.4 * TILE_SIZE, y: 6.5 * TILE_SIZE, forcedDir: 'right' },
+          { x: 5.4 * TILE_SIZE, y: 15.8 * TILE_SIZE, forcedDir: 'down' },
         ],
-        50
+        56
+      ),
+    ]);
+    this.director.assertActive();
+
+    // 3. Walk RIGHT along Window Corridor 2 toward the lower-left door of Main Room 3
+    await Promise.all([
+      hero.walkTo(13.8 * TILE_SIZE, 17.2 * TILE_SIZE, 58, 'sfx_step', 'right'),
+      unay.walkPath(
+        [
+          { x: 5.4 * TILE_SIZE, y: 17.2 * TILE_SIZE, forcedDir: 'down' },
+          { x: 12.6 * TILE_SIZE, y: 17.2 * TILE_SIZE, forcedDir: 'right' },
+        ],
+        58
+      ),
+    ]);
+    this.director.assertActive();
+
+    // 4. Turn LEFT (UP) at the door of Main Room 3, open it, and step inside seamlessly!
+    hero.playIdle('up');
+    unay.playIdle('up');
+    await this.director.wait(220);
+    audioSystem.playSfx('sfx_door');
+
+    await Promise.all([
+      hero.walkTo(14.0 * TILE_SIZE, 11.4 * TILE_SIZE, 50, 'sfx_step', 'up'),
+      unay.walkPath(
+        [
+          { x: 13.8 * TILE_SIZE, y: 17.2 * TILE_SIZE, forcedDir: 'right' },
+          { x: 13.4 * TILE_SIZE, y: 11.8 * TILE_SIZE, forcedDir: 'up' },
+          { x: 13.4 * TILE_SIZE, y: 8.6 * TILE_SIZE, forcedDir: 'up' },
+        ],
+        52
       ),
     ]);
     this.director.assertActive();
     unay.playIdle('right');
 
+    // Protagonist pauses inside Main Room 3 and looks around
     hero.playIdle('up');
-    await this.director.wait(380);
+    await this.director.wait(360);
     hero.playIdle('left');
-    await this.director.wait(320);
+    await this.director.wait(300);
     hero.playIdle('right');
-    await this.director.wait(320);
+    await this.director.wait(300);
 
-    await this.director.panTo(11.5 * TILE_SIZE, 8.2 * TILE_SIZE, 1300, 'Sine.easeInOut');
-    await this.director.wait(400);
+    // Camera sweeps across Main Room 3 showing the lively group gathering...
+    await this.director.panTo(18.5 * TILE_SIZE, 8.2 * TILE_SIZE, 1250, 'Sine.easeInOut');
+    await this.director.wait(380);
 
-    // --- SCENE 06 — THE FIRST SIGHT ---
-    await this.director.panTo(17.4 * TILE_SIZE, 6.0 * TILE_SIZE, 1400, 'Sine.easeInOut');
-    await this.director.wait(450);
+    // --- SCENE 06 — THE FIRST SIGHT (AYLA) ---
+    await this.director.panTo(22.4 * TILE_SIZE, 6.2 * TILE_SIZE, 1350, 'Sine.easeInOut');
+    await this.director.wait(420);
 
     this.backgroundChatterPaused = true;
     audioSystem.playBgm('bgm_first_sight', 1200, 0.45);
@@ -653,45 +605,45 @@ export class FirstMeetingScene extends Phaser.Scene {
     this.stageExtras.push(softHalo);
     this.tweens.add({ targets: softHalo, alpha: 0.14, duration: 1100 });
 
-    await this.director.zoomTo(1.55, 1500, 'Sine.easeInOut');
+    await this.director.zoomTo(1.55, 1450, 'Sine.easeInOut');
     ayla.playIdle('left');
-    await this.director.wait(600);
+    await this.director.wait(560);
     ayla.playIdle('down');
-    await this.director.wait(500);
+    await this.director.wait(460);
 
     await Promise.all([
-      this.director.panTo(hero.sprite.x + 18, hero.sprite.y - 10, 1050, 'Sine.easeInOut'),
-      this.director.zoomTo(1.32, 1050, 'Sine.easeInOut'),
+      this.director.panTo(hero.sprite.x + 18, hero.sprite.y - 10, 1000, 'Sine.easeInOut'),
+      this.director.zoomTo(1.32, 1000, 'Sine.easeInOut'),
     ]);
     this.director.assertActive();
 
     hero.playIdle('right');
     hero.showReactionBubble('!', 1100);
-    await this.director.wait(500);
+    await this.director.wait(460);
 
     await this.dialogue.playLines(nar.cinematic.firstSightLines, {
       allowManualAdvance: false,
       autoAdvanceMs: 1350,
-      charDelayMs: 42,
+      charDelayMs: 36,
     });
     this.director.assertActive();
 
     // --- SCENE 07 — END OF INTRODUCTION ---
     this.tweens.add({ targets: softHalo, alpha: 0, duration: 850 });
     await Promise.all([
-      this.director.panTo(12 * TILE_SIZE, 8.2 * TILE_SIZE, 1300, 'Sine.easeInOut'),
-      this.director.zoomTo(1.0, 1300, 'Sine.easeInOut'),
+      this.director.panTo(18.5 * TILE_SIZE, 8.2 * TILE_SIZE, 1250, 'Sine.easeInOut'),
+      this.director.zoomTo(1.0, 1250, 'Sine.easeInOut'),
     ]);
     this.director.assertActive();
 
     this.backgroundChatterPaused = false;
-    await this.director.wait(950);
+    await this.director.wait(850);
 
     this.letterboxTop?.setAlpha(0);
     this.letterboxBottom?.setAlpha(0);
-    this.skipLabel?.setVisible(false);
+    gameUI.hideHud();
 
-    await this.director.showTitleCard(nar.cinematic.titleCardMain, nar.cinematic.titleCardSub, 2200);
+    await this.director.showTitleCard(nar.cinematic.titleCardMain, nar.cinematic.titleCardSub, 2100);
     this.director.assertActive();
   }
 }

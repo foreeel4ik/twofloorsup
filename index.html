@@ -18,13 +18,57 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Press+Start+2P&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div id="app">
       <div id="game-container" aria-label="Игровой экран TWO FLOORS UP"></div>
+
+      <!-- Crisp native-DPI HUD layer (zone banner, controls hint, skip button) -->
+      <div id="hud-overlay" class="hud-overlay hidden">
+        <div id="hud-zone" class="hud-zone"></div>
+        <button id="hud-skip" type="button" class="hud-skip hidden"></button>
+        <div id="hud-controls" class="hud-controls"></div>
+      </div>
+
+      <!-- Crisp native-DPI Cinematic Top Banner -->
+      <div id="banner-overlay" class="banner-overlay hidden" aria-live="polite">
+        <div id="banner-text" class="banner-pill"></div>
+      </div>
+
+      <!-- Crisp native-DPI RPG Dialogue Box -->
+      <div id="dialogue-overlay" class="dlg-overlay hidden" aria-live="polite">
+        <div id="dlg-box" class="dlg-box">
+          <div id="dlg-speaker" class="dlg-speaker hidden"></div>
+          <div class="dlg-inner">
+            <img id="dlg-portrait" class="dlg-portrait hidden" alt="" />
+            <div id="dlg-body" class="dlg-body"></div>
+          </div>
+          <div id="dlg-next" class="dlg-next hidden" aria-hidden="true">▼</div>
+        </div>
+      </div>
+
+      <!-- Crisp native-DPI Full-Screen Title Card -->
+      <div id="titlecard-overlay" class="tc-overlay hidden" aria-live="polite">
+        <div id="tc-quote" class="tc-quote hidden"></div>
+        <div id="tc-main" class="tc-main"></div>
+        <div id="tc-rule" class="tc-rule"></div>
+        <div id="tc-sub" class="tc-sub"></div>
+      </div>
+
+      <!-- Crisp native-DPI Menus & Modals (Main Menu, Pause, Go Home, Finale) -->
+      <div id="menu-overlay" class="menu-overlay hidden" role="dialog" aria-modal="true">
+        <div id="menu-card" class="menu-card">
+          <div id="menu-kicker" class="menu-kicker hidden"></div>
+          <h1 id="menu-title" class="menu-title"></h1>
+          <div id="menu-rule" class="menu-rule hidden"></div>
+          <div id="menu-subtitle" class="menu-subtitle hidden"></div>
+          <div id="menu-buttons" class="menu-buttons"></div>
+          <div id="menu-footer" class="menu-footer hidden"></div>
+        </div>
+      </div>
 
       <!-- Crisp retro 8-bit Telegram phone overlay -->
       <div id="telegram-overlay" class="tg-overlay hidden" aria-live="polite">

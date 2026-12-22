@@ -305,228 +305,271 @@ export function buildStaircaseMap(): TiledCompatibleMap {
 }
 
 /**
- * SCENE 04 — THE ANTI-CAFE INTERIOR (30x20 tiles)
- * Exact route: ENTER ANTI-CAFE (left door) -> WALK RIGHT -> TURN LEFT (up) -> TURN LEFT AGAIN (left) -> DOOR -> GROUP ROOM
+ * UNIFIED 6-ZONE ANTI-CAFE MAP (44x23 tiles) — Built 1:1 from the user's floorplan sketch:
+ *  1. Main Hall (top-left) + entry door top-left + L-shaped reception right in front of entry
+ *  2. Long Corridor (bottom) with evening windows along the bottom wall, connecting 1, 3, 4, and 6
+ *  3. Main Group Room (center-top) with chat members & Ayla; door at lower-left into Corridor 2
+ *  4. Vertical Corridor (between 3 and 5) leading up to Kitchen 5
+ *  5. Kitchen (top-right) — counter, sink, stove/kettle, fridge, water cooler, tea table
+ *  6. Toilet (bottom-right) — furnished inside (tiles, mirror, sink, toilet), door locked by default
  */
-export function buildAntiCafeMap(): TiledCompatibleMap {
-  const w = 30;
-  const h = 20;
+export function buildAntiCafeFullMap(options: { bathroomUnlocked?: boolean } = {}): TiledCompatibleMap {
+  const bathroomUnlocked = options.bathroomUnlocked ?? false;
+  const w = 44;
+  const h = 23;
   const ground = createGrid(w, h, TILES.WALL_VOID);
   const walls = createGrid(w, h, 0);
   const decor = createGrid(w, h, 0);
   const overlay = createGrid(w, h, 0);
   const objects: TiledRectObject[] = [];
 
-  // Interior hardwood floor (x = 2..27, y = 4..17)
-  for (let y = 4; y <= 17; y++) {
-    for (let x = 2; x <= 27; x++) {
-      setTile(ground, w, x, y, (x + y) % 2 === 0 ? TILES.WOOD_FLOOR : TILES.WOOD_FLOOR_ALT);
+  const paintWood = (x0: number, y0: number, rw: number, rh: number) => {
+    for (let y = y0; y < y0 + rh; y++) {
+      for (let x = x0; x < x0 + rw; x++) {
+        setTile(ground, w, x, y, (x + y) % 2 === 0 ? TILES.WOOD_FLOOR : TILES.WOOD_FLOOR_ALT);
+      }
     }
+  };
+
+  // --- ZONE 1: MAIN HALL & L-SHAPED RECEPTION (x = 2..10, y = 4..13) ---
+  paintWood(2, 4, 9, 10);
+  fillRect(walls, w, 1, 1, 11, 1, TILES.CAFE_WALL_TOP);
+  fillRect(walls, w, 1, 2, 11, 1, TILES.CAFE_WALL_MID);
+  fillRect(walls, w, 1, 3, 11, 1, TILES.CAFE_WALL_BOT);
+  setTile(walls, w, 4, 2, TILES.CAFE_WALL_LIGHTS);
+  setTile(walls, w, 7, 2, TILES.CHALKBOARD);
+  setTile(walls, w, 8, 2, TILES.CHALKBOARD);
+  setTile(walls, w, 10, 2, TILES.CAFE_WALL_LIGHTS);
+
+  // Left outer wall of Hall 1 + Corridor 2 (x = 1, y = 2..20)
+  for (let y = 2; y <= 20; y++) {
+    setTile(walls, w, 1, y, TILES.CAFE_WALL_BOT);
   }
+  // Entry door from 2F stairwell at top-left of Hall 1 (x = 1, y = 5..6)
+  setTile(walls, w, 1, 5, 0);
+  setTile(walls, w, 1, 6, 0);
+  setTile(ground, w, 1, 5, TILES.GROUP_DOOR_OPEN);
+  setTile(ground, w, 1, 6, TILES.GROUP_DOOR_OPEN);
 
-  // Patterned runner carpet highlighting the real corridor flow: RIGHT -> UP -> LEFT -> GROUP DOOR!
-  for (let x = 2; x <= 25; x++) setTile(ground, w, x, 14, TILES.CARPET_HALL);
-  for (let y = 5; y <= 14; y++) setTile(ground, w, 25, y, TILES.CARPET_HALL);
-  for (let x = 13; x <= 25; x++) setTile(ground, w, x, 5, TILES.CARPET_HALL);
+  // L-shaped reception desk right in front of the entrance (matching sketch!)
+  setTile(decor, w, 7, 6, TILES.COUNTER_TOP);
+  setTile(decor, w, 8, 6, TILES.COUNTER_TEA);
+  setTile(decor, w, 9, 6, TILES.COUNTER_TOP);
+  setTile(decor, w, 10, 6, TILES.COUNTER_FRONT);
+  setTile(decor, w, 7, 7, TILES.COUNTER_FRONT);
+  setTile(decor, w, 7, 8, TILES.COUNTER_FRONT);
+  setTile(decor, w, 7, 9, TILES.COUNTER_FRONT);
+  setTile(decor, w, 3, 4, TILES.PLANT_POT);
+  setTile(decor, w, 2, 11, TILES.SOFA_V);
+  setTile(decor, w, 2, 12, TILES.SOFA_V);
 
-  // Outer perimeter walls
-  fillRect(walls, w, 1, 1, 28, 1, TILES.CAFE_WALL_TOP);
-  fillRect(walls, w, 1, 2, 28, 1, TILES.CAFE_WALL_MID);
-  fillRect(walls, w, 1, 3, 28, 1, TILES.CAFE_WALL_BOT);
-  for (let x = 14; x <= 26; x += 2) {
+  // --- ZONE 3: MAIN GROUP ROOM — AYLA & CHAT MEMBERS (x = 12..25, y = 4..13) ---
+  paintWood(12, 4, 14, 10);
+  fillRect(ground, w, 14, 6, 10, 6, TILES.CARPET_GROUP);
+  fillRect(walls, w, 11, 1, 16, 1, TILES.CAFE_WALL_TOP);
+  fillRect(walls, w, 11, 2, 16, 1, TILES.CAFE_WALL_MID);
+  fillRect(walls, w, 11, 3, 16, 1, TILES.CAFE_WALL_BOT);
+
+  for (let x = 13; x <= 25; x += 2) {
     setTile(walls, w, x, 2, TILES.CAFE_WALL_LIGHTS);
   }
+  setTile(walls, w, 13, 2, TILES.BOOKSHELF_TOP);
+  setTile(walls, w, 13, 3, TILES.BOOKSHELF_BOT);
   setTile(walls, w, 17, 2, TILES.POSTER_WALL);
   setTile(walls, w, 21, 2, TILES.WALL_POSTER_MUSIC);
+  setTile(walls, w, 24, 2, TILES.POSTER_WALL);
 
-  // Side walls & bottom wall
-  for (let y = 2; y <= 18; y++) {
-    setTile(walls, w, 1, y, TILES.CAFE_WALL_BOT);
-    setTile(walls, w, 28, y, TILES.CAFE_WALL_BOT);
-  }
-  fillRect(walls, w, 1, 18, 28, 1, TILES.CAFE_WALL_TOP);
-
-  // Entrance door on LEFT wall (y = 14) from the 2F staircase
-  setTile(walls, w, 1, 14, 0);
-  setTile(ground, w, 1, 14, TILES.GROUP_DOOR_OPEN);
-
-  // --- CENTRAL PARTITION WALL forming the real corridor U-turn ---
-  // Group Room exterior partition sits at x = 2..12, y = 4..8, and lounge divider at x = 12..22, y = 7..9
-  fillRect(walls, w, 2, 4, 11, 5, TILES.WALL_VOID);
-  fillRect(walls, w, 12, 4, 1, 5, TILES.CAFE_WALL_BOT);
-  fillRect(walls, w, 2, 7, 21, 1, TILES.CAFE_WALL_TOP);
-  fillRect(walls, w, 2, 8, 21, 1, TILES.CAFE_WALL_MID);
-  fillRect(walls, w, 2, 9, 21, 1, TILES.CAFE_WALL_BOT);
-
-  // String lights & chalkboard on the lounge interior wall
-  setTile(walls, w, 5, 8, TILES.CHALKBOARD);
-  setTile(walls, w, 6, 8, TILES.CHALKBOARD);
-  setTile(walls, w, 10, 8, TILES.CAFE_WALL_LIGHTS);
-  setTile(walls, w, 14, 8, TILES.POSTER_WALL);
-  setTile(walls, w, 18, 8, TILES.CAFE_WALL_LIGHTS);
-
-  // GROUP ROOM DOOR at end of upper-left corridor (x = 12, y = 5)
-  setTile(walls, w, 12, 5, 0);
-  setTile(ground, w, 12, 5, TILES.GROUP_DOOR_OPEN);
-
-  // --- RECEPTION DESK (top-left of main lounge, x = 4..8, y = 10..11) ---
-  setTile(decor, w, 4, 11, TILES.COUNTER_FRONT);
-  setTile(decor, w, 5, 11, TILES.COUNTER_TEA);
-  setTile(decor, w, 6, 11, TILES.COUNTER_TOP);
-  setTile(decor, w, 7, 11, TILES.COUNTER_FRONT);
-  setTile(decor, w, 8, 11, TILES.PLANT_POT);
-
-  // --- TABLES, CHAIRS, SOFAS & DECOR IN MAIN LOUNGE ---
-  // Upper row tables (above runner carpet)
-  setTile(decor, w, 12, 11, TILES.CHAIR_WOOD);
-  setTile(decor, w, 13, 11, TILES.TABLE_GAMES);
-  setTile(decor, w, 14, 11, TILES.CHAIR_WOOD);
-
-  setTile(decor, w, 18, 11, TILES.CHAIR_WOOD);
-  setTile(decor, w, 19, 11, TILES.TABLE_TEA);
-  setTile(decor, w, 20, 11, TILES.CHAIR_WOOD);
-
-  // Lower row seating (below runner carpet, y = 16)
-  setTile(decor, w, 5, 16, TILES.SOFA_L);
-  setTile(decor, w, 6, 16, TILES.SOFA_M);
-  setTile(decor, w, 7, 16, TILES.SOFA_R);
-
-  setTile(decor, w, 11, 16, TILES.CHAIR_WOOD);
-  setTile(decor, w, 12, 16, TILES.TABLE_TEA);
-  setTile(decor, w, 13, 16, TILES.CHAIR_WOOD);
-
-  setTile(decor, w, 17, 16, TILES.CHAIR_WOOD);
-  setTile(decor, w, 18, 16, TILES.TABLE_GAMES);
-  setTile(decor, w, 19, 16, TILES.CHAIR_WOOD);
-
-  // Corner lamps & bookshelves
-  setTile(decor, w, 27, 4, TILES.LAMP_FLOOR);
-  setTile(decor, w, 27, 16, TILES.PLANT_POT);
-  setTile(decor, w, 22, 16, TILES.POUF_BLUE);
-  setTile(decor, w, 23, 16, TILES.POUF_PLUM);
-  setTile(walls, w, 25, 2, TILES.BOOKSHELF_TOP);
-  setTile(walls, w, 25, 3, TILES.BOOKSHELF_BOT);
-
-  // Warm interior pendant lights
-  const lamps = [
-    { x: 6, y: 12, r: 52 },
-    { x: 13, y: 13, r: 54 },
-    { x: 20, y: 13, r: 54 },
-    { x: 25, y: 8, r: 46 },
-    { x: 18, y: 5, r: 44 },
-    { x: 13, y: 5.5, r: 36 },
-  ];
-  lamps.forEach((l, i) => {
-    objects.push({
-      id: `cafe_light_${i}`,
-      name: `Cafe Lamp ${i}`,
-      type: 'light',
-      x: l.x * TILE_SIZE,
-      y: l.y * TILE_SIZE,
-      width: 16,
-      height: 16,
-      properties: { radius: l.r, color: 0xffca78, alpha: 0.16 },
-    });
-  });
-
-  return {
-    name: 'anticafe',
-    width: w,
-    height: h,
-    tilewidth: TILE_SIZE,
-    tileheight: TILE_SIZE,
-    layers: { ground, walls, decor, overlay },
-    objects,
-  };
-}
-
-/**
- * SCENE 05, 06, 07 & PLAYABLE — THE GROUP ROOM (24x16 tiles)
- * Lively private anti-cafe gathering room where the group chat meets.
- */
-export function buildGroupRoomMap(): TiledCompatibleMap {
-  const w = 24;
-  const h = 16;
-  const ground = createGrid(w, h, TILES.WALL_VOID);
-  const walls = createGrid(w, h, 0);
-  const decor = createGrid(w, h, 0);
-  const overlay = createGrid(w, h, 0);
-  const objects: TiledRectObject[] = [];
-
-  // Hardwood floor (x = 2..21, y = 4..13)
-  for (let y = 4; y <= 13; y++) {
-    for (let x = 2; x <= 21; x++) {
-      setTile(ground, w, x, y, (x + y) % 2 === 0 ? TILES.WOOD_FLOOR : TILES.WOOD_FLOOR_ALT);
-    }
-  }
-
-  // Central cozy rug
-  fillRect(ground, w, 7, 6, 10, 6, TILES.CARPET_GROUP);
-
-  // Perimeter walls
-  fillRect(walls, w, 1, 1, 22, 1, TILES.CAFE_WALL_TOP);
-  fillRect(walls, w, 1, 2, 22, 1, TILES.CAFE_WALL_MID);
-  fillRect(walls, w, 1, 3, 22, 1, TILES.CAFE_WALL_BOT);
-
-  // Back wall string lights, posters & board-game bookshelves
-  for (let x = 3; x <= 20; x += 2) {
-    setTile(walls, w, x, 2, TILES.CAFE_WALL_LIGHTS);
-  }
-  setTile(walls, w, 4, 2, TILES.BOOKSHELF_TOP);
-  setTile(walls, w, 4, 3, TILES.BOOKSHELF_BOT);
-  setTile(walls, w, 8, 2, TILES.POSTER_WALL);
-  setTile(walls, w, 14, 2, TILES.WALL_POSTER_MUSIC);
-  setTile(walls, w, 19, 2, TILES.POSTER_WALL);
-
-  // Side walls & bottom wall
+  // Vertical divider walls: 1|3 (x = 11) and 3|4 (x = 26)
   for (let y = 2; y <= 14; y++) {
-    setTile(walls, w, 1, y, TILES.CAFE_WALL_BOT);
-    setTile(walls, w, 22, y, TILES.CAFE_WALL_BOT);
+    setTile(walls, w, 11, y, TILES.CAFE_WALL_BOT);
+    setTile(walls, w, 26, y, TILES.CAFE_WALL_BOT);
   }
-  fillRect(walls, w, 1, 14, 22, 1, TILES.CAFE_WALL_TOP);
 
-  // Entry doorway on the left wall (y = 11)
-  setTile(walls, w, 1, 11, 0);
-  setTile(ground, w, 1, 11, TILES.GROUP_DOOR_OPEN);
+  // Room 3 furniture
+  setTile(decor, w, 16, 4, TILES.TABLE_TEA);
+  setTile(decor, w, 17, 4, TILES.TABLE_WOOD);
+  setTile(decor, w, 21, 4, TILES.SOFA_L);
+  setTile(decor, w, 22, 4, TILES.SOFA_M);
+  setTile(decor, w, 23, 4, TILES.SOFA_R);
+  setTile(decor, w, 25, 4, TILES.LAMP_FLOOR);
 
-  // --- FURNITURE ---
-  // Upper-right lounge sofa (where the female protagonist stands/relaxes nearby!)
-  setTile(decor, w, 16, 4, TILES.SOFA_L);
-  setTile(decor, w, 17, 4, TILES.SOFA_M);
-  setTile(decor, w, 18, 4, TILES.SOFA_R);
-  setTile(decor, w, 20, 4, TILES.LAMP_FLOOR);
+  setTile(decor, w, 17, 8, TILES.CHAIR_WOOD);
+  setTile(decor, w, 18, 8, TILES.TABLE_GAMES);
+  setTile(decor, w, 19, 8, TILES.TABLE_TEA);
+  setTile(decor, w, 20, 8, TILES.TABLE_GAMES);
+  setTile(decor, w, 21, 8, TILES.CHAIR_WOOD);
 
-  // Tea & cookie side table (upper-left)
-  setTile(decor, w, 6, 4, TILES.TABLE_TEA);
-  setTile(decor, w, 7, 4, TILES.TABLE_WOOD);
+  setTile(decor, w, 19, 10, TILES.POUF_BLUE);
+  setTile(decor, w, 23, 11, TILES.POUF_PLUM);
+  setTile(decor, w, 12, 4, TILES.PLANT_POT);
+  setTile(decor, w, 25, 12, TILES.PLANT_POT);
 
-  // Central board-game table
-  setTile(decor, w, 10, 8, TILES.TABLE_GAMES);
-  setTile(decor, w, 11, 8, TILES.TABLE_TEA);
-  setTile(decor, w, 12, 8, TILES.TABLE_GAMES);
-  setTile(decor, w, 9, 8, TILES.CHAIR_WOOD);
-  setTile(decor, w, 13, 8, TILES.CHAIR_WOOD);
+  // --- ZONE 4: VERTICAL CORRIDOR TO KITCHEN 5 (x = 27..30, y = 4..14) ---
+  paintWood(27, 4, 4, 11);
+  for (let y = 5; y <= 17; y++) {
+    setTile(ground, w, 28, y, TILES.CARPET_HALL);
+    setTile(ground, w, 29, y, TILES.CARPET_HALL);
+  }
+  fillRect(walls, w, 26, 1, 6, 1, TILES.CAFE_WALL_TOP);
+  fillRect(walls, w, 26, 2, 6, 1, TILES.CAFE_WALL_MID);
+  fillRect(walls, w, 26, 3, 6, 1, TILES.CAFE_WALL_BOT);
+  setTile(walls, w, 28, 2, TILES.CAFE_WALL_LIGHTS);
+  setTile(walls, w, 29, 2, TILES.POSTER_WALL);
 
-  // Casual poufs & corner plants
-  setTile(decor, w, 11, 10, TILES.POUF_BLUE);
-  setTile(decor, w, 15, 11, TILES.POUF_PLUM);
-  setTile(decor, w, 2, 4, TILES.PLANT_POT);
-  setTile(decor, w, 21, 12, TILES.PLANT_POT);
+  // --- ZONE 5: KITCHEN (x = 32..41, y = 4..13) ---
+  fillRect(ground, w, 32, 4, 10, 10, TILES.KITCHEN_FLOOR);
+  fillRect(walls, w, 31, 1, 12, 1, TILES.CAFE_WALL_TOP);
+  fillRect(walls, w, 31, 2, 12, 1, TILES.CAFE_WALL_MID);
+  fillRect(walls, w, 31, 3, 12, 1, TILES.CAFE_WALL_BOT);
+  setTile(walls, w, 34, 2, TILES.CHALKBOARD);
+  setTile(walls, w, 37, 2, TILES.CAFE_WALL_LIGHTS);
+  setTile(walls, w, 40, 2, TILES.FRIDGE_TOP);
+  setTile(walls, w, 40, 3, TILES.FRIDGE_BOT);
 
-  // --- COLLIDERS for FirstPlayableScene ---
+  // Divider wall 4|5 (x = 31) with open doorway into Kitchen 5 near top (y = 5..6)!
+  for (let y = 2; y <= 14; y++) {
+    if (y === 5 || y === 6) continue;
+    setTile(walls, w, 31, y, TILES.CAFE_WALL_BOT);
+  }
+  setTile(ground, w, 31, 5, TILES.KITCHEN_FLOOR);
+  setTile(ground, w, 31, 6, TILES.KITCHEN_FLOOR);
+  // Outer right wall of Kitchen 5 (x = 42, y = 2..14)
+  for (let y = 2; y <= 14; y++) {
+    setTile(walls, w, 42, y, TILES.CAFE_WALL_BOT);
+  }
+  // Bottom wall of Kitchen 5 (y = 14, x = 31..42)
+  fillRect(walls, w, 31, 14, 12, 1, TILES.CAFE_WALL_TOP);
+
+  // Kitchen furnishings
+  setTile(decor, w, 34, 4, TILES.KITCHEN_COUNTER);
+  setTile(decor, w, 35, 4, TILES.KITCHEN_SINK);
+  setTile(decor, w, 36, 4, TILES.KITCHEN_COUNTER);
+  setTile(decor, w, 37, 4, TILES.KITCHEN_STOVE);
+  setTile(decor, w, 38, 4, TILES.KITCHEN_COUNTER);
+  setTile(decor, w, 41, 4, TILES.WATER_COOLER);
+  setTile(decor, w, 35, 9, TILES.CHAIR_WOOD);
+  setTile(decor, w, 36, 9, TILES.KITCHEN_TABLE);
+  setTile(decor, w, 37, 9, TILES.KITCHEN_TABLE);
+  setTile(decor, w, 38, 9, TILES.CHAIR_WOOD);
+  setTile(decor, w, 33, 12, TILES.PLANT_POT);
+
+  // --- HORIZONTAL DIVIDER WALL y = 14 between (1, 3) and Corridor 2 ---
+  for (let x = 2; x <= 26; x++) {
+    // Wide open pass from Hall 1 -> Corridor 2 at x = 4..7
+    if (x >= 4 && x <= 7) continue;
+    // Lower-left doorway of Room 3 -> Corridor 2 at x = 13..14 (matching sketch!)
+    if (x === 13 || x === 14) continue;
+    setTile(walls, w, x, 14, TILES.CAFE_WALL_BOT);
+  }
+  setTile(ground, w, 4, 14, TILES.WOOD_FLOOR);
+  setTile(ground, w, 5, 14, TILES.CARPET_HALL);
+  setTile(ground, w, 6, 14, TILES.CARPET_HALL);
+  setTile(ground, w, 7, 14, TILES.WOOD_FLOOR);
+  setTile(ground, w, 13, 14, TILES.DOOR_OPEN_H);
+  setTile(ground, w, 14, 14, TILES.DOOR_OPEN_H);
+
+  // --- ZONE 2: LONG CORRIDOR WITH WINDOWS ALONG BOTTOM WALL (x = 2..30, y = 15..19) ---
+  paintWood(2, 15, 29, 5);
+  for (let x = 5; x <= 29; x++) {
+    setTile(ground, w, x, 17, TILES.CARPET_HALL);
+  }
+  // Right wall of Corridor 2 (x = 31, y = 15..20)
+  for (let y = 15; y <= 20; y++) {
+    setTile(walls, w, 31, y, TILES.CAFE_WALL_BOT);
+  }
+  // Panoramic evening windows along the ENTIRE bottom wall of Corridor 2 (y = 20)!
+  setTile(walls, w, 2, 20, TILES.CAFE_WALL_TOP);
+  for (let x = 3; x <= 29; x++) {
+    setTile(walls, w, x, 20, TILES.CORRIDOR_WIN_BOT);
+  }
+  setTile(walls, w, 30, 20, TILES.CAFE_WALL_TOP);
+
+  // Subtle corridor decor (plants near corners, never blocking the route)
+  setTile(decor, w, 2, 19, TILES.PLANT_POT);
+  setTile(decor, w, 22, 15, TILES.BENCH_L);
+  setTile(decor, w, 23, 15, TILES.BENCH_R);
+
+  // --- ZONE 6: TOILET (BOTTOM-RIGHT, FURNISHED INSIDE & LOCKED UNTIL UNLOCKED) ---
+  // Back wall above Toilet 6 (y = 15..16, x = 32..40)
+  fillRect(walls, w, 31, 15, 11, 1, TILES.CAFE_WALL_TOP);
+  fillRect(walls, w, 32, 16, 9, 1, TILES.CAFE_WALL_MID);
+  setTile(walls, w, 35, 16, TILES.BATH_MIRROR);
+  setTile(walls, w, 31, 16, TILES.SIGN_WC); // WC sign right beside the door!
+
+  // Blue tiled floor of Toilet 6 (x = 32..40, y = 17..19)
+  fillRect(ground, w, 32, 17, 9, 3, TILES.BATH_FLOOR);
+  // Outer right & bottom walls of Toilet 6
+  for (let y = 15; y <= 20; y++) {
+    setTile(walls, w, 41, y, TILES.CAFE_WALL_BOT);
+  }
+  fillRect(walls, w, 31, 20, 11, 1, TILES.CAFE_WALL_TOP);
+
+  // Toilet 6 Door at x = 31, y = 18
+  setTile(walls, w, 31, 18, 0);
+  setTile(ground, w, 31, 18, bathroomUnlocked ? TILES.BATH_FLOOR : TILES.DOOR_LOCKED_V);
+
+  // Fully furnished inside Toilet 6!
+  setTile(decor, w, 35, 17, TILES.BATH_SINK);
+  setTile(decor, w, 39, 17, TILES.TOILET_SEAT);
+  setTile(decor, w, 33, 19, TILES.PLANT_POT);
+
+  // --- COLLIDERS FOR PLAYABLE EXPLORATION ---
   const colliders: Array<[string, number, number, number, number]> = [
-    ['wall_top', 1, 1, 22, 3],
-    ['wall_bottom', 1, 14, 22, 1],
-    ['wall_left_top', 1, 4, 1, 7],
-    ['wall_left_bot', 1, 12, 1, 2],
-    ['wall_right', 22, 4, 1, 10],
-    ['sofa_top', 16, 4, 3, 1],
-    ['lamp_corner', 20, 4, 1, 1],
-    ['tea_table', 6, 4, 2, 1],
-    ['center_table', 9, 8, 5, 1],
-    ['plant_tl', 2, 4, 1, 1],
-    ['plant_br', 21, 12, 1, 1],
+    // Perimeter top walls
+    ['wall_top_all', 1, 1, 42, 3],
+    // Left wall (with entrance door gap at y=5..6 closed by trigger)
+    ['wall_left', 1, 4, 1, 17],
+    // Bottom window wall of Corridor 2 + Toilet 6
+    ['wall_bottom_2', 1, 20, 41, 1],
+    // Vertical wall 1|3
+    ['wall_1_3', 11, 4, 1, 11],
+    // Vertical wall 3|4
+    ['wall_3_4', 26, 4, 1, 11],
+    // Vertical wall 4|5 (upper & lower segments leaving doorway at y=5..6)
+    ['wall_4_5_top', 31, 4, 1, 1],
+    ['wall_4_5_bot', 31, 7, 1, 8],
+    // Kitchen right & bottom walls
+    ['wall_5_right', 42, 4, 1, 11],
+    ['wall_5_bot', 31, 14, 12, 1],
+    // Horizontal divider y=14 (gaps: x=4..7 for Hall 1, x=13..14 for Room 3)
+    ['wall_div_a', 2, 14, 2, 1],
+    ['wall_div_b', 8, 14, 5, 1],
+    ['wall_div_c', 15, 14, 12, 1],
+    // Toilet 6 top, right, and right-corridor walls
+    ['wall_6_top', 31, 15, 11, 2],
+    ['wall_6_right', 41, 17, 1, 4],
+    ['wall_2_right_top', 31, 15, 1, 3],
+    ['wall_2_right_bot', 31, 19, 1, 2],
+    // Hall 1 furniture (L-reception + side sofa + plant)
+    ['reception_top', 7, 6, 4, 1],
+    ['reception_leg', 7, 7, 1, 3],
+    ['hall_sofa', 2, 11, 1, 2],
+    ['hall_plant', 3, 4, 1, 1],
+    // Room 3 furniture
+    ['room3_tea', 16, 4, 2, 1],
+    ['room3_sofa', 21, 4, 3, 1],
+    ['room3_lamp', 25, 4, 1, 1],
+    ['room3_table', 17, 8, 5, 1],
+    ['room3_plant_tl', 12, 4, 1, 1],
+    ['room3_plant_br', 25, 12, 1, 1],
+    // Corridor 2 bench & plant
+    ['corr2_bench', 22, 15, 2, 1],
+    ['corr2_plant', 2, 19, 1, 1],
+    // Kitchen 5 counters, table & cooler
+    ['kitchen_counters', 34, 4, 5, 1],
+    ['kitchen_cooler', 41, 4, 1, 1],
+    ['kitchen_table', 35, 9, 4, 1],
+    ['kitchen_plant', 33, 12, 1, 1],
+    // Toilet 6 furnishings
+    ['bath_sink', 35, 17, 1, 1],
+    ['bath_toilet', 39, 17, 1, 1],
   ];
+
+  // Lock Toilet 6 door unless explicitly unlocked!
+  if (!bathroomUnlocked) {
+    colliders.push(['toilet_6_locked_door', 31, 18, 1, 1]);
+  }
+
   for (const [id, x, y, cw, ch] of colliders) {
     objects.push({
       id,
@@ -539,27 +582,32 @@ export function buildGroupRoomMap(): TiledCompatibleMap {
     });
   }
 
-  // Warm ambient lamps (extra warm halo near the corner floor lamp by the female protagonist)
-  const roomLights = [
-    { x: 6, y: 5, r: 46, a: 0.14 },
-    { x: 11.5, y: 8.5, r: 58, a: 0.15 },
-    { x: 19, y: 5, r: 56, a: 0.2 },
+  // Warm ambient interior lights across all 6 zones + subtle blue evening light along Corridor 2 windows
+  const lights = [
+    { x: 6, y: 7, r: 54, c: 0xffcf7a, a: 0.16 }, // Hall 1 reception
+    { x: 18, y: 8, r: 64, c: 0xffcf7a, a: 0.15 }, // Room 3 main
+    { x: 23.5, y: 5.5, r: 54, c: 0xffcf7a, a: 0.2 }, // Room 3 Ayla corner lamp
+    { x: 10, y: 17.5, r: 50, c: 0x9ec4ff, a: 0.12 }, // Corridor 2 evening window glow
+    { x: 20, y: 17.5, r: 50, c: 0x9ec4ff, a: 0.12 }, // Corridor 2 evening window glow
+    { x: 28.5, y: 10, r: 44, c: 0xffcf7a, a: 0.14 }, // Corridor 4
+    { x: 37, y: 7.5, r: 56, c: 0xffe4ad, a: 0.16 }, // Kitchen 5
+    { x: 36.5, y: 18, r: 34, c: 0xa8d8ff, a: 0.14 }, // Toilet 6 cool light
   ];
-  roomLights.forEach((l, idx) => {
+  lights.forEach((l, idx) => {
     objects.push({
-      id: `room_light_${idx}`,
-      name: `Room Light ${idx}`,
+      id: `ac_light_${idx}`,
+      name: `AntiCafe Light ${idx}`,
       type: 'light',
       x: l.x * TILE_SIZE,
       y: l.y * TILE_SIZE,
       width: 16,
       height: 16,
-      properties: { radius: l.r, color: 0xffcf7a, alpha: l.a },
+      properties: { radius: l.r, color: l.c, alpha: l.a },
     });
   });
 
   return {
-    name: 'group_room',
+    name: 'anticafe_full',
     width: w,
     height: h,
     tilewidth: TILE_SIZE,
@@ -567,6 +615,14 @@ export function buildGroupRoomMap(): TiledCompatibleMap {
     layers: { ground, walls, decor, overlay },
     objects,
   };
+}
+
+export function buildAntiCafeMap(): TiledCompatibleMap {
+  return buildAntiCafeFullMap({ bathroomUnlocked: false });
+}
+
+export function buildGroupRoomMap(): TiledCompatibleMap {
+  return buildAntiCafeFullMap({ bathroomUnlocked: false });
 }
 
 /**

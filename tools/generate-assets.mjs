@@ -747,6 +747,24 @@ export const TILES = {
   BED_BODY_R: 94,
   NIGHTSTAND: 95,
   WARDROBE_TOP: 96,
+
+  // Row 6 (97..112): Anti-Cafe Kitchen, Bathroom (Toilet 6) & Corridor Windows
+  KITCHEN_FLOOR: 97,
+  BATH_FLOOR: 98,
+  KITCHEN_COUNTER: 99,
+  KITCHEN_SINK: 100,
+  KITCHEN_STOVE: 101,
+  FRIDGE_TOP: 102,
+  FRIDGE_BOT: 103,
+  TOILET_SEAT: 104,
+  BATH_SINK: 105,
+  BATH_MIRROR: 106,
+  CORRIDOR_WIN_BOT: 107,
+  DOOR_LOCKED_V: 108,
+  DOOR_OPEN_H: 109,
+  SIGN_WC: 110,
+  KITCHEN_TABLE: 111,
+  WATER_COOLER: 112,
 };
 
 function drawTile(c, tileId, fn) {
@@ -1494,6 +1512,154 @@ function generateTileset() {
     c.vline(x + 8, y + 2, 12, '#2e1e15');
     c.px(x + 6, y + 8, '#e2c799');
     c.px(x + 10, y + 8, '#e2c799');
+  });
+
+  // --- ROW 6: Anti-Cafe Kitchen (5), Bathroom/Toilet (6), & Corridor 2 Bottom Windows ---
+  drawTile(c, TILES.KITCHEN_FLOOR, (x, y) => {
+    c.rect(x, y, 8, 8, '#464d59');
+    c.rect(x + 8, y + 8, 8, 8, '#464d59');
+    c.rect(x + 8, y, 8, 8, '#58606e');
+    c.rect(x, y + 8, 8, 8, '#58606e');
+  });
+
+  drawTile(c, TILES.BATH_FLOOR, (x, y) => {
+    c.rect(x, y, 16, 16, '#394c5c');
+    c.outlineRect(x, y, 8, 8, '#2d3d4a');
+    c.outlineRect(x + 8, y, 8, 8, '#2d3d4a');
+    c.outlineRect(x, y + 8, 8, 8, '#2d3d4a');
+    c.outlineRect(x + 8, y + 8, 8, 8, '#2d3d4a');
+    c.px(x + 3, y + 3, '#4e677d');
+    c.px(x + 11, y + 11, '#4e677d');
+  });
+
+  drawTile(c, TILES.KITCHEN_COUNTER, (x, y) => {
+    c.rect(x, y, 16, 16, '#464d59');
+    c.rect(x, y + 1, 16, 13, '#6e523e');
+    c.rect(x, y + 1, 16, 4, '#d9d4c7'); // light countertop
+    c.hline(x, y + 5, 16, '#a8a296');
+    c.outlineRect(x + 2, y + 7, 12, 6, '#4d3728');
+    c.px(x + 8, y + 9, '#e2c799');
+  });
+
+  drawTile(c, TILES.KITCHEN_SINK, (x, y) => {
+    c.rect(x, y, 16, 16, '#464d59');
+    c.rect(x, y + 1, 16, 13, '#6e523e');
+    c.rect(x, y + 1, 16, 6, '#d9d4c7');
+    c.rect(x + 3, y + 2, 10, 4, '#7c8a99'); // metal basin
+    c.rect(x + 4, y + 3, 8, 2, '#515e6b');
+    c.rect(x + 7, y, 2, 3, '#c7d2de'); // faucet
+    c.outlineRect(x + 2, y + 8, 12, 5, '#4d3728');
+  });
+
+  drawTile(c, TILES.KITCHEN_STOVE, (x, y) => {
+    c.rect(x, y, 16, 16, '#464d59');
+    c.rect(x, y + 1, 16, 13, '#3c424f');
+    c.rect(x + 1, y + 1, 14, 6, '#232833');
+    // Burners + kettle
+    c.rect(x + 2, y + 2, 4, 4, '#14171f');
+    c.rect(x + 9, y + 2, 5, 4, '#d98a4a'); // kettle on stove
+    c.rect(x + 10, y + 1, 3, 1, '#f2c777');
+    c.rect(x + 2, y + 9, 12, 4, '#1c202b'); // oven window
+  });
+
+  drawTile(c, TILES.FRIDGE_TOP, (x, y) => {
+    c.rect(x, y, 16, 16, '#2a3b47');
+    c.rect(x + 2, y + 1, 12, 15, '#cfd8e3');
+    c.outlineRect(x + 2, y + 1, 12, 15, '#7c8a9c');
+    c.vline(x + 4, y + 5, 6, '#8d9cb0'); // handle
+    c.rect(x + 9, y + 4, 3, 2, '#d9535f'); // fridge magnet!
+    c.rect(x + 8, y + 9, 2, 2, '#4a85c9');
+  });
+
+  drawTile(c, TILES.FRIDGE_BOT, (x, y) => {
+    c.rect(x, y, 16, 16, '#464d59');
+    c.rect(x + 2, y, 12, 14, '#c2ccd9');
+    c.outlineRect(x + 2, y, 12, 14, '#7c8a9c');
+    c.hline(x + 2, y + 1, 12, '#8d9cb0');
+    c.vline(x + 4, y + 3, 5, '#8d9cb0');
+  });
+
+  drawTile(c, TILES.TOILET_SEAT, (x, y) => {
+    c.rect(x, y, 16, 16, '#394c5c');
+    c.rect(x + 4, y + 1, 8, 4, '#e6ecf2'); // cistern tank
+    c.outlineRect(x + 4, y + 1, 8, 4, '#94a3b5');
+    c.ellipse(x + 8, y + 9, 4, 5, '#f2f6fa'); // bowl
+    c.ellipse(x + 8, y + 9, 2, 3, '#a7c0d6');
+    c.px(x + 7, y + 2, '#8fa2b8'); // flush button
+  });
+
+  drawTile(c, TILES.BATH_SINK, (x, y) => {
+    c.rect(x, y, 16, 16, '#394c5c');
+    c.rect(x + 3, y + 3, 10, 7, '#e6ecf2');
+    c.outlineRect(x + 3, y + 3, 10, 7, '#94a3b5');
+    c.rect(x + 5, y + 5, 6, 3, '#8fb8d6');
+    c.rect(x + 7, y + 2, 2, 2, '#9aa8b8');
+    c.rect(x + 6, y + 10, 4, 4, '#cfd8e3'); // pedestal
+  });
+
+  drawTile(c, TILES.BATH_MIRROR, (x, y) => {
+    c.rect(x, y, 16, 16, '#2a3b47');
+    c.rect(x + 3, y + 2, 10, 11, '#8295ab');
+    c.rect(x + 4, y + 3, 8, 9, '#b8d7eb');
+    c.px(x + 5, y + 4, '#ffffff');
+    c.px(x + 6, y + 5, '#ffffff');
+  });
+
+  drawTile(c, TILES.CORRIDOR_WIN_BOT, (x, y) => {
+    // Wide evening panoramic corridor window along bottom wall of Corridor 2!
+    c.rect(x, y, 16, 16, '#1b202e');
+    c.rect(x, y + 2, 16, 10, '#2e384d');
+    c.rect(x + 1, y + 3, 14, 8, '#13203d'); // evening night sky glass
+    c.hline(x + 1, y + 3, 14, '#243c6b');
+    c.px(x + 4, y + 5, '#ffe19c'); // warm evening street lights outside
+    c.px(x + 11, y + 6, '#ffc870');
+    c.px(x + 8, y + 8, '#a6c4ff');
+    c.vline(x + 8, y + 2, 10, '#44516b'); // window mullion
+    c.hline(x, y + 1, 16, '#5c6b87'); // sill
+  });
+
+  drawTile(c, TILES.DOOR_LOCKED_V, (x, y) => {
+    c.rect(x, y, 16, 16, '#5e4332');
+    c.rect(x, y, 6, 16, '#523424');
+    c.vline(x + 5, y, 16, '#261710');
+    c.rect(x + 2, y + 7, 2, 2, '#d95757'); // tiny red locked indicator!
+  });
+
+  drawTile(c, TILES.DOOR_OPEN_H, (x, y) => {
+    c.rect(x, y, 16, 16, '#5e4332');
+    c.rect(x + 1, y + 11, 14, 5, '#66432d');
+    c.hline(x + 1, y + 11, 14, '#f2b866');
+  });
+
+  drawTile(c, TILES.SIGN_WC, (x, y) => {
+    c.rect(x, y, 16, 16, '#2a3b47');
+    c.rect(x + 2, y + 3, 12, 9, '#161b29');
+    c.outlineRect(x + 2, y + 3, 12, 9, '#8cc9ff');
+    // W
+    c.vline(x + 4, y + 5, 5, '#e8f4ff');
+    c.px(x + 5, y + 8, '#e8f4ff');
+    c.vline(x + 6, y + 5, 5, '#e8f4ff');
+    // C
+    c.hline(x + 9, y + 5, 3, '#e8f4ff');
+    c.vline(x + 9, y + 5, 5, '#e8f4ff');
+    c.hline(x + 9, y + 9, 3, '#e8f4ff');
+  });
+
+  drawTile(c, TILES.KITCHEN_TABLE, (x, y) => {
+    c.rect(x, y, 16, 16, '#464d59');
+    c.rect(x + 1, y + 2, 14, 11, '#b89674');
+    c.outlineRect(x + 1, y + 2, 14, 11, '#6e523a');
+    c.rect(x + 3, y + 4, 4, 4, '#f2ece1'); // tea mug
+    c.rect(x + 9, y + 5, 4, 4, '#8f5232'); // biscuit box
+  });
+
+  drawTile(c, TILES.WATER_COOLER, (x, y) => {
+    c.rect(x, y, 16, 16, '#464d59');
+    c.rect(x + 4, y + 1, 8, 6, '#7cb8e8'); // blue water jug
+    c.rect(x + 5, y + 2, 3, 3, '#b8e0ff');
+    c.rect(x + 4, y + 7, 8, 8, '#dce2eb'); // white dispenser body
+    c.px(x + 6, y + 9, '#4a85c9');
+    c.px(x + 9, y + 9, '#d9535f');
   });
 
   c.save(path.join(ASSETS, 'tilesets', 'twofloorsup_tileset.png'));

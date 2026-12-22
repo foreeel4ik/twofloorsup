@@ -6,9 +6,11 @@ import { FirstMeetingScene } from './game/scenes/FirstMeetingScene';
 import { FirstPlayableScene } from './game/scenes/FirstPlayableScene';
 import { HomeAfterMeetupScene } from './game/scenes/HomeAfterMeetupScene';
 import { MainMenuScene } from './game/scenes/MainMenuScene';
+import { gameUI } from './ui/GameUI';
 import { mobileControls } from './ui/MobileControls';
 import { initOrientationGuard } from './ui/OrientationGuard';
 
+gameUI.init();
 mobileControls.init();
 initOrientationGuard();
 

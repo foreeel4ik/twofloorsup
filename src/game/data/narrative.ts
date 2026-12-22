@@ -69,12 +69,25 @@ export interface NarrativeBundle {
     protagonistName: string;
     girlfriendName: string;
     unayName: string;
+    zones: {
+      hall1: string;
+      corridor2: string;
+      room3: string;
+      corridor4: string;
+      kitchen5: string;
+      toilet6: string;
+    };
     labels: {
       ayla: string;
       unay: string;
       talk: string;
+      reception: string;
       games: string;
       tea: string;
+      kitchenStove: string;
+      kitchenFridge: string;
+      corridorWindow: string;
+      toiletLocked: string;
       doorway: string;
       goHomeDoor: string;
     };
@@ -83,8 +96,13 @@ export interface NarrativeBundle {
       girlfriendRepeat: DialogueLine[];
       afterAylaThought: DialogueLine[];
       unay: DialogueLine[];
+      reception: DialogueLine[];
       boardGames: DialogueLine[];
       teaTable: DialogueLine[];
+      kitchenStove: DialogueLine[];
+      kitchenFridge: DialogueLine[];
+      corridorWindow: DialogueLine[];
+      toiletLocked: DialogueLine[];
       doorway: DialogueLine[];
       chatMemberA: DialogueLine[];
       chatMemberB: DialogueLine[];
@@ -123,7 +141,7 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
       menuPlayNov2: '2 НОЯБРЯ — ДОМА',
       menuSoundOn: 'ЗВУК: ВКЛ',
       menuSoundOff: 'ЗВУК: ВЫКЛ',
-      menuFooterHint: '↑/↓ ВЫБОР   ENTER / ТАП — СТАРТ',
+      menuFooterHint: '↑/↓ ВЫБОР  •  ENTER / ТАП — СТАРТ',
       skipHint: '[ESC / ТАП] ПРОПУСТИТЬ',
       pausedTitle: 'ПАУЗА',
       resume: 'ПРОДОЛЖИТЬ',
@@ -131,9 +149,9 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
       goHomeNow: 'ДОМОЙ (2 НОЯБРЯ)',
       backToMenu: 'ГЛАВНОЕ МЕНЮ',
       interactPrompt: '[E] ПОГОВОРИТЬ',
-      controlsHintDesktop: 'WASD / СТРЕЛКИ: ХОДЬБА   E / ПРОБЕЛ: ДЕЙСТВИЕ   ESC: ПАУЗА',
-      controlsHintMobile: 'ДЖОЙСТИК: ХОДЬБА   E: ДЕЙСТВИЕ   II: ПАУЗА',
-      chapterBanner: 'ГЛАВА 01 — КОМНАТА ЧАТА',
+      controlsHintDesktop: 'WASD / СТРЕЛКИ: ХОДЬБА  •  E / ПРОБЕЛ: ДЕЙСТВИЕ  •  ESC: ПАУЗА',
+      controlsHintMobile: 'ДЖОЙСТИК: ХОДЬБА  •  E: ДЕЙСТВИЕ  •  II: ПАУЗА',
+      chapterBanner: 'ГЛАВА 01 — ОСНОВНАЯ КОМНАТА',
       goHomePromptTitle: 'ВЕЧЕР ПРОШЁЛ ОТЛИЧНО. ПОЕХАТЬ ДОМОЙ?',
       goHomeChoiceYes: 'ДОМОЙ — 2 НОЯБРЯ',
       goHomeChoiceStay: 'ЕЩЁ ОСМОТРЕТЬСЯ',
@@ -222,13 +240,26 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
       protagonistName: 'ТЫ',
       girlfriendName: 'АЙЛА',
       unayName: 'UNAY',
+      zones: {
+        hall1: 'ГЛАВА 01 — ГЛАВНЫЙ ХОЛЛ',
+        corridor2: 'ГЛАВА 01 — КОРИДОР',
+        room3: 'ГЛАВА 01 — ОСНОВНАЯ КОМНАТА',
+        corridor4: 'ГЛАВА 01 — КОРИДОР К КУХНЕ',
+        kitchen5: 'ГЛАВА 01 — КУХНЯ',
+        toilet6: 'ГЛАВА 01 — ТУАЛЕТ',
+      },
       labels: {
         ayla: '[E] АЙЛА',
         unay: '[E] UNAY',
         talk: '[E] ПОГОВОРИТЬ',
+        reception: '[E] РЕСЕПШН',
         games: '[E] НАСТОЛКИ',
         tea: '[E] ЧАЙ И ПЕЧЕНЬЕ',
-        doorway: '[E] КОРИДОР',
+        kitchenStove: '[E] ЧАЙНИК',
+        kitchenFridge: '[E] ХОЛОДИЛЬНИК',
+        corridorWindow: '[E] ОКНО',
+        toiletLocked: '[E] ТУАЛЕТ',
+        doorway: '[E] ВЫХОД',
         goHomeDoor: '[E] ДОМОЙ (2 НОЯБРЯ)',
       },
       interactions: {
@@ -274,7 +305,7 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
             id: 'ayla_rep_1',
             speaker: 'АЙЛА',
             portraitKey: 'portrait_girlfriend_ch01',
-            text: 'Классно посидели сегодня. Бери чай и печенье, там ещё осталось!',
+            text: 'Классно посидели сегодня. На кухне ещё есть чай и печенье, если хочешь!',
             style: 'speech',
           },
         ],
@@ -299,7 +330,15 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
             id: 'unay_2',
             speaker: 'UNAY',
             portraitKey: 'portrait_unay_ch01',
-            text: 'Иди поздоровайся с Айлой и ребятами, не стой у входа.',
+            text: 'Иди поздоровайся с Айлой и ребятами, а потом можешь и кухню глянуть.',
+            style: 'speech',
+          },
+        ],
+        reception: [
+          {
+            id: 'rec_1',
+            speaker: 'АДМИНИСТРАТОР',
+            text: 'Добро пожаловать в антикафе! Чай, кофе и печенье на кухне в конце коридора — угощайтесь.',
             style: 'speech',
           },
         ],
@@ -317,10 +356,38 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
             style: 'narration',
           },
         ],
+        kitchenStove: [
+          {
+            id: 'kit_stove_1',
+            text: 'На плите греется чайник, рядом кружки и разные пакетики чая. Пахнет уютом.',
+            style: 'narration',
+          },
+        ],
+        kitchenFridge: [
+          {
+            id: 'kit_fridge_1',
+            text: 'Холодильник обклеен цветными магнитами. Внутри молоко к кофе и пара холодных напитков.',
+            style: 'narration',
+          },
+        ],
+        corridorWindow: [
+          {
+            id: 'corr_win_1',
+            text: 'Из длинных окон коридора видны огни вечерней улицы внизу — мы ровно на два этажа выше.',
+            style: 'narration',
+          },
+        ],
+        toiletLocked: [
+          {
+            id: 'toilet_1',
+            text: 'Дверь в туалет пока закрыта. Загляну сюда позже.',
+            style: 'narration',
+          },
+        ],
         doorway: [
           {
             id: 'door_1',
-            text: 'Коридор обратно в антикафе. Направо, налево и снова налево… Поздороваюсь сначала с Айлой!',
+            text: 'Выход на лестницу второго этажа. Сначала поздороваюсь с Айлой в основной комнате!',
             style: 'narration',
           },
         ],
@@ -521,13 +588,26 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
       protagonistName: 'YOU',
       girlfriendName: 'AYLA',
       unayName: 'UNAY',
+      zones: {
+        hall1: 'CHAPTER 01 — MAIN HALL',
+        corridor2: 'CHAPTER 01 — CORRIDOR',
+        room3: 'CHAPTER 01 — MAIN ROOM',
+        corridor4: 'CHAPTER 01 — KITCHEN HALL',
+        kitchen5: 'CHAPTER 01 — KITCHEN',
+        toilet6: 'CHAPTER 01 — RESTROOM',
+      },
       labels: {
         ayla: '[E] AYLA',
         unay: '[E] UNAY',
         talk: '[E] TALK',
+        reception: '[E] RECEPTION',
         games: '[E] GAMES',
         tea: '[E] TEA',
-        doorway: '[E] HALLWAY',
+        kitchenStove: '[E] KETTLE',
+        kitchenFridge: '[E] FRIDGE',
+        corridorWindow: '[E] WINDOW',
+        toiletLocked: '[E] RESTROOM',
+        doorway: '[E] EXIT',
         goHomeDoor: '[E] GO HOME (NOV 2)',
       },
       interactions: {
@@ -567,8 +647,13 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
             style: 'speech',
           },
         ],
+        reception: [{ id: 'rec_1', speaker: 'RECEPTION', text: 'Welcome! Tea and snacks are in the kitchen.', style: 'speech' }],
         boardGames: [{ id: 'games_1', text: 'A stack of board games.', style: 'narration' }],
         teaTable: [{ id: 'tea_1', text: 'Warm tea and cookies.', style: 'narration' }],
+        kitchenStove: [{ id: 'kit_stove_1', text: 'A warm kettle on the stove.', style: 'narration' }],
+        kitchenFridge: [{ id: 'kit_fridge_1', text: 'A fridge covered with magnets.', style: 'narration' }],
+        corridorWindow: [{ id: 'corr_win_1', text: 'Evening street lights two floors below.', style: 'narration' }],
+        toiletLocked: [{ id: 'toilet_1', text: 'The restroom door is locked for now.', style: 'narration' }],
         doorway: [{ id: 'door_1', text: 'Say hi to Ayla first.', style: 'narration' }],
         chatMemberA: [{ id: 'npc_a_1', speaker: 'MEMBER', text: 'Glad you made it!', style: 'speech' }],
         chatMemberB: [{ id: 'npc_b_1', speaker: 'MEMBER', text: 'Mafia or Alias?', style: 'speech' }],

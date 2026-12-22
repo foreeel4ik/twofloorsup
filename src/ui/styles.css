@@ -1,10 +1,12 @@
 :root {
   --bg-deep: #090b12;
-  --panel-bg: rgba(12, 15, 26, 0.92);
+  --panel-bg: rgba(13, 18, 32, 0.94);
   --panel-border: #e2c799;
   --accent-warm: #f2b866;
   --text-light: #f4eee1;
-  --text-muted: #9ba3bc;
+  --text-thought: #cddaff;
+  --text-narration: #ebd2a2;
+  --text-muted: #9ba5c2;
 }
 
 * {
@@ -22,7 +24,8 @@ body {
   overflow: hidden;
   background-color: var(--bg-deep);
   color: var(--text-light);
-  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', monospace;
+  -webkit-font-smoothing: antialiased;
   user-select: none;
   touch-action: none;
 }
@@ -65,7 +68,399 @@ body {
   display: none !important;
 }
 
-/* Crisp retro 8-bit Telegram phone overlay */
+/* =========================================================================
+   CRISP NATIVE-DPI GAME HUD (Zone Badge, Controls Hint, Skip Button)
+   ========================================================================= */
+.hud-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+  padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+
+.hud-zone {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(11px, 1.5vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--accent-warm);
+  background: rgba(11, 15, 27, 0.88);
+  border: 2px solid rgba(226, 199, 153, 0.75);
+  padding: 5px 11px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+}
+
+.hud-skip {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  pointer-events: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(11px, 1.4vw, 12px);
+  font-weight: 700;
+  color: #cbd4ea;
+  background: rgba(11, 15, 27, 0.84);
+  border: 1px solid rgba(226, 199, 153, 0.55);
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.hud-skip:hover {
+  color: var(--accent-warm);
+  border-color: var(--accent-warm);
+}
+
+.hud-controls {
+  position: absolute;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(10px, 1.25vw, 12px);
+  font-weight: 600;
+  color: #ccd4e8;
+  background: rgba(10, 13, 24, 0.82);
+  border: 1px solid rgba(226, 199, 153, 0.35);
+  padding: 4px 12px;
+  white-space: nowrap;
+  max-width: 94vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================================
+   CRISP NATIVE-DPI CINEMATIC TOP BANNER
+   ========================================================================= */
+.banner-overlay {
+  position: fixed;
+  top: max(22px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 24;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.36s ease;
+}
+
+.banner-overlay.visible {
+  opacity: 1;
+}
+
+.banner-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(12px, 1.7vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  color: var(--accent-warm);
+  background: rgba(11, 14, 25, 0.9);
+  border: 2px solid rgba(226, 199, 153, 0.82);
+  padding: 6px 16px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   CRISP NATIVE-DPI 8-BIT RPG DIALOGUE BOX
+   ========================================================================= */
+.dlg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 26;
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 max(14px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom))
+    max(14px, env(safe-area-inset-left));
+}
+
+.dlg-box {
+  position: relative;
+  width: min(760px, 92vw);
+  min-height: 112px;
+  background: rgba(13, 18, 32, 0.95);
+  border: 3px solid var(--panel-border);
+  box-shadow:
+    0 0 0 3px #0a0d17,
+    0 12px 36px rgba(0, 0, 0, 0.78);
+  padding: 16px 20px 16px 16px;
+  cursor: pointer;
+}
+
+.dlg-speaker {
+  position: absolute;
+  top: -16px;
+  left: 16px;
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+  font-size: clamp(10px, 1.3vw, 12px);
+  color: var(--accent-warm);
+  background: #141c30;
+  border: 2px solid var(--panel-border);
+  padding: 5px 12px;
+  letter-spacing: 0.6px;
+}
+
+.dlg-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dlg-portrait {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 2px solid rgba(226, 199, 153, 0.85);
+  background: #0d1220;
+}
+
+.dlg-body {
+  flex: 1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(14px, 1.9vw, 17px);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-light);
+  min-height: 52px;
+  word-break: break-word;
+}
+
+.dlg-body.style-thought {
+  color: var(--text-thought);
+}
+
+.dlg-body.style-narration {
+  color: var(--text-narration);
+}
+
+.dlg-next {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  font-size: 13px;
+  color: var(--accent-warm);
+  animation: dlg-bob 0.85s ease-in-out infinite;
+}
+
+@keyframes dlg-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+/* =========================================================================
+   CRISP NATIVE-DPI FULL-SCREEN TITLE CARD
+   ========================================================================= */
+.tc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 34;
+  background: #090b12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+  pointer-events: none;
+}
+
+.tc-overlay.visible {
+  opacity: 1;
+}
+
+.tc-quote {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(13px, 1.9vw, 17px);
+  font-weight: 600;
+  color: var(--panel-border);
+  margin-bottom: 20px;
+  max-width: 640px;
+}
+
+.tc-main {
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+  font-size: clamp(18px, 3.3vw, 34px);
+  color: var(--text-light);
+  letter-spacing: 2px;
+  line-height: 1.45;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.tc-main.visible {
+  opacity: 1;
+}
+
+.tc-rule {
+  width: min(260px, 60vw);
+  height: 2px;
+  background: var(--accent-warm);
+  margin: 16px 0 14px;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.tc-rule.visible {
+  opacity: 0.88;
+}
+
+.tc-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(13px, 1.8vw, 17px);
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--accent-warm);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.tc-sub.visible {
+  opacity: 1;
+}
+
+/* =========================================================================
+   CRISP NATIVE-DPI MENUS & MODALS (Main Menu, Pause, Go Home, Finale)
+   ========================================================================= */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(7, 9, 17, 0.56);
+}
+
+.menu-overlay.solid {
+  background: rgba(9, 11, 18, 0.96);
+}
+
+.menu-card {
+  width: min(480px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.menu-card.boxed {
+  background: rgba(13, 18, 32, 0.94);
+  border: 3px solid var(--panel-border);
+  box-shadow:
+    0 0 0 4px #090b12,
+    0 18px 48px rgba(0, 0, 0, 0.8);
+  padding: 22px 24px;
+}
+
+.menu-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(12px, 1.7vw, 15px);
+  font-weight: 700;
+  color: var(--panel-border);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.menu-title {
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+  font-size: clamp(18px, 3.6vw, 34px);
+  color: var(--text-light);
+  letter-spacing: 2px;
+  text-shadow: 0 3px 0 #090b12;
+  line-height: 1.35;
+}
+
+.menu-card.boxed .menu-title {
+  font-size: clamp(14px, 2.2vw, 20px);
+  color: var(--accent-warm);
+}
+
+.menu-rule {
+  width: min(300px, 72vw);
+  height: 2px;
+  background: var(--accent-warm);
+  margin: 14px 0 10px;
+  opacity: 0.9;
+}
+
+.menu-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(12px, 1.7vw, 15px);
+  font-weight: 700;
+  color: var(--panel-border);
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.menu-buttons {
+  width: min(340px, 86vw);
+  background: rgba(12, 17, 30, 0.9);
+  border: 2px solid rgba(226, 199, 153, 0.85);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-card.boxed .menu-buttons {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 6px 0 0;
+  width: 100%;
+}
+
+.menu-btn {
+  width: 100%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(13px, 1.75vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #d4dcef;
+  background: rgba(24, 33, 56, 0.55);
+  border: 2px solid transparent;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.menu-btn.selected,
+.menu-btn:hover {
+  color: var(--accent-warm);
+  background: rgba(38, 50, 82, 0.88);
+  border-color: var(--panel-border);
+}
+
+.menu-footer {
+  margin-top: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(11px, 1.35vw, 13px);
+  font-weight: 600;
+  color: #b4bfd9;
+  background: rgba(9, 12, 22, 0.72);
+  padding: 5px 12px;
+  border: 1px solid rgba(226, 199, 153, 0.25);
+}
+
+/* =========================================================================
+   CRISP RETRO 8-BIT TELEGRAM PHONE OVERLAY
+   ========================================================================= */
 .tg-overlay {
   position: fixed;
   inset: 0;
@@ -130,7 +525,7 @@ body {
 }
 
 .tg-name {
-  font-family: 'Press Start 2P', monospace;
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
   font-size: 11px;
   color: #f4eee1;
   line-height: 1.4;
@@ -162,13 +557,14 @@ body {
 }
 
 .tg-date-pill {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
   color: #f2d9a0;
   background: #1a273d;
   border: 1px solid #48648f;
-  padding: 5px 10px;
-  letter-spacing: 0.4px;
+  padding: 4px 12px;
+  letter-spacing: 0.6px;
 }
 
 .tg-feed {
@@ -216,7 +612,7 @@ body {
   color: #f4f7fc;
   font-size: 13px;
   font-weight: 500;
-  line-height: 1.42;
+  line-height: 1.44;
   word-break: break-word;
 }
 
@@ -308,31 +704,9 @@ body {
   color: #6ab6ff;
 }
 
-@media (max-height: 460px) {
-  .tg-phone {
-    width: min(360px, 86vw);
-    height: min(360px, 92vh);
-  }
-  .tg-header {
-    padding: 6px 10px;
-  }
-  .tg-avatar {
-    width: 26px;
-    height: 26px;
-  }
-  .tg-name {
-    font-size: 9px;
-  }
-  .tg-bubble {
-    font-size: 11px;
-    padding: 6px 9px 4px;
-  }
-  .tg-sticker-img {
-    width: 82px;
-  }
-}
-
-/* Orientation prompt */
+/* =========================================================================
+   ORIENTATION PROMPT & MOBILE VIRTUAL CONTROLS
+   ========================================================================= */
 .rotate-overlay {
   position: fixed;
   inset: 0;
@@ -360,8 +734,9 @@ body {
 }
 
 .rotate-title {
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
   font-size: 11px;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
   color: var(--accent-warm);
   margin-bottom: 12px;
   line-height: 1.6;
@@ -369,15 +744,16 @@ body {
 
 .rotate-desc {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
-  line-height: 1.6;
+  line-height: 1.55;
   margin-bottom: 18px;
 }
 
 .pixel-btn {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
   padding: 10px 16px;
   background: #1b2236;
   color: var(--text-light);
@@ -390,7 +766,6 @@ body {
   background: #28324e;
 }
 
-/* Mobile virtual controls */
 .mobile-controls {
   position: fixed;
   inset: 0;
@@ -414,7 +789,6 @@ body {
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
-/* During dialogue, completely hide the left joystick and pause button so the character portrait is 100% unobstructed */
 .mobile-controls.dialogue-mode .joystick-zone {
   opacity: 0;
   pointer-events: none;
@@ -427,10 +801,10 @@ body {
 }
 
 .mobile-controls.dialogue-mode .touch-btn-primary {
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   font-size: 14px;
-  opacity: 0.78;
+  opacity: 0.82;
 }
 
 .joystick-base {
@@ -495,7 +869,56 @@ body {
   color: var(--text-muted);
 }
 
-@media (max-height: 440px), (max-width: 560px) {
+@media (max-height: 460px), (max-width: 560px) {
+  .dlg-box {
+    min-height: 82px;
+    padding: 12px 14px;
+  }
+  .dlg-portrait {
+    width: 54px;
+    height: 54px;
+  }
+  .dlg-body {
+    font-size: 13px;
+    min-height: 38px;
+  }
+  .dlg-speaker {
+    font-size: 9px;
+    top: -13px;
+    padding: 3px 8px;
+  }
+  .menu-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .menu-title {
+    font-size: 18px;
+  }
+  .menu-subtitle {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+  .tg-phone {
+    width: min(360px, 86vw);
+    height: min(360px, 92vh);
+  }
+  .tg-header {
+    padding: 6px 10px;
+  }
+  .tg-avatar {
+    width: 26px;
+    height: 26px;
+  }
+  .tg-name {
+    font-size: 9px;
+  }
+  .tg-bubble {
+    font-size: 11px;
+    padding: 6px 9px 4px;
+  }
+  .tg-sticker-img {
+    width: 82px;
+  }
   .joystick-zone {
     width: 96px;
     height: 96px;
