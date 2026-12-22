@@ -238,6 +238,13 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
         canvas.px(ox + 12, torsoY, '#d8dde8');
         canvas.px(ox + 14, torsoY, '#d8dde8');
       }
+      if (spec.pearlNecklace) {
+        // White pearl choker necklace (Nima's signature detail!)
+        canvas.px(ox + 9, torsoY + 1, '#f4f0eb');
+        canvas.px(ox + 11, torsoY + 1, '#ffffff');
+        canvas.px(ox + 12, torsoY + 1, '#ffffff');
+        canvas.px(ox + 14, torsoY + 1, '#f4f0eb');
+      }
       if (spec.neckHeadphones) {
         // White over-ear headphones resting around neck!
         canvas.rect(ox + 8, torsoY, 2, 3, '#eff2f8');
@@ -360,7 +367,12 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
   if (dir === 'down') {
     if (spec.glasses) {
       const frameColor = spec.glassesStyle === 'wire' ? '#7b8294' : '#141620';
-      const templeColor = spec.glassesStyle === 'wire' ? '#9ba3b5' : '#3a72c8';
+      const templeColor =
+        spec.glassesStyle === 'wire'
+          ? '#9ba3b5'
+          : spec.glassesStyle === 'black_thin'
+            ? '#242630'
+            : '#3a72c8';
       // Crisp rectangular glasses showing warm skin & dark eyes clearly!
       canvas.hline(ox + 8, headY + 5, 8, frameColor);
       canvas.hline(ox + 8, headY + 8, 3, frameColor);
@@ -408,7 +420,12 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
     }
     if (spec.glasses) {
       const frameColor = spec.glassesStyle === 'wire' ? '#7b8294' : '#141620';
-      const templeColor = spec.glassesStyle === 'wire' ? '#9ba3b5' : '#3a72c8';
+      const templeColor =
+        spec.glassesStyle === 'wire'
+          ? '#9ba3b5'
+          : spec.glassesStyle === 'black_thin'
+            ? '#242630'
+            : '#3a72c8';
       const gx = dir === 'right' ? ox + 12 : ox + 8;
       canvas.outlineRect(gx, headY + 5, 4, 4, frameColor);
       canvas.rect(gx + 1, headY + 6, 2, 2, spec.skin);
@@ -907,6 +924,53 @@ function generatePortrait(outRelPath, type) {
     // Calm chill smirk
     c.px(24, 25, '#c99b7d');
     c.hline(21, 29, 6, '#a36b58');
+  } else if (type === 'nima') {
+    // Nima: dark espresso hair w/ side-swept face-framing strands, sleek black glasses, black turtleneck + white pearl necklace, warm berry smile!
+    // Back dark hair
+    c.ellipse(24, 24, 15, 13, '#1a1210');
+    c.rect(9, 20, 30, 18, '#241916');
+    // Dark charcoal turtleneck + cozy grey plush scarf accent on left shoulder
+    c.rect(8, 36, 32, 10, '#14161c');
+    c.rect(10, 37, 28, 9, '#1c1f26');
+    c.rect(8, 38, 9, 8, '#3f424a'); // cozy dark-grey fuzzy scarf/sleeve accent
+    c.px(10, 40, '#595d69');
+    c.px(13, 42, '#595d69');
+    // Neck & white pearl choker necklace!
+    c.rect(20, 31, 8, 6, '#e0b79e');
+    c.hline(18, 35, 12, '#14161c');
+    for (let px = 19; px <= 28; px += 2) {
+      c.px(px, 36, '#ffffff');
+      c.px(px + 1, 36, '#d9dce6');
+    }
+    // Face
+    c.ellipse(24, 22, 9, 10, '#f2ccb5');
+    c.hline(19, 31, 10, '#d9ae96');
+    // Dark brown/black hair with signature side-swept fringe!
+    c.ellipse(24, 13, 13, 7, '#241814');
+    c.rect(11, 13, 6, 15, '#241814');
+    c.rect(31, 13, 6, 15, '#241814');
+    c.rect(16, 10, 5, 2, '#3d2a24');
+    c.rect(27, 10, 5, 2, '#3d2a24');
+    // Diagonal side-swept strand framing right brow
+    c.rect(25, 14, 6, 5, '#241814');
+    c.rect(28, 17, 4, 4, '#1c120f');
+    // Expressive dark eyes + sleek black cat-eye glasses!
+    c.rect(17, 22, 3, 2, '#17121b');
+    c.rect(28, 22, 3, 2, '#17121b');
+    c.px(18, 22, '#ffffff');
+    c.px(29, 22, '#ffffff');
+    c.outlineRect(15, 20, 8, 6, '#12131a');
+    c.outlineRect(25, 20, 8, 6, '#12131a');
+    c.hline(14, 20, 2, '#12131a'); // subtle cat-eye wing
+    c.hline(32, 20, 2, '#12131a');
+    c.hline(23, 21, 2, '#12131a');
+    // Warm rosy-berry smile & subtle cheek tint
+    c.px(15, 26, '#e69ea6');
+    c.px(32, 26, '#e69ea6');
+    c.px(24, 25, '#cf9d85');
+    c.hline(21, 28, 6, '#bd485c');
+    c.px(20, 27, '#bd485c');
+    c.px(27, 27, '#bd485c');
   }
 
   c.save(path.join(ASSETS, outRelPath));
@@ -2147,12 +2211,18 @@ function generateTileset() {
     c.rect(x, y, 16, 16, '#dfd8cc');
     c.rect(x + 2, y + 2, 12, 11, '#ede8de');
     c.outlineRect(x + 2, y + 2, 12, 11, '#8c7d6b');
-    // Red & teal food trays + burgers + cups!
-    c.rect(x + 3, y + 4, 5, 4, '#c7424a');
-    c.rect(x + 4, y + 5, 2, 2, '#e8b35a'); // burger
-    c.px(x + 7, y + 5, '#ffffff'); // drink cup
-    c.rect(x + 9, y + 7, 4, 4, '#3c7a89');
-    c.rect(x + 10, y + 8, 2, 2, '#f2d388'); // fries
+    // Hot pizza box with golden pepperoni pizza & drinks!
+    c.rect(x + 3, y + 4, 7, 7, '#d9b57e'); // pizza box
+    c.outlineRect(x + 3, y + 4, 7, 7, '#8c693e');
+    c.rect(x + 4, y + 5, 5, 5, '#f2c14e'); // cheesy pizza inside
+    c.px(x + 5, y + 6, '#c73640'); // pepperoni
+    c.px(x + 7, y + 8, '#c73640');
+    c.px(x + 7, y + 6, '#c73640');
+    // Drink cups
+    c.rect(x + 11, y + 5, 2, 3, '#c7424a');
+    c.px(x + 11, y + 5, '#ffffff');
+    c.rect(x + 11, y + 9, 2, 3, '#3c7a89');
+    c.px(x + 11, y + 9, '#ffffff');
   });
 
   drawTile(c, TILES.FC_CHAIR, (x, y) => {
@@ -2797,6 +2867,60 @@ function generateFirstHugSprite() {
   }
 
   c.save(path.join(ASSETS, 'characters', 'special', 'first_hug.png'));
+}
+
+// Boni & Ayla friendly first goodbye hug (36x34) — "Блоня обнялся первым, а я вторым!"
+function generateBoniHugSprite() {
+  const c = new PixelCanvas(36, 34);
+  const ink = '#101018';
+  c.ellipse(18, 31, 10, 2, '#070912aa');
+
+  // Boni (left: curly light-brown hair, wire glasses, light cream half-zip w/ navy collar, grey pants)
+  const bx = 8;
+  const by = 3;
+  c.rect(bx + 2, 23, 3, 8, '#545866');
+  c.rect(bx + 6, 23, 3, 8, '#3d404d');
+  c.rect(bx + 1, 29, 4, 2, '#c9ccd4');
+  c.rect(bx + 6, 29, 4, 2, '#c9ccd4');
+  c.rect(bx + 1, by + 11, 10, 10, ink);
+  c.rect(bx + 2, by + 12, 8, 8, '#e3dcd0');
+  c.hline(bx + 2, by + 12, 8, '#24304a'); // navy collar
+  c.rect(bx + 2, by + 1, 9, 10, ink);
+  c.rect(bx + 3, by + 2, 7, 8, '#e8ba9b');
+  // Curly light-brown hair
+  c.rect(bx + 1, by - 1, 11, 5, '#6e5038');
+  c.rect(bx + 2, by - 2, 9, 2, '#6e5038');
+  c.px(bx + 4, by - 2, '#916e50');
+  c.px(bx + 8, by - 2, '#916e50');
+  c.rect(bx + 1, by + 2, 3, 5, '#4a3322');
+  // Wire glasses
+  c.outlineRect(bx + 7, by + 5, 4, 3, '#7b8294');
+  c.hline(bx + 8, by + 6, 2, '#1f1816');
+
+  // Ayla (right: dusty-pink jacket, wolf-cut bob w/ pink clip)
+  const ax = 17;
+  const ay = 6;
+  c.rect(ax + 2, 24, 3, 7, '#22242d');
+  c.rect(ax + 6, 24, 3, 7, '#191b24');
+  c.rect(ax + 2, 29, 4, 2, '#f0e8ec');
+  c.rect(ax + 6, 29, 4, 2, '#f0e8ec');
+  c.rect(ax + 2, ay + 4, 10, 9, '#1c120f');
+  c.rect(ax, ay + 11, 10, 9, ink);
+  c.rect(ax + 1, ay + 12, 8, 7, '#cf7e96');
+  c.rect(ax + 1, ay + 1, 9, 9, ink);
+  c.rect(ax + 2, ay + 2, 7, 7, '#f0ccb6');
+  c.rect(ax + 1, ay, 10, 5, '#2e1f1a');
+  c.rect(ax + 5, ay + 2, 6, 8, '#2e1f1a');
+  c.hline(ax + 6, ay + 3, 2, '#ff9ec2');
+  c.hline(ax + 2, ay + 6, 2, '#1c1520');
+
+  // Friendly arms hugging
+  c.rect(bx + 8, by + 14, 13, 3, '#d9d1c3');
+  c.rect(ax + 4, by + 14, 3, 3, '#e8ba9b');
+  c.rect(bx + 6, ay + 14, 11, 3, '#cf7e96');
+  c.rect(bx + 5, ay + 14, 2, 2, '#f0ccb6');
+
+  c.save(path.join(ASSETS, 'characters', 'special', 'boni_hug.png'));
 }
 
 // ============================================================================
@@ -3622,6 +3746,28 @@ function main() {
     shoeSole: '#9fa5b3',
   });
 
+  // 3d. NIMA — Chapter 02 Friend ("девушка в очках Нима": dark espresso hair, sleek black glasses, dark turtleneck + white pearl necklace)
+  generateCharacterSheet('characters/nima/mall.png', {
+    heightOffset: 2,
+    skin: '#f2ccb5',
+    skinShade: '#d9ae96',
+    hair: '#241814',
+    hairShade: '#140d0b',
+    hairHighlight: '#453028',
+    hairStyle: 'wolfcut',
+    glasses: true,
+    glassesStyle: 'black_thin',
+    rosyLips: true,
+    pearlNecklace: true,
+    top: '#181a21', // dark black/charcoal turtleneck
+    topShade: '#101218',
+    sleeve: '#3a3d45', // cozy dark-grey cardigan/scarf sleeve detail
+    pants: '#252936',
+    pantsShade: '#181b24',
+    shoes: '#1b1d24',
+    shoeSole: '#d4d0c8',
+  });
+
   // 4. Background Group Chat Members (6 distinct casual silhouettes)
   const npcSpecs = [
     {
@@ -3721,6 +3867,7 @@ function main() {
   generatePortrait('characters/girlfriend/portrait_mall_pink.png', 'girlfriend_mall');
   generatePortrait('characters/boni/portrait_boni.png', 'boni');
   generatePortrait('characters/validol/portrait_validol.png', 'validol');
+  generatePortrait('characters/nima/portrait_nima.png', 'nima');
 
   // 6. Tileset & Special Story Assets
   generateTileset();
@@ -3728,6 +3875,7 @@ function main() {
   generateYapiSticker();
   generateMinisoPandaPhoto();
   generateFirstHugSprite();
+  generateBoniHugSprite();
   generateIcherisheherPyramid();
   generatePandaGameSprites();
 

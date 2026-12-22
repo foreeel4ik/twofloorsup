@@ -6,6 +6,7 @@ export type CharacterId =
   | 'unay'
   | 'boni'
   | 'validol'
+  | 'nima'
   | 'npc_1'
   | 'npc_2'
   | 'npc_3'
@@ -226,6 +227,31 @@ export const CHARACTER_REGISTRY: Record<CharacterId, CharacterIdentity> = {
       },
     },
   },
+  nima: {
+    id: 'nima',
+    displayName: 'Нима',
+    baseTraits: {
+      heightProfile: 'petite',
+      hairColor: 'dark-espresso',
+      hairStyle: 'side-swept-dark',
+      signatureDetails: ['black-glasses', 'pearl-necklace'],
+    },
+    defaultOutfitId: 'mall',
+    outfits: {
+      mall: {
+        outfitId: 'mall',
+        label: 'Mall Day (Glasses & Pearl Necklace)',
+        textureKey: 'char_nima_mall',
+        spriteSheetPath: 'assets/characters/nima/mall.png',
+        asepriteMetaPath: 'assets/characters/nima/mall.json',
+        portraitKey: 'portrait_nima',
+        portraitPath: 'assets/characters/nima/portrait_nima.png',
+        hairVariant: 'side_swept_dark',
+        accessories: ['black_glasses', 'pearl_necklace'],
+        notes: 'Dark turtleneck with white pearl choker necklace, sleek black glasses, dark hair.',
+      },
+    },
+  },
   npc_1: makeNpcIdentity('npc_1', 'member_1'),
   npc_2: makeNpcIdentity('npc_2', 'member_2'),
   npc_3: makeNpcIdentity('npc_3', 'member_3'),
@@ -282,6 +308,7 @@ export const CHAPTER_APPEARANCES: Record<string, ChapterAppearanceConfig> = {
       girlfriend: 'mall_pink',
       boni: 'mall',
       validol: 'mall',
+      nima: 'mall',
     },
   },
 };

@@ -22,6 +22,7 @@ export interface Chapter02Narrative {
     ayla: string;
     boni: string;
     validol: string;
+    nima: string;
     pillows: string;
     register: string;
     exitStore: string;
@@ -31,6 +32,8 @@ export interface Chapter02Narrative {
     boniAfter: DialogueLine[];
     validolBefore: DialogueLine[];
     validolAfter: DialogueLine[];
+    nimaBefore: DialogueLine[];
+    nimaAfter: DialogueLine[];
     aylaBefore: DialogueLine[];
     aylaAfter: DialogueLine[];
     pillows: DialogueLine[];
@@ -60,11 +63,13 @@ export interface Chapter02Narrative {
   swipeToWalkMain: string;
   swipeToWalkSub: string;
   walkHudZone: string;
-  walkFriendsGoodbye: DialogueLine[];
+  walkGroupStart: DialogueLine[];
   walkMidpointChat: DialogueLine[];
   walkNearMetroPrompt: string;
   metroPyramidBanner: string;
   metroGoodbyeLines: DialogueLine[];
+  metroAwkwardPauseLines: DialogueLine[];
+  boniHugsFirstLines: DialogueLine[];
   firstHugThought: DialogueLine[];
   afterHugLines: DialogueLine[];
   metroExitThought: DialogueLine[];
@@ -94,14 +99,14 @@ export const CHAPTER_02_NARRATIVE: Chapter02Narrative = {
       id: 'ch02_esc_2',
       speaker: 'МЫСЛИ',
       portraitKey: 'portrait_protagonist_ch02',
-      text: 'А вот и они — уже сидят на этой белой каменной лавке прямо напротив эскалатора.',
+      text: 'А вот и все — уже сидят на этой белой каменной лавке прямо напротив эскалатора.',
       style: 'thought',
     },
     {
       id: 'ch02_esc_3',
       speaker: 'МЫСЛИ',
       portraitKey: 'portrait_protagonist_ch02',
-      text: 'Бони в светлой кофте, Волидол со своими белыми наушниками на шее… и Айла сегодня вся в розовом. Ей идёт безумно.',
+      text: 'Бони в светлой кофте, Волидол в наушниках на шее, Нима в очках… и Айла сегодня вся в розовом. Ей идёт безумно.',
       style: 'thought',
     },
   ],
@@ -129,21 +134,28 @@ export const CHAPTER_02_NARRATIVE: Chapter02Narrative = {
     },
     {
       id: 'ch02_greet_4',
-      speaker: 'АЙЛА',
-      portraitKey: 'portrait_girlfriend_ch02',
-      text: 'Привет! Наконец-то все в сборе. Я уже успела проголодаться, пока мы тут камень грели.',
+      speaker: 'НИМА',
+      portraitKey: 'portrait_nima',
+      text: 'Привет! Главное, что добрался. Мы тут уже почти к этому белому камню приросли.',
       style: 'speech',
     },
     {
       id: 'ch02_greet_5',
+      speaker: 'АЙЛА',
+      portraitKey: 'portrait_girlfriend_ch02',
+      text: 'Привет! Наконец-то все в сборе. Пойдёмте на фудкорт — я бы сейчас горячей пиццы поела!',
+      style: 'speech',
+    },
+    {
+      id: 'ch02_greet_6',
       speaker: 'БОНИ',
       portraitKey: 'portrait_boni',
-      text: 'Поддерживаю! Погнали на фудкорт — сначала нормально поедим, а потом решим, куда дальше.',
+      text: 'Вот это идеальный план. Погнали за пиццей!',
       style: 'speech',
     },
   ],
 
-  // --- BEAT 2: SQUARE FOOD COURT & BUZZER MOMENT ---
+  // --- BEAT 2: SQUARE FOOD COURT (PIZZA!) & BUZZER MOMENT ---
   swipeToFoodCourtMain: 'СПУСТЯ НЕМНОГО ВРЕМЕНИ…',
   swipeToFoodCourtSub: 'ФУДКОРТ',
   foodCourtBanner: 'МОЛЛ — ФУДКОРТ',
@@ -152,28 +164,35 @@ export const CHAPTER_02_NARRATIVE: Chapter02Narrative = {
       id: 'ch02_fc_1',
       speaker: 'МЫСЛИ',
       portraitKey: 'portrait_protagonist_ch02',
-      text: 'На фудкорте шумно и пахнет бургерами со всех сторон. Мы заняли столик в центре, я держу в руке красную пищалку от заказа.',
+      text: 'На фудкорте шумно и вкусно пахнет свежей пиццей. Мы заняли столик в центре, а я держу в руке красную пищалку от заказа.',
       style: 'thought',
     },
     {
       id: 'ch02_fc_2',
       speaker: 'ВОЛИДОЛ',
       portraitKey: 'portrait_validol',
-      text: 'Ненавижу эти пищалки, если честно. Сидишь спокойно, болтаешь — и она как начнёт вибрировать, будто бомба в руках.',
+      text: 'Ненавижу эти пищалки, если честно. Сидишь спокойно, болтаешь — и она как начнёт орать и вибрировать, будто бомба в руках.',
       style: 'speech',
     },
     {
       id: 'ch02_fc_3',
       speaker: 'БОНИ',
       portraitKey: 'portrait_boni',
-      text: 'Ага, и все за соседними столиками сразу смотрят, кто там выиграл бургер.',
+      text: 'Ага, и все за соседними столиками сразу оборачиваются, кто там выиграл пиццу.',
       style: 'speech',
     },
     {
       id: 'ch02_fc_4',
+      speaker: 'НИМА',
+      portraitKey: 'portrait_nima',
+      text: 'Зато без очереди у стойки стоять не надо. Хотя мне кажется, она сейчас как раз запищит.',
+      style: 'speech',
+    },
+    {
+      id: 'ch02_fc_5',
       speaker: 'АЙЛА',
       portraitKey: 'portrait_girlfriend_ch02',
-      text: 'А мне нравится, зато сразу понятно, что еда уже рядом. Надеюсь, картошку не забудут.',
+      text: 'Только бы горячая была и с нормальным количеством сыра…',
       style: 'speech',
     },
   ],
@@ -187,7 +206,7 @@ export const CHAPTER_02_NARRATIVE: Chapter02Narrative = {
       id: 'ch02_buz_2',
       speaker: 'ТЫ',
       portraitKey: 'portrait_protagonist_ch02',
-      text: 'О, готово! Пойду заберу заказ.',
+      text: 'О, пицца готова! Пойду заберу заказ.',
       style: 'speech',
     },
   ],
@@ -212,21 +231,21 @@ export const CHAPTER_02_NARRATIVE: Chapter02Narrative = {
       id: 'ch02_cnt_1',
       speaker: 'АЙЛА',
       portraitKey: 'portrait_girlfriend_ch02',
-      text: 'Одному два подноса тащить неудобно — и вообще, кто-то должен проконтролировать соусы.',
+      text: 'Одному горячую коробку с пиццей и напитки тащить неудобно — и вообще, кто-то должен проконтролировать соусы.',
       style: 'speech',
     },
     {
       id: 'ch02_cnt_2',
       speaker: 'ТЫ',
       portraitKey: 'portrait_protagonist_ch02',
-      text: 'Согласен, соусы — дело стратегическое. Спасибо за подстраховку.',
+      text: 'Согласен, сырный соус к пицце — дело стратегическое. Спасибо за подстраховку.',
       style: 'speech',
     },
     {
       id: 'ch02_cnt_3',
       speaker: 'АЙЛА',
       portraitKey: 'portrait_girlfriend_ch02',
-      text: 'Кстати, после еды давай зайдём в Miniso! Там столько прикольных плюшевых штук.',
+      text: 'Кстати, после еды давай зайдём все в Miniso! Там столько прикольных плюшевых штук.',
       style: 'speech',
     },
     {
@@ -263,6 +282,7 @@ export const CHAPTER_02_NARRATIVE: Chapter02Narrative = {
     ayla: '[E] АЙЛА',
     boni: '[E] БОНИ',
     validol: '[E] ВОЛИДОЛ',
+    nima: '[E] НИМА',
     pillows: '[E] ПОДУШКИ ДЛЯ ШЕИ',
     register: '[E] КАССА',
     exitStore: '[E] ВЫЙТИ ПОГУЛЯТЬ',
@@ -307,7 +327,32 @@ export const CHAPTER_02_NARRATIVE: Chapter02Narrative = {
         id: 'ch02_val_2',
         speaker: 'ВОЛИДОЛ',
         portraitKey: 'portrait_validol',
-        text: 'Ну всё, панда прошла проверку качества. Пошли на улицу, пока ещё не совсем темно?',
+        text: 'Ну всё, панда прошла проверку качества. Пошли на улицу, прогуляемся по городу?',
+        style: 'speech',
+      },
+    ],
+    nimaBefore: [
+      {
+        id: 'ch02_nima_1',
+        speaker: 'НИМА',
+        portraitKey: 'portrait_nima',
+        text: 'Обожаю Miniso — заходишь просто посмотреть, а потом полчаса тискаешь плюшевых медведей.',
+        style: 'speech',
+      },
+      {
+        id: 'ch02_nima_2',
+        speaker: 'НИМА',
+        portraitKey: 'portrait_nima',
+        text: 'Иди к полке с пандами, Айла уже камеру приготовила!',
+        style: 'speech',
+      },
+    ],
+    nimaAfter: [
+      {
+        id: 'ch02_nima_3',
+        speaker: 'НИМА',
+        portraitKey: 'portrait_nima',
+        text: 'Кадр вообще топ вышел! Вы с пандой реально подходите друг другу по вайбу.',
         style: 'speech',
       },
     ],
@@ -325,7 +370,7 @@ export const CHAPTER_02_NARRATIVE: Chapter02Narrative = {
         id: 'ch02_ayla_m2',
         speaker: 'АЙЛА',
         portraitKey: 'portrait_girlfriend_ch02',
-        text: 'Ахах, я до сих пор улыбаюсь с этой фотки. Когда будешь готов — выходим гулять по городу!',
+        text: 'Ахах, я до сих пор улыбаюсь с этой фотки. Когда будешь готов — выходим все вместе гулять по городу!',
         style: 'speech',
       },
     ],
@@ -404,107 +449,132 @@ export const CHAPTER_02_NARRATIVE: Chapter02Narrative = {
     },
     {
       id: 'ch02_aph_3',
-      speaker: 'БОНИ',
-      portraitKey: 'portrait_boni',
-      text: 'Одобряю, лучший кадр дня. Ну что, выдвигаемся прогуляться по городу?',
+      speaker: 'НИМА',
+      portraitKey: 'portrait_nima',
+      text: 'Официально лучший кадр дня. Ну что, выходим все вместе погулять по городу?',
       style: 'speech',
     },
   ],
 
-  // --- BEAT 4: EVENING CITY WALK & FIRST HUG AT ICHERISHEHER METRO PYRAMID ---
+  // --- BEAT 4: GROUP EVENING CITY WALK & FIRST HUG AT ICHERISHEHER METRO PYRAMID ---
   swipeToWalkMain: 'БЛИЖЕ К ВЕЧЕРУ…',
   swipeToWalkSub: 'ПРОГУЛКА ПО ГОРОДУ',
-  walkHudZone: 'ГЛАВА 02 — ВЕЧЕРНИЙ ГОРОД • К МЕТРО ИЧЕРИШЕХЕР',
-  walkFriendsGoodbye: [
+  walkHudZone: 'ГЛАВА 02 — ВЕЧЕРНИЙ ГОРОД • ПРОВОЖАЕМ АЙЛУ К МЕТРО',
+  walkGroupStart: [
     {
-      id: 'ch02_wbye_1',
+      id: 'ch02_wstart_1',
       speaker: 'МЫСЛИ',
       portraitKey: 'portrait_protagonist_ch02',
-      text: 'После молла мы ещё долго гуляли по городу, смеялись и болтали обо всём подряд — и сами не заметили, как опустился тёплый бакинский вечер.',
+      text: 'После молла мы ещё долго гуляли по городу всей компанией, смеялись и болтали — и сами не заметили, как опустился тёплый бакинский вечер.',
       style: 'thought',
     },
     {
-      id: 'ch02_wbye_2',
-      speaker: 'БОНИ',
-      portraitKey: 'portrait_boni',
-      text: 'Ладно, ребята, нам с Волидолом в другую сторону. Сегодня было реально кайфово!',
-      style: 'speech',
-    },
-    {
-      id: 'ch02_wbye_3',
-      speaker: 'ВОЛИДОЛ',
-      portraitKey: 'portrait_validol',
-      text: 'Да, от души погуляли. Проводи Айлу до Ичеришехер, не потеряйтесь. Спишемся в чате!',
-      style: 'speech',
-    },
-    {
-      id: 'ch02_wbye_4',
+      id: 'ch02_wstart_2',
       speaker: 'АЙЛА',
       portraitKey: 'portrait_girlfriend_ch02',
-      text: 'Пока, ребята! Мне тоже уже потихоньку пора домой… пройдёмся до метро?',
+      text: 'Ой, уже темнеет… мне потихоньку пора ехать домой. Пойду на «Ичеришехер».',
       style: 'speech',
     },
     {
-      id: 'ch02_wbye_5',
-      speaker: 'ТЫ',
-      portraitKey: 'portrait_protagonist_ch02',
-      text: 'Конечно, пойдём. Тут вдоль крепостных стен вечером особенно красиво.',
+      id: 'ch02_wstart_3',
+      speaker: 'БОНИ',
+      portraitKey: 'portrait_boni',
+      text: 'Так мы тебя все вместе проводим! Тут идти пару минут вдоль крепостных стен.',
+      style: 'speech',
+    },
+    {
+      id: 'ch02_wstart_4',
+      speaker: 'НИМА',
+      portraitKey: 'portrait_nima',
+      text: 'Да, пойдёмте всей толпой — вечером здесь вообще атмосферно.',
       style: 'speech',
     },
   ],
   walkMidpointChat: [
     {
       id: 'ch02_wmid_1',
-      speaker: 'АЙЛА',
-      portraitKey: 'portrait_girlfriend_ch02',
-      text: 'Знаешь, я сегодня так хорошо отдохнула. Даже не заметила, как день пролетел.',
+      speaker: 'ВОЛИДОЛ',
+      portraitKey: 'portrait_validol',
+      text: 'Реально кайфовый день вышел. Пицца, Miniso, панда, ещё и прогулялись отлично.',
       style: 'speech',
     },
     {
       id: 'ch02_wmid_2',
-      speaker: 'ТЫ',
-      portraitKey: 'portrait_protagonist_ch02',
-      text: 'Согласен. От бургеров с той бешеной пищалкой до панды в Miniso — реально один из лучших дней.',
+      speaker: 'АЙЛА',
+      portraitKey: 'portrait_girlfriend_ch02',
+      text: 'Ага, я даже не заметила, как время пролетело! Очень рада, что все сегодня собрались.',
       style: 'speech',
     },
     {
       id: 'ch02_wmid_3',
-      speaker: 'АЙЛА',
-      portraitKey: 'portrait_girlfriend_ch02',
-      text: 'Ага… Вон уже и стеклянная пирамида «Ичеришехер» светится впереди.',
+      speaker: 'ТЫ',
+      portraitKey: 'portrait_protagonist_ch02',
+      text: 'Согласен на все сто. Вон уже и стеклянная пирамида «Ичеришехер» светится впереди.',
       style: 'speech',
     },
   ],
-  walkNearMetroPrompt: 'ИДИТЕ НАПРАВО К МЕТРО «ИЧЕРИШЕХЕР» →',
+  walkNearMetroPrompt: 'ИДИТЕ ВСЕ ВМЕСТЕ НАПРАВО К МЕТРО «ИЧЕРИШЕХЕР» →',
   metroPyramidBanner: 'МЕТРО «ИЧЕРИШЕХЕР»',
   metroGoodbyeLines: [
     {
       id: 'ch02_mbye_1',
       speaker: 'АЙЛА',
       portraitKey: 'portrait_girlfriend_ch02',
-      text: 'Вот мы и дошли… Спасибо, что проводил меня до самой пирамиды.',
+      text: 'Вот мы и дошли… Спасибо всем, что проводили меня прямо до пирамиды!',
       style: 'speech',
     },
     {
       id: 'ch02_mbye_2',
-      speaker: 'ТЫ',
-      portraitKey: 'portrait_protagonist_ch02',
-      text: 'Всегда пожалуйста. Напиши, как доедешь до дома, ладно?',
+      speaker: 'НИМА',
+      portraitKey: 'portrait_nima',
+      text: 'Напиши в чат, как доедешь! Хорошей дороги!',
       style: 'speech',
     },
     {
       id: 'ch02_mbye_3',
-      speaker: 'АЙЛА',
-      portraitKey: 'portrait_girlfriend_ch02',
-      text: 'Обязательно напишу. И фотку с пандой сразу скину!',
+      speaker: 'ВОЛИДОЛ',
+      portraitKey: 'portrait_validol',
+      text: 'Давай, на связи. И фотку с пандой не забудь скинуть.',
       style: 'speech',
     },
     {
       id: 'ch02_mbye_4',
       speaker: 'АЙЛА',
       portraitKey: 'portrait_girlfriend_ch02',
-      text: 'Ну… пока тогда?',
+      text: 'Обязательно скину! Ну… пока тогда?',
       style: 'speech',
+    },
+  ],
+  metroAwkwardPauseLines: [
+    {
+      id: 'ch02_awk_1',
+      speaker: 'МЫСЛИ',
+      portraitKey: 'portrait_protagonist_ch02',
+      text: '…Так, стоп. Все на секунду подвисли. Мы сейчас обнимаемся на прощание или просто машем рукой?',
+      style: 'thought',
+    },
+    {
+      id: 'ch02_awk_2',
+      speaker: 'МЫСЛИ',
+      portraitKey: 'portrait_protagonist_ch02',
+      text: 'Классика — стоим у входа в метро и синхронно затупили…',
+      style: 'thought',
+    },
+  ],
+  boniHugsFirstLines: [
+    {
+      id: 'ch02_boni_hug_1',
+      speaker: 'БОНИ',
+      portraitKey: 'portrait_boni',
+      text: 'Да ладно, чего мы тупим — иди сюда, обнимемся на прощание! Пока, Айла!',
+      style: 'speech',
+    },
+    {
+      id: 'ch02_boni_hug_2',
+      speaker: 'МЫСЛИ',
+      portraitKey: 'portrait_protagonist_ch02',
+      text: 'Бони спасает ситуацию и обнимается первым. Ну всё — теперь моя очередь.',
+      style: 'thought',
     },
   ],
   firstHugThought: [
@@ -512,14 +582,14 @@ export const CHAPTER_02_NARRATIVE: Chapter02Narrative = {
       id: 'ch02_hug_1',
       speaker: 'МЫСЛИ',
       portraitKey: 'portrait_protagonist_ch02',
-      text: 'В этот момент мы обнялись в первый раз.',
+      text: 'И вот в этот момент — вторым после Бони — мы обнялись с ней в первый раз.',
       style: 'thought',
     },
     {
       id: 'ch02_hug_2',
       speaker: 'МЫСЛИ',
       portraitKey: 'portrait_protagonist_ch02',
-      text: 'Вокруг шумел вечерний город, светилась стеклянная пирамида метро… но на пару секунд стало удивительно тихо и тепло.',
+      text: 'Вся неловкость тут же исчезла. Вокруг шумел вечерний город, светилась пирамида метро… но на пару секунд стало удивительно тепло.',
       style: 'thought',
     },
   ],
@@ -528,14 +598,14 @@ export const CHAPTER_02_NARRATIVE: Chapter02Narrative = {
       id: 'ch02_ahug_1',
       speaker: 'АЙЛА',
       portraitKey: 'portrait_girlfriend_ch02',
-      text: 'До встречи! Не скучай без панды.',
+      text: 'Пока, ребята! Пока… до встречи! Не скучай без панды.',
       style: 'speech',
     },
     {
       id: 'ch02_ahug_2',
       speaker: 'ТЫ',
       portraitKey: 'portrait_protagonist_ch02',
-      text: 'Пока, Айла. Хорошей дороги!',
+      text: 'Пока, Айла! Напиши, как доберёшься!',
       style: 'speech',
     },
   ],
@@ -551,7 +621,7 @@ export const CHAPTER_02_NARRATIVE: Chapter02Narrative = {
       id: 'ch02_mexit_2',
       speaker: 'МЫСЛИ',
       portraitKey: 'portrait_protagonist_ch02',
-      text: 'А я ещё пару секунд постоял на месте с глупой улыбкой… понимая, что жду следующей встречи уже прямо сейчас.',
+      text: 'А я ещё пару секунд постоял рядом с ребятами с глупой улыбкой… понимая, что уже жду следующей встречи.',
       style: 'thought',
     },
   ],

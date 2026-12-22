@@ -66,6 +66,7 @@ export class Chapter02MallScene extends Phaser.Scene {
   private ayla?: CharacterEntity;
   private boni?: CharacterEntity;
   private validol?: CharacterEntity;
+  private nima?: CharacterEntity;
   private interactables: Ch02Interactable[] = [];
   private activeInteractable?: Ch02Interactable;
   private promptContainer?: Phaser.GameObjects.Container;
@@ -276,6 +277,7 @@ export class Chapter02MallScene extends Phaser.Scene {
     this.ayla = undefined;
     this.boni = undefined;
     this.validol = undefined;
+    this.nima = undefined;
     this.interactables = [];
     this.activeInteractable = undefined;
 
@@ -428,9 +430,10 @@ export class Chapter02MallScene extends Phaser.Scene {
     }
 
     // Everyone is ALREADY sitting on the sculptural white stone bench island waiting for him!
-    this.boni = this.spawnCharacter('boni', 10.6, 7.1, 'down');
-    this.validol = this.spawnCharacter('validol', 12.6, 7.1, 'down');
-    this.ayla = this.spawnCharacter('girlfriend', 14.9, 7.1, 'down');
+    this.boni = this.spawnCharacter('boni', 10.1, 7.1, 'down');
+    this.validol = this.spawnCharacter('validol', 11.8, 7.1, 'down');
+    this.nima = this.spawnCharacter('nima', 13.6, 7.1, 'down');
+    this.ayla = this.spawnCharacter('girlfriend', 15.4, 7.1, 'down');
 
     // Subtle casual mall background shoppers strolling in the distance
     const shopper1 = this.spawnCharacter('npc_2', 5.2, 5.4, 'right');
@@ -480,10 +483,11 @@ export class Chapter02MallScene extends Phaser.Scene {
     await this.player.walkTo(13 * TILE_SIZE, 10.2 * TILE_SIZE, 52, 'sfx_step', 'up');
     this.director.assertActive();
 
-    // Gentle camera pan up slightly to frame the white stone bench & all 3 friends
+    // Gentle camera pan up slightly to frame the white stone bench & all 4 friends
     await this.director.panTo(13 * TILE_SIZE, 8.2 * TILE_SIZE, 750, 'Sine.easeInOut');
     this.boni.showFloatingLabel('БОНИ', 2800);
     this.validol.showFloatingLabel('ВОЛИДОЛ', 2800);
+    this.nima.showFloatingLabel('НИМА', 2800);
     this.ayla.showFloatingLabel('АЙЛА', 2800);
 
     await this.dialogue.playLines(ch.escalatorThoughts, {
@@ -499,6 +503,7 @@ export class Chapter02MallScene extends Phaser.Scene {
     // Friends stand/turn warmly toward him!
     this.boni.playIdle('down');
     this.validol.playIdle('down');
+    this.nima.playIdle('down');
     this.ayla.playIdle('down');
     this.boni.showReactionBubble('!', 900);
     audioSystem.playSfx('sfx_notice', 1.05, 0.55);
@@ -513,7 +518,7 @@ export class Chapter02MallScene extends Phaser.Scene {
   }
 
   // ============================================================================
-  // BEAT 2: SHARP SWIPE -> SQUARE FOOD COURT + BUZZER + AYLA "Я С ТОБОЙ!"
+  // BEAT 2: SHARP SWIPE -> SQUARE FOOD COURT (PIZZA!) + BUZZER + AYLA "Я С ТОБОЙ!"
   // ============================================================================
   private async playFoodCourtBeat(): Promise<void> {
     const ch = CHAPTER_02_NARRATIVE;
@@ -550,23 +555,25 @@ export class Chapter02MallScene extends Phaser.Scene {
     this.spawnCharacter('npc_1', 15.0, 3.0, 'down');
 
     // Our group seated around the central mall table (x=11..12, y=12):
-    // Top chairs: Boni (11.3, 11.1) & Validol (12.8, 11.1) facing down
-    // Bottom chairs: Protagonist (11.3, 13.5) & Ayla (12.9, 13.5) facing up
-    this.boni = this.spawnCharacter('boni', 11.3, 11.1, 'down');
-    this.validol = this.spawnCharacter('validol', 12.9, 11.1, 'down');
-    this.player = this.spawnCharacter('protagonist', 11.3, 13.5, 'up');
-    this.ayla = this.spawnCharacter('girlfriend', 12.9, 13.5, 'up');
+    // Top chairs: Boni (11.2, 11.1) & Validol (12.8, 11.1) facing down
+    // Right end of table: Nima (13.9, 12.2) facing left
+    // Bottom chairs: Protagonist (11.2, 13.5) & Ayla (12.8, 13.5) facing up
+    this.boni = this.spawnCharacter('boni', 11.2, 11.1, 'down');
+    this.validol = this.spawnCharacter('validol', 12.8, 11.1, 'down');
+    this.nima = this.spawnCharacter('nima', 13.9, 12.2, 'left');
+    this.player = this.spawnCharacter('protagonist', 11.2, 13.5, 'up');
+    this.ayla = this.spawnCharacter('girlfriend', 12.8, 13.5, 'up');
 
     // Visible retro red food-court buzzer ("пищалка") right in front of Protagonist on the table!
     const buzzerBase = this.add
-      .rectangle(11.3 * TILE_SIZE, 12.6 * TILE_SIZE, 7, 5, 0x262936, 1)
+      .rectangle(11.2 * TILE_SIZE, 12.6 * TILE_SIZE, 7, 5, 0x262936, 1)
       .setStrokeStyle(1, 0x0b0d14, 1)
       .setDepth(4200);
     const buzzerLed = this.add
-      .circle(11.3 * TILE_SIZE, 12.6 * TILE_SIZE, 2, 0xd93848, 0.75)
+      .circle(11.2 * TILE_SIZE, 12.6 * TILE_SIZE, 2, 0xd93848, 0.75)
       .setDepth(4205);
     const buzzerGlow = this.add
-      .circle(11.3 * TILE_SIZE, 12.6 * TILE_SIZE, 11, 0xff3b4e, 0)
+      .circle(11.2 * TILE_SIZE, 12.6 * TILE_SIZE, 11, 0xff3b4e, 0)
       .setDepth(4204)
       .setBlendMode(Phaser.BlendModes.ADD);
     this.stageObjects.push(buzzerBase, buzzerLed, buzzerGlow);
@@ -587,7 +594,7 @@ export class Chapter02MallScene extends Phaser.Scene {
     });
     this.director.assertActive();
 
-    // --- THE BUZZER GOES OFF! ("пищалка пищит!") ---
+    // --- THE BUZZER GOES OFF! ("пищалка пищит за пиццей!") ---
     audioSystem.playSfx('sfx_buzzer', 1.0, 0.9);
     const buzzTween = this.tweens.add({
       targets: [buzzerBase, buzzerLed],
@@ -618,7 +625,7 @@ export class Chapter02MallScene extends Phaser.Scene {
     });
     this.director.assertActive();
 
-    // Protagonist picks up the buzzer & stands up from the table to walk to the counter!
+    // Protagonist picks up the buzzer & stands up from the table to walk to the PIZZA counter!
     buzzerBase.setVisible(false);
     buzzerLed.setVisible(false);
     buzzerGlow.setVisible(false);
@@ -627,7 +634,7 @@ export class Chapter02MallScene extends Phaser.Scene {
     await this.player.walkPath(
       [
         { x: 9.2 * TILE_SIZE, y: 13.5 * TILE_SIZE },
-        { x: 9.2 * TILE_SIZE, y: 10.6 * TILE_SIZE },
+        { x: 9.2 * TILE_SIZE, y: 9.8 * TILE_SIZE },
       ],
       56,
       'sfx_step'
@@ -639,11 +646,12 @@ export class Chapter02MallScene extends Phaser.Scene {
     audioSystem.playSfx('sfx_notice', 1.15, 0.6);
     await this.ayla.walkPath(
       [
-        { x: 14.3 * TILE_SIZE, y: 13.5 * TILE_SIZE },
-        { x: 14.3 * TILE_SIZE, y: 10.4 * TILE_SIZE },
-        { x: 10.7 * TILE_SIZE, y: 10.6 * TILE_SIZE },
+        { x: 12.8 * TILE_SIZE, y: 14.3 * TILE_SIZE },
+        { x: 15.0 * TILE_SIZE, y: 14.3 * TILE_SIZE },
+        { x: 15.0 * TILE_SIZE, y: 9.8 * TILE_SIZE },
+        { x: 10.7 * TILE_SIZE, y: 9.8 * TILE_SIZE },
       ],
-      84,
+      86,
       'sfx_step'
     );
     this.director.assertActive();
@@ -657,22 +665,20 @@ export class Chapter02MallScene extends Phaser.Scene {
     });
     this.director.assertActive();
 
-    // Walk side-by-side to the BURGER restaurant counter!
+    // Walk side-by-side to the PIZZA restaurant counter (x = 13..16, y = 3)!
     await Promise.all([
       this.player.walkPath(
         [
-          { x: 8.6 * TILE_SIZE, y: 5.2 * TILE_SIZE },
-          { x: 4.2 * TILE_SIZE, y: 5.2 * TILE_SIZE },
-          { x: 4.2 * TILE_SIZE, y: 4.4 * TILE_SIZE, forcedDir: 'up' },
+          { x: 14.0 * TILE_SIZE, y: 9.8 * TILE_SIZE },
+          { x: 14.0 * TILE_SIZE, y: 4.4 * TILE_SIZE, forcedDir: 'up' },
         ],
         54,
         'sfx_step'
       ),
       this.ayla.walkPath(
         [
-          { x: 9.8 * TILE_SIZE, y: 5.2 * TILE_SIZE },
-          { x: 5.5 * TILE_SIZE, y: 5.2 * TILE_SIZE },
-          { x: 5.5 * TILE_SIZE, y: 4.4 * TILE_SIZE, forcedDir: 'up' },
+          { x: 15.2 * TILE_SIZE, y: 9.8 * TILE_SIZE },
+          { x: 15.2 * TILE_SIZE, y: 4.4 * TILE_SIZE, forcedDir: 'up' },
         ],
         54
       ),
@@ -702,11 +708,12 @@ export class Chapter02MallScene extends Phaser.Scene {
     this.activeMap = buildPhaserMap(this, buildMinisoMap(), { withPhysicsColliders: true });
     this.createWorldPrompt();
 
-    // Spawn player with physics near Miniso entrance, plus Ayla, Boni & Validol browsing the store!
+    // Spawn player with physics near Miniso entrance, plus Ayla, Boni, Validol & Nima browsing the store!
     this.player = this.spawnCharacter('protagonist', 10.8, 12.0, 'up', true);
     this.ayla = this.spawnCharacter('girlfriend', 12.2, 6.2, 'up');
     this.boni = this.spawnCharacter('boni', 17.6, 5.2, 'right');
     this.validol = this.spawnCharacter('validol', 3.6, 5.8, 'left');
+    this.nima = this.spawnCharacter('nima', 7.4, 9.6, 'up');
 
     // Subtle sparkling highlight above the central Panda Plush Shelf so the player spots it immediately!
     const pandaSparkle = this.add
@@ -783,6 +790,20 @@ export class Chapter02MallScene extends Phaser.Scene {
             this.pandaPhotoDone
               ? ch.minisoInteractions.validolAfter
               : ch.minisoInteractions.validolBefore,
+            { allowManualAdvance: true, charDelayMs: 22 }
+          );
+        },
+      },
+      {
+        id: 'miniso_nima',
+        x: this.nima.sprite.x,
+        y: this.nima.sprite.y,
+        radius: 30,
+        label: ch.minisoLabels.nima,
+        onInteract: async () => {
+          this.faceEachOther(this.player!, this.nima!);
+          await this.dialogue.playLines(
+            this.pandaPhotoDone ? ch.minisoInteractions.nimaAfter : ch.minisoInteractions.nimaBefore,
             { allowManualAdvance: true, charDelayMs: 22 }
           );
         },
@@ -1000,11 +1021,12 @@ export class Chapter02MallScene extends Phaser.Scene {
       .setDepth(4100);
     this.stageObjects.push(eveningTint);
 
-    // Spawn crew near west end of Baku promenade alongside Old City fortress walls
-    this.player = this.spawnCharacter('protagonist', 4.6, 8.6, 'right', true);
-    this.ayla = this.spawnCharacter('girlfriend', 5.8, 9.6, 'left');
-    this.boni = this.spawnCharacter('boni', 3.0, 8.2, 'right');
-    this.validol = this.spawnCharacter('validol', 3.2, 9.8, 'right');
+    // Spawn the ENTIRE crew together near west end of Baku promenade alongside Old City fortress walls!
+    this.player = this.spawnCharacter('protagonist', 5.4, 8.8, 'right', true);
+    this.ayla = this.spawnCharacter('girlfriend', 6.8, 9.6, 'left');
+    this.boni = this.spawnCharacter('boni', 3.6, 8.2, 'right');
+    this.validol = this.spawnCharacter('validol', 3.8, 10.2, 'right');
+    this.nima = this.spawnCharacter('nima', 4.6, 10.6, 'up');
 
     if (this.activeMap.colliders) {
       this.physics.add.collider(this.player.sprite, this.activeMap.colliders);
@@ -1018,24 +1040,20 @@ export class Chapter02MallScene extends Phaser.Scene {
     await this.director.fadeIn(700);
     this.director.showBanner('БАКУ — ВЕЧЕРНЯЯ ПРОГУЛКА', 2500);
 
-    // Boni & Validol say warm goodbyes and head off in their direction!
-    this.player.playIdle('left');
-    await this.dialogue.playLines(ch.walkFriendsGoodbye, {
+    // Everyone decides to walk Ayla to Icherisheher Metro TOGETHER!
+    await this.dialogue.playLines(ch.walkGroupStart, {
       allowManualAdvance: true,
       charDelayMs: 22,
     });
     this.director.assertActive();
 
-    // Boni & Validol walk away west
-    void Promise.all([
-      this.boni.walkTo(-1 * TILE_SIZE, 8.2 * TILE_SIZE, 48),
-      this.validol.walkTo(-1 * TILE_SIZE, 9.8 * TILE_SIZE, 48),
-    ]);
-
     this.player.playIdle('right');
     this.ayla.playIdle('right');
+    this.boni.playIdle('right');
+    this.validol.playIdle('right');
+    this.nima.playIdle('right');
 
-    // Enable playable evening stroll together east toward Icherisheher Metro!
+    // Enable playable evening stroll ALL TOGETHER east toward Icherisheher Metro!
     this.mode = 'playable_walk';
     this.walkMidChatDone = false;
     this.metroFinaleTriggered = false;
@@ -1044,14 +1062,15 @@ export class Chapter02MallScene extends Phaser.Scene {
     gameUI.showHud(ch.walkNearMetroPrompt, hint);
     mobileControls.setEnabled(true);
 
-    // Wait until player & Ayla stroll all the way east to the glowing Glass Pyramid!
+    // Wait until the whole crew strolls east to the glowing Glass Pyramid!
     await new Promise<void>((resolve) => {
       this.resolveMetroArrival = resolve;
     });
     this.director.assertActive();
 
     // =========================================================================
-    // EMOTIONAL FINALE: ICHERISHEHER METRO PYRAMID & THE FIRST HUG!
+    // FINALE: ICHERISHEHER METRO PYRAMID — GROUP GOODBYE, AWKWARD PAUSE,
+    // BONI HUGS FIRST, PROTAGONIST HUGS SECOND!
     // =========================================================================
     this.mode = 'cinematic';
     mobileControls.setEnabled(false);
@@ -1064,17 +1083,23 @@ export class Chapter02MallScene extends Phaser.Scene {
 
     this.director.showBanner(ch.metroPyramidBanner, 2800);
 
-    // Walk cleanly into place right in front of the glowing Glass Pyramid entrance!
+    // Everyone walks cleanly into a cozy semicircle right in front of the glowing Glass Pyramid!
     await Promise.all([
-      this.player.walkTo(27.5 * TILE_SIZE, 9.5 * TILE_SIZE, 46, 'sfx_step'),
-      this.ayla.walkTo(29.3 * TILE_SIZE, 9.5 * TILE_SIZE, 46),
+      this.ayla.walkTo(29.4 * TILE_SIZE, 9.4 * TILE_SIZE, 52),
+      this.boni.walkTo(26.9 * TILE_SIZE, 8.7 * TILE_SIZE, 54),
+      this.player.walkTo(27.1 * TILE_SIZE, 10.1 * TILE_SIZE, 52, 'sfx_step'),
+      this.nima.walkTo(25.6 * TILE_SIZE, 9.2 * TILE_SIZE, 54),
+      this.validol.walkTo(25.6 * TILE_SIZE, 10.6 * TILE_SIZE, 54),
     ]);
     this.director.assertActive();
 
-    this.player.playIdle('right');
     this.ayla.playIdle('left');
+    this.boni.playIdle('right');
+    this.player.playIdle('right');
+    this.nima.playIdle('right');
+    this.validol.playIdle('right');
 
-    await this.director.panTo(28.5 * TILE_SIZE, 7.2 * TILE_SIZE, 950, 'Sine.easeInOut');
+    await this.director.panTo(28.0 * TILE_SIZE, 7.3 * TILE_SIZE, 950, 'Sine.easeInOut');
     this.director.assertActive();
 
     await this.dialogue.playLines(ch.metroGoodbyeLines, {
@@ -1083,19 +1108,66 @@ export class Chapter02MallScene extends Phaser.Scene {
     });
     this.director.assertActive();
 
-    // --- THE FIRST HUG! ---
-    // Gentle warm music shift to the delicate music-box motif
-    audioSystem.playBgm('bgm_first_sight', 1200, 0.44);
-    audioSystem.playSfx('sfx_notice', 0.96, 0.65);
+    // --- FUNNY REAL-LIFE AWKWARD PAUSE: "ЗАТУПИЛИ, ОБНИМАТЬСЯ ИЛИ НЕТ?" ---
+    this.player.showReactionBubble('…', 1300);
+    this.boni.showReactionBubble('…', 1300);
+    this.ayla.showReactionBubble('…', 1300);
+    await this.director.wait(950);
 
-    // Step gently together right at the center of the glowing glass pyramid plaza
+    await this.dialogue.playLines(ch.metroAwkwardPauseLines, {
+      allowManualAdvance: true,
+      charDelayMs: 24,
+    });
+    this.director.assertActive();
+
+    // --- BONI BREAKS THE ICE & HUGS AYLA FIRST! ("Блоня обнялся первым!") ---
+    this.boni.showReactionBubble('!', 800);
+    await this.dialogue.playLines([ch.boniHugsFirstLines[0]], {
+      allowManualAdvance: true,
+      charDelayMs: 22,
+    });
+    this.director.assertActive();
+
     await Promise.all([
-      this.player.walkTo(28.2 * TILE_SIZE, 9.5 * TILE_SIZE, 36),
-      this.ayla.walkTo(28.8 * TILE_SIZE, 9.5 * TILE_SIZE, 36),
+      this.boni.walkTo(28.6 * TILE_SIZE, 9.4 * TILE_SIZE, 54, 'sfx_step'),
+      this.ayla.walkTo(29.1 * TILE_SIZE, 9.4 * TILE_SIZE, 40),
     ]);
     this.director.assertActive();
 
-    // Seamlessly swap to our custom 2-frame animated FIRST HUG pixel sprite!
+    this.boni.sprite.setVisible(false);
+    this.ayla.sprite.setVisible(false);
+    const boniHugSpr = this.add
+      .image(28.8 * TILE_SIZE, 9.4 * TILE_SIZE, 'boni_hug')
+      .setOrigin(0.5, 0.88)
+      .setDepth(300);
+    this.stageObjects.push(boniHugSpr);
+    audioSystem.playSfx('sfx_select', 1.1, 0.45);
+    await this.director.wait(1100);
+    this.director.assertActive();
+
+    boniHugSpr.destroy();
+    this.boni.sprite.setPosition(28.4 * TILE_SIZE, 9.4 * TILE_SIZE).setVisible(true);
+    this.ayla.sprite.setPosition(29.4 * TILE_SIZE, 9.4 * TILE_SIZE).setVisible(true);
+    await this.boni.walkTo(26.6 * TILE_SIZE, 8.6 * TILE_SIZE, 54);
+    this.boni.playIdle('right');
+    this.ayla.playIdle('left');
+
+    await this.dialogue.playLines([ch.boniHugsFirstLines[1]], {
+      allowManualAdvance: true,
+      charDelayMs: 24,
+    });
+    this.director.assertActive();
+
+    // --- PROTAGONIST HUGS AYLA SECOND! (THE FIRST HUG!) ---
+    audioSystem.playBgm('bgm_first_sight', 1200, 0.44);
+    audioSystem.playSfx('sfx_notice', 0.96, 0.65);
+
+    await Promise.all([
+      this.player.walkTo(28.5 * TILE_SIZE, 9.4 * TILE_SIZE, 44, 'sfx_step'),
+      this.ayla.walkTo(29.1 * TILE_SIZE, 9.4 * TILE_SIZE, 36),
+    ]);
+    this.director.assertActive();
+
     if (!this.anims.exists('first_hug_anim')) {
       this.anims.create({
         key: 'first_hug_anim',
@@ -1111,8 +1183,8 @@ export class Chapter02MallScene extends Phaser.Scene {
     this.player.sprite.setVisible(false);
     this.ayla.sprite.setVisible(false);
 
-    const hugX = 28.5 * TILE_SIZE;
-    const hugY = 9.5 * TILE_SIZE;
+    const hugX = 28.8 * TILE_SIZE;
+    const hugY = 9.4 * TILE_SIZE;
     const hugSprite = this.add.sprite(hugX, hugY, 'first_hug', 0).setOrigin(0.5, 0.88).setDepth(300);
     hugSprite.anims.play('first_hug_anim');
 
@@ -1130,9 +1202,8 @@ export class Chapter02MallScene extends Phaser.Scene {
       ease: 'Sine.easeInOut',
     });
 
-    // Subtle warm camera push-in on them embracing beneath the glowing glass pyramid
     await Promise.all([
-      this.director.panTo(hugX, hugY - 20, 1400, 'Sine.easeInOut'),
+      this.director.panTo(hugX - 6, hugY - 20, 1400, 'Sine.easeInOut'),
       this.director.zoomTo(1.26, 1400, 'Sine.easeInOut'),
     ]);
     this.director.assertActive();
@@ -1149,8 +1220,8 @@ export class Chapter02MallScene extends Phaser.Scene {
     hugSprite.destroy();
     warmAura.destroy();
 
-    this.player.sprite.setPosition(27.8 * TILE_SIZE, 9.5 * TILE_SIZE).setVisible(true);
-    this.ayla.sprite.setPosition(29.2 * TILE_SIZE, 9.5 * TILE_SIZE).setVisible(true);
+    this.player.sprite.setPosition(27.9 * TILE_SIZE, 9.5 * TILE_SIZE).setVisible(true);
+    this.ayla.sprite.setPosition(29.4 * TILE_SIZE, 9.4 * TILE_SIZE).setVisible(true);
     this.player.playIdle('right');
     this.ayla.playIdle('left');
 
@@ -1162,6 +1233,9 @@ export class Chapter02MallScene extends Phaser.Scene {
 
     // Ayla walks toward the glowing Glass Pyramid doors and steps inside the metro!
     this.player.playIdle('up');
+    this.boni.playIdle('up');
+    this.validol.playIdle('up');
+    this.nima.playIdle('up');
     await this.ayla.walkPath(
       [
         { x: 28.5 * TILE_SIZE, y: 9.0 * TILE_SIZE },
@@ -1249,6 +1323,32 @@ export class Chapter02MallScene extends Phaser.Scene {
     }
   }
 
+  private updateCompanionFollow(
+    follower: CharacterEntity | undefined,
+    offsetX: number,
+    offsetY: number,
+    delta: number,
+    maxSpeed = 60
+  ): void {
+    if (!follower || !this.player) return;
+    const targetX = this.player.sprite.x + offsetX;
+    const targetY = Math.max(7.2 * TILE_SIZE, Math.min(12.2 * TILE_SIZE, this.player.sprite.y + offsetY));
+    const dx = targetX - follower.sprite.x;
+    const dy = targetY - follower.sprite.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist > 6) {
+      const step = Math.min(dist, (maxSpeed * delta) / 1000);
+      follower.sprite.x += (dx / dist) * step;
+      follower.sprite.y += (dy / dist) * step;
+      const fDir: Direction =
+        Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : dy >= 0 ? 'down' : 'up';
+      follower.playWalk(fDir);
+      follower.syncDepth();
+    } else {
+      follower.playIdle(this.player.facing);
+    }
+  }
+
   // ============================================================================
   // UPDATE LOOP (PLAYABLE MINISO & PLAYABLE EVENING WALK)
   // ============================================================================
@@ -1269,8 +1369,11 @@ export class Chapter02MallScene extends Phaser.Scene {
     if (this.paused || this.dialogue.isActive() || this.interactionLocked || gameUI.isMenuOpen()) {
       body.setVelocity(0, 0);
       this.player.playIdle(this.player.facing);
-      if (this.mode === 'playable_walk' && this.ayla) {
-        this.ayla.playIdle(this.ayla.facing);
+      if (this.mode === 'playable_walk') {
+        this.ayla?.playIdle(this.ayla.facing);
+        this.boni?.playIdle(this.boni.facing);
+        this.validol?.playIdle(this.validol.facing);
+        this.nima?.playIdle(this.nima.facing);
       }
       return;
     }
@@ -1341,24 +1444,12 @@ export class Chapter02MallScene extends Phaser.Scene {
       }
     }
 
-    // Companion follow & story triggers during the Evening Baku Walk!
-    if (this.mode === 'playable_walk' && this.ayla) {
-      const targetX = this.player.sprite.x - 18;
-      const targetY = this.player.sprite.y + 8;
-      const dx = targetX - this.ayla.sprite.x;
-      const dy = targetY - this.ayla.sprite.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist > 6) {
-        const step = Math.min(dist, (58 * delta) / 1000);
-        this.ayla.sprite.x += (dx / dist) * step;
-        this.ayla.sprite.y += (dy / dist) * step;
-        const aDir: Direction =
-          Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : dy >= 0 ? 'down' : 'up';
-        this.ayla.playWalk(aDir);
-        this.ayla.syncDepth();
-      } else {
-        this.ayla.playIdle(this.player.facing);
-      }
+    // Group companion follow & story triggers during the Evening Baku Walk (ALL TOGETHER!)
+    if (this.mode === 'playable_walk') {
+      this.updateCompanionFollow(this.ayla, 18, 8, delta, 62);
+      this.updateCompanionFollow(this.boni, -20, -6, delta, 58);
+      this.updateCompanionFollow(this.nima, -18, 16, delta, 58);
+      this.updateCompanionFollow(this.validol, -38, 6, delta, 56);
 
       // Mid-walk warm evening conversation along the Old City fortress wall
       if (!this.walkMidChatDone && this.player.sprite.x >= 13.5 * TILE_SIZE) {
@@ -1366,7 +1457,10 @@ export class Chapter02MallScene extends Phaser.Scene {
         this.interactionLocked = true;
         body.setVelocity(0, 0);
         this.player.playIdle('right');
-        this.ayla.playIdle('right');
+        this.ayla?.playIdle('right');
+        this.boni?.playIdle('right');
+        this.validol?.playIdle('right');
+        this.nima?.playIdle('right');
         void this.dialogue
           .playLines(CHAPTER_02_NARRATIVE.walkMidpointChat, {
             allowManualAdvance: true,
