@@ -1110,6 +1110,7 @@ export class Chapter02MallScene extends Phaser.Scene {
 
     // --- FUNNY REAL-LIFE AWKWARD PAUSE: "ЗАТУПИЛИ, ОБНИМАТЬСЯ ИЛИ НЕТ?" ---
     this.player.showReactionBubble('…', 1300);
+    this.nima.showReactionBubble('…', 1300);
     this.boni.showReactionBubble('…', 1300);
     this.ayla.showReactionBubble('…', 1300);
     await this.director.wait(950);
@@ -1120,45 +1121,57 @@ export class Chapter02MallScene extends Phaser.Scene {
     });
     this.director.assertActive();
 
-    // --- BONI BREAKS THE ICE & HUGS AYLA FIRST! ("Блоня обнялся первым!") ---
-    this.boni.showReactionBubble('!', 800);
-    await this.dialogue.playLines([ch.boniHugsFirstLines[0]], {
-      allowManualAdvance: true,
-      charDelayMs: 22,
-    });
-    this.director.assertActive();
+    const playFriendHug = async (
+      friend: CharacterEntity,
+      hugTextureKey: string,
+      homeX: number,
+      homeY: number,
+      line: (typeof ch.groupHugLines)[keyof typeof ch.groupHugLines]
+    ): Promise<void> => {
+      friend.showReactionBubble('!', 700);
+      await this.dialogue.playLines([line], {
+        allowManualAdvance: true,
+        charDelayMs: 22,
+      });
+      this.director.assertActive();
 
-    await Promise.all([
-      this.boni.walkTo(28.6 * TILE_SIZE, 9.4 * TILE_SIZE, 54, 'sfx_step'),
-      this.ayla.walkTo(29.1 * TILE_SIZE, 9.4 * TILE_SIZE, 40),
-    ]);
-    this.director.assertActive();
+      await Promise.all([
+        friend.walkTo(28.6 * TILE_SIZE, 9.4 * TILE_SIZE, 56, 'sfx_step'),
+        this.ayla!.walkTo(29.1 * TILE_SIZE, 9.4 * TILE_SIZE, 40),
+      ]);
+      this.director.assertActive();
 
-    this.boni.sprite.setVisible(false);
-    this.ayla.sprite.setVisible(false);
-    const boniHugSpr = this.add
-      .image(28.8 * TILE_SIZE, 9.4 * TILE_SIZE, 'boni_hug')
-      .setOrigin(0.5, 0.88)
-      .setDepth(300);
-    this.stageObjects.push(boniHugSpr);
-    audioSystem.playSfx('sfx_select', 1.1, 0.45);
-    await this.director.wait(1100);
-    this.director.assertActive();
+      friend.sprite.setVisible(false);
+      this.ayla!.sprite.setVisible(false);
+      const hugSpr = this.add
+        .image(28.8 * TILE_SIZE, 9.4 * TILE_SIZE, hugTextureKey)
+        .setOrigin(0.5, 0.88)
+        .setDepth(300);
+      this.stageObjects.push(hugSpr);
+      audioSystem.playSfx('sfx_select', 1.1, 0.45);
+      await this.director.wait(980);
+      this.director.assertActive();
 
-    boniHugSpr.destroy();
-    this.boni.sprite.setPosition(28.4 * TILE_SIZE, 9.4 * TILE_SIZE).setVisible(true);
-    this.ayla.sprite.setPosition(29.4 * TILE_SIZE, 9.4 * TILE_SIZE).setVisible(true);
-    await this.boni.walkTo(26.6 * TILE_SIZE, 8.6 * TILE_SIZE, 54);
-    this.boni.playIdle('right');
-    this.ayla.playIdle('left');
+      hugSpr.destroy();
+      friend.sprite.setPosition(28.4 * TILE_SIZE, 9.4 * TILE_SIZE).setVisible(true);
+      this.ayla!.sprite.setPosition(29.4 * TILE_SIZE, 9.4 * TILE_SIZE).setVisible(true);
+      await friend.walkTo(homeX * TILE_SIZE, homeY * TILE_SIZE, 56);
+      friend.playIdle('right');
+      this.ayla!.playIdle('left');
+    };
 
-    await this.dialogue.playLines([ch.boniHugsFirstLines[1]], {
+    // --- EVERYONE HUGS BY TURN: 1) NIMA -> 2) VALIDOL -> 3) BONI -> 4) PROTAGONIST! ---
+    await playFriendHug(this.nima, 'nima_hug', 25.4, 9.1, ch.groupHugLines.nima);
+    await playFriendHug(this.validol, 'validol_hug', 25.4, 10.6, ch.groupHugLines.validol);
+    await playFriendHug(this.boni, 'boni_hug', 26.6, 8.6, ch.groupHugLines.boni);
+
+    await this.dialogue.playLines([ch.groupHugLines.beforePlayer], {
       allowManualAdvance: true,
       charDelayMs: 24,
     });
     this.director.assertActive();
 
-    // --- PROTAGONIST HUGS AYLA SECOND! (THE FIRST HUG!) ---
+    // --- 4) PROTAGONIST HUGS AYLA LAST! (THE FIRST HUG!) ---
     audioSystem.playBgm('bgm_first_sight', 1200, 0.44);
     audioSystem.playSfx('sfx_notice', 0.96, 0.65);
 

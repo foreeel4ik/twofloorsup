@@ -57,6 +57,8 @@ export class BootScene extends Phaser.Scene {
       frameHeight: 34,
     });
     this.load.image('boni_hug', 'assets/characters/special/boni_hug.png');
+    this.load.image('nima_hug', 'assets/characters/special/nima_hug.png');
+    this.load.image('validol_hug', 'assets/characters/special/validol_hug.png');
     this.load.image('panda_plush', 'assets/ui/panda_plush.png');
     this.load.image('panda_gold', 'assets/ui/panda_gold.png');
     this.load.image('neck_pillow', 'assets/ui/neck_pillow.png');

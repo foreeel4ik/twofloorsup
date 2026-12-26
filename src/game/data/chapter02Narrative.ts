@@ -69,7 +69,12 @@ export interface Chapter02Narrative {
   metroPyramidBanner: string;
   metroGoodbyeLines: DialogueLine[];
   metroAwkwardPauseLines: DialogueLine[];
-  boniHugsFirstLines: DialogueLine[];
+  groupHugLines: {
+    nima: DialogueLine;
+    validol: DialogueLine;
+    boni: DialogueLine;
+    beforePlayer: DialogueLine;
+  };
   firstHugThought: DialogueLine[];
   afterHugLines: DialogueLine[];
   metroExitThought: DialogueLine[];
@@ -561,28 +566,42 @@ export const CHAPTER_02_NARRATIVE: Chapter02Narrative = {
       style: 'thought',
     },
   ],
-  boniHugsFirstLines: [
-    {
-      id: 'ch02_boni_hug_1',
-      speaker: 'БОНИ',
-      portraitKey: 'portrait_boni',
-      text: 'Да ладно, чего мы тупим — иди сюда, обнимемся на прощание! Пока, Айла!',
+  groupHugLines: {
+    nima: {
+      id: 'ch02_hug_nima',
+      speaker: 'НИМА',
+      portraitKey: 'portrait_nima',
+      text: 'Да ладно, чего мы все тупим — иди сюда, обнимемся! Пока, Айла!',
       style: 'speech',
     },
-    {
-      id: 'ch02_boni_hug_2',
+    validol: {
+      id: 'ch02_hug_validol',
+      speaker: 'ВОЛИДОЛ',
+      portraitKey: 'portrait_validol',
+      text: 'Ну раз пошла такая волна — давай и со мной на прощание!',
+      style: 'speech',
+    },
+    boni: {
+      id: 'ch02_hug_boni',
+      speaker: 'БОНИ',
+      portraitKey: 'portrait_boni',
+      text: 'Очередь обнимашек дошла до меня! До следующей сходки, Айла!',
+      style: 'speech',
+    },
+    beforePlayer: {
+      id: 'ch02_hug_before_me',
       speaker: 'МЫСЛИ',
       portraitKey: 'portrait_protagonist_ch02',
-      text: 'Бони спасает ситуацию и обнимается первым. Ну всё — теперь моя очередь.',
+      text: 'Сначала Нима, потом Волидол, потом Бони… Ну всё, теперь моя очередь.',
       style: 'thought',
     },
-  ],
+  },
   firstHugThought: [
     {
       id: 'ch02_hug_1',
       speaker: 'МЫСЛИ',
       portraitKey: 'portrait_protagonist_ch02',
-      text: 'И вот в этот момент — вторым после Бони — мы обнялись с ней в первый раз.',
+      text: 'И вот в этот момент — последним из всех — мы обнялись с ней в первый раз.',
       style: 'thought',
     },
     {

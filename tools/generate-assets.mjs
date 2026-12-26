@@ -2923,6 +2923,115 @@ function generateBoniHugSprite() {
   c.save(path.join(ASSETS, 'characters', 'special', 'boni_hug.png'));
 }
 
+// Nima & Ayla goodbye hug (36x34) — 1st in hug order!
+function generateNimaHugSprite() {
+  const c = new PixelCanvas(36, 34);
+  const ink = '#101018';
+  c.ellipse(18, 31, 10, 2, '#070912aa');
+
+  // Nima (left: dark espresso hair, sleek black glasses, dark turtleneck + pearl necklace, grey sleeve)
+  const nx = 8;
+  const ny = 5;
+  c.rect(nx + 2, 24, 3, 7, '#252936');
+  c.rect(nx + 6, 24, 3, 7, '#181b24');
+  c.rect(nx + 1, 29, 4, 2, '#1b1d24');
+  c.rect(nx + 6, 29, 4, 2, '#1b1d24');
+  c.rect(nx + 1, ny + 4, 9, 9, '#140d0b');
+  c.rect(nx + 1, ny + 11, 10, 9, ink);
+  c.rect(nx + 2, ny + 12, 8, 7, '#181a21');
+  // White pearl choker dots
+  c.px(nx + 5, ny + 12, '#ffffff');
+  c.px(nx + 7, ny + 12, '#ffffff');
+  c.rect(nx + 2, ny + 1, 9, 9, ink);
+  c.rect(nx + 3, ny + 2, 7, 7, '#f2ccb5');
+  c.rect(nx + 1, ny, 10, 5, '#241814');
+  c.rect(nx + 1, ny + 2, 4, 7, '#241814');
+  c.px(nx + 5, ny + 1, '#453028');
+  // Black glasses
+  c.outlineRect(nx + 7, ny + 5, 4, 3, '#12131a');
+  c.hline(nx + 8, ny + 6, 2, '#17121b');
+
+  // Ayla (right: dusty-pink jacket, wolf-cut bob w/ pink clip)
+  const ax = 17;
+  const ay = 6;
+  c.rect(ax + 2, 24, 3, 7, '#22242d');
+  c.rect(ax + 6, 24, 3, 7, '#191b24');
+  c.rect(ax + 2, 29, 4, 2, '#f0e8ec');
+  c.rect(ax + 6, 29, 4, 2, '#f0e8ec');
+  c.rect(ax + 2, ay + 4, 10, 9, '#1c120f');
+  c.rect(ax, ay + 11, 10, 9, ink);
+  c.rect(ax + 1, ay + 12, 8, 7, '#cf7e96');
+  c.rect(ax + 1, ay + 1, 9, 9, ink);
+  c.rect(ax + 2, ay + 2, 7, 7, '#f0ccb6');
+  c.rect(ax + 1, ay, 10, 5, '#2e1f1a');
+  c.rect(ax + 5, ay + 2, 6, 8, '#2e1f1a');
+  c.hline(ax + 6, ay + 3, 2, '#ff9ec2');
+  c.hline(ax + 2, ay + 6, 2, '#1c1520');
+
+  // Hugging arms
+  c.rect(nx + 8, ny + 13, 13, 3, '#3a3d45');
+  c.rect(ax + 4, ny + 13, 3, 3, '#f2ccb5');
+  c.rect(nx + 6, ay + 14, 11, 3, '#cf7e96');
+  c.rect(nx + 5, ay + 14, 2, 2, '#f0ccb6');
+
+  c.save(path.join(ASSETS, 'characters', 'special', 'nima_hug.png'));
+}
+
+// Validol & Ayla goodbye hug (36x34) — 2nd in hug order!
+function generateValidolHugSprite() {
+  const c = new PixelCanvas(36, 34);
+  const ink = '#101018';
+  c.ellipse(18, 31, 10, 2, '#070912aa');
+
+  // Validol (left: straight light-brown hair, wire glasses, white headphones around neck, dark olive jacket)
+  const vx = 8;
+  const vy = 3;
+  c.rect(vx + 2, 23, 3, 8, '#232630');
+  c.rect(vx + 6, 23, 3, 8, '#161820');
+  c.rect(vx + 1, 29, 4, 2, '#1a1c24');
+  c.rect(vx + 6, 29, 4, 2, '#1a1c24');
+  c.rect(vx + 1, vy + 11, 10, 10, ink);
+  c.rect(vx + 2, vy + 12, 8, 8, '#2a2f2c');
+  c.rect(vx + 2, vy + 12, 3, 2, '#7d6b52'); // tan shoulder detail
+  // White headphones resting on neck
+  c.rect(vx + 4, vy + 11, 4, 2, '#eff2f8');
+  c.rect(vx + 2, vy + 1, 9, 10, ink);
+  c.rect(vx + 3, vy + 2, 7, 8, '#f0cbb0');
+  // Straight light-brown hair
+  c.rect(vx + 1, vy, 11, 5, '#7d6348');
+  c.rect(vx + 2, vy - 1, 9, 2, '#7d6348');
+  c.hline(vx + 4, vy, 5, '#a18262');
+  c.rect(vx + 1, vy + 2, 3, 6, '#574330');
+  // Wire glasses
+  c.outlineRect(vx + 7, vy + 5, 4, 3, '#7b8294');
+  c.hline(vx + 8, vy + 6, 2, '#241e1a');
+
+  // Ayla (right: dusty-pink jacket, wolf-cut bob w/ pink clip)
+  const ax = 17;
+  const ay = 6;
+  c.rect(ax + 2, 24, 3, 7, '#22242d');
+  c.rect(ax + 6, 24, 3, 7, '#191b24');
+  c.rect(ax + 2, 29, 4, 2, '#f0e8ec');
+  c.rect(ax + 6, 29, 4, 2, '#f0e8ec');
+  c.rect(ax + 2, ay + 4, 10, 9, '#1c120f');
+  c.rect(ax, ay + 11, 10, 9, ink);
+  c.rect(ax + 1, ay + 12, 8, 7, '#cf7e96');
+  c.rect(ax + 1, ay + 1, 9, 9, ink);
+  c.rect(ax + 2, ay + 2, 7, 7, '#f0ccb6');
+  c.rect(ax + 1, ay, 10, 5, '#2e1f1a');
+  c.rect(ax + 5, ay + 2, 6, 8, '#2e1f1a');
+  c.hline(ax + 6, ay + 3, 2, '#ff9ec2');
+  c.hline(ax + 2, ay + 6, 2, '#1c1520');
+
+  // Hugging arms
+  c.rect(vx + 8, vy + 14, 13, 3, '#232825');
+  c.rect(ax + 4, vy + 14, 3, 3, '#f0cbb0');
+  c.rect(vx + 6, ay + 14, 11, 3, '#cf7e96');
+  c.rect(vx + 5, ay + 14, 2, 2, '#f0ccb6');
+
+  c.save(path.join(ASSETS, 'characters', 'special', 'validol_hug.png'));
+}
+
 // ============================================================================
 // 3F. ICONIC BAKU LANDMARK — ICHERISHEHER METRO GLASS PYRAMID (128x96)
 // ============================================================================
@@ -3876,6 +3985,8 @@ function main() {
   generateMinisoPandaPhoto();
   generateFirstHugSprite();
   generateBoniHugSprite();
+  generateNimaHugSprite();
+  generateValidolHugSprite();
   generateIcherisheherPyramid();
   generatePandaGameSprites();
 
