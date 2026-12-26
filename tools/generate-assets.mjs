@@ -259,6 +259,23 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
         canvas.px(ox + 12, torsoY + 2, '#f0c869');
         canvas.hline(ox + 8, torsoY + torsoH - 2, 8, spec.cosplayTrim);
       }
+      if (spec.puppetOutfit) {
+        // FNAF Puppet signature 3 white buttons down the center + crisp white collar trim!
+        canvas.px(ox + 11, torsoY + 2, '#f4f4f8');
+        canvas.px(ox + 12, torsoY + 2, '#f4f4f8');
+        canvas.px(ox + 11, torsoY + 4, '#f4f4f8');
+        canvas.px(ox + 12, torsoY + 4, '#f4f4f8');
+        canvas.px(ox + 11, torsoY + 6, '#f4f4f8');
+        canvas.px(ox + 12, torsoY + 6, '#f4f4f8');
+      }
+      if (spec.chicaBib) {
+        canvas.rect(ox + 9, torsoY + 1, 6, 4, '#f7f5f0');
+        canvas.hline(ox + 10, torsoY + 2, 4, '#e6b830');
+        canvas.hline(ox + 10, torsoY + 3, 4, '#d94862');
+      }
+      if (spec.guardBadge) {
+        canvas.rect(ox + 13, torsoY + 2, 2, 2, '#f5d142');
+      }
       if (spec.crossbodyStrap) {
         for (let i = 0; i < 6; i++) {
           canvas.px(ox + 9 + i, torsoY + 1 + i, spec.crossbodyStrap);
@@ -285,6 +302,17 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
     canvas.rect(ox + 5, lArmY + 5, 2, 2, spec.skin);
     canvas.rect(ox + 17, rArmY, 2, 6, spec.sleeve || spec.topShade);
     canvas.rect(ox + 17, rArmY + 5, 2, 2, spec.skin);
+    if (spec.puppetOutfit) {
+      // Iconic Puppet white horizontal stripes on sleeves & legs!
+      canvas.hline(ox + 5, lArmY + 1, 2, '#f4f4f8');
+      canvas.hline(ox + 5, lArmY + 3, 2, '#f4f4f8');
+      canvas.hline(ox + 17, rArmY + 1, 2, '#f4f4f8');
+      canvas.hline(ox + 17, rArmY + 3, 2, '#f4f4f8');
+      canvas.hline(ox + 8, legTop + 1, 3, '#f4f4f8');
+      canvas.hline(ox + 13, legTop + 1, 3, '#f4f4f8');
+      canvas.hline(ox + 8, legTop + 3, 3, '#f4f4f8');
+      canvas.hline(ox + 13, legTop + 3, 3, '#f4f4f8');
+    }
 
     // Cute plush panda held in front of chest (Miniso moment!)
     if (spec.holdingPanda && dir === 'down') {
@@ -630,6 +658,80 @@ function drawCharacterFrame(canvas, ox, oy, dir, frame, spec) {
       canvas.px(bx + dirSign, headY - 3, hornTip);
     }
   }
+
+  // --- FNAF COSPLAY HEADGEAR (Chapter 03 — 7 December Park Bulvar!) ---
+  if (spec.bonnieEars) {
+    // Tall purple Bonnie bunny ears (clamped cleanly inside 24x32 frame!)
+    const earTop = Math.max(oy, headY - 4);
+    const earH = Math.max(3, headY + 1 - earTop);
+    const eInk = '#1a1026';
+    const eMain = '#7a46ba';
+    const eInner = '#b584eb';
+    if (dir === 'down' || dir === 'up') {
+      // Left bunny ear
+      canvas.rect(ox + 6, earTop, 4, earH, eInk);
+      canvas.rect(ox + 7, earTop + 1, 2, Math.max(1, earH - 1), eMain);
+      canvas.px(ox + 8, earTop + 1, eInner);
+      // Right bunny ear (slightly tilted cute tip!)
+      canvas.rect(ox + 14, earTop, 4, earH, eInk);
+      canvas.rect(ox + 15, earTop + 1, 2, Math.max(1, earH - 1), eMain);
+      canvas.px(ox + 15, earTop + 1, eInner);
+    } else {
+      const ex = dir === 'right' ? ox + 10 : ox + 9;
+      canvas.rect(ex, earTop, 5, earH, eInk);
+      canvas.rect(ex + 1, earTop + 1, 3, Math.max(1, earH - 1), eMain);
+      canvas.px(ex + 2, earTop + 1, eInner);
+    }
+  }
+
+  if (spec.freddyEars) {
+    // Round brown Freddy bear ears + tiny black Freddy top hat in center!
+    const earTop = Math.max(oy, headY - 3);
+    const fInk = '#1a110b';
+    const fMain = '#8c5a32';
+    const fInner = '#c48f60';
+    if (dir === 'down' || dir === 'up') {
+      canvas.rect(ox + 5, earTop + 1, 4, 3, fInk);
+      canvas.rect(ox + 6, earTop + 1, 2, 2, fMain);
+      canvas.px(ox + 7, earTop + 2, fInner);
+      canvas.rect(ox + 15, earTop + 1, 4, 3, fInk);
+      canvas.rect(ox + 16, earTop + 1, 2, 2, fMain);
+      canvas.px(ox + 16, earTop + 2, fInner);
+      // Tiny black Freddy top hat between ears
+      canvas.hline(ox + 9, earTop + 2, 6, '#101016');
+      canvas.rect(ox + 10, earTop, 4, 2, '#181822');
+    } else {
+      canvas.rect(ox + 10, earTop + 1, 4, 3, fInk);
+      canvas.rect(ox + 11, earTop + 1, 2, 2, fMain);
+      canvas.hline(ox + 9, earTop + 2, 6, '#101016');
+      canvas.rect(ox + 10, earTop, 4, 2, '#181822');
+    }
+  }
+
+  if (spec.foxyEars) {
+    const earTop = Math.max(oy, headY - 3);
+    const rInk = '#210c10';
+    const rMain = '#b8353c';
+    const rInner = '#f2b8a0';
+    if (dir === 'down' || dir === 'up') {
+      canvas.rect(ox + 5, earTop, 4, 4, rInk);
+      canvas.rect(ox + 6, earTop + 1, 2, 2, rMain);
+      canvas.px(ox + 7, earTop + 2, rInner);
+      canvas.rect(ox + 15, earTop, 4, 4, rInk);
+      canvas.rect(ox + 16, earTop + 1, 2, 2, rMain);
+      canvas.px(ox + 16, earTop + 2, rInner);
+    } else {
+      canvas.rect(ox + 10, earTop, 4, 4, rInk);
+      canvas.rect(ox + 11, earTop + 1, 2, 2, rMain);
+    }
+  }
+
+  if (spec.guardCap) {
+    const capTop = Math.max(oy, headY - 2);
+    canvas.rect(ox + 6, capTop, 12, 3, '#2b3366');
+    canvas.hline(ox + 7, capTop + 2, 10, '#1a2042');
+    canvas.px(ox + 11, capTop + 1, '#f5d142'); // gold security cap emblem
+  }
 }
 
 function generateCharacterSheet(outRelPath, spec) {
@@ -971,6 +1073,152 @@ function generatePortrait(outRelPath, type) {
     c.hline(21, 28, 6, '#bd485c');
     c.px(20, 27, '#bd485c');
     c.px(27, 27, '#bd485c');
+  } else if (type === 'protagonist_bonnie') {
+    // Chapter 03 Protagonist: Purple Bonnie hoodie + tall purple Bonnie bunny ears + fluffy dark hair + glasses w/ blue temples!
+    // Bonnie bunny ears sticking up cleanly at top of portrait!
+    c.rect(14, 2, 6, 10, '#1a1026');
+    c.rect(15, 3, 4, 8, '#7a46ba');
+    c.rect(16, 4, 2, 6, '#b584eb');
+    c.rect(28, 2, 6, 10, '#1a1026');
+    c.rect(29, 3, 4, 8, '#7a46ba');
+    c.rect(30, 4, 2, 6, '#b584eb');
+    // Purple hoodie shoulders & collar
+    c.rect(7, 36, 34, 10, '#4e287d');
+    c.rect(9, 37, 30, 9, '#6e3da8');
+    c.hline(14, 37, 20, '#3a1c5e');
+    // Little red Bonnie bowtie accent at hoodie collar!
+    c.rect(21, 38, 6, 3, '#d9384a');
+    c.px(24, 39, '#8f1d2a');
+    // Neck & head
+    c.rect(20, 32, 8, 5, '#c28d6b');
+    c.ellipse(24, 23, 10, 10, '#d9a480');
+    c.rect(14, 17, 20, 12, '#d9a480');
+    c.rect(13, 22, 2, 4, '#c7906e');
+    c.rect(33, 22, 2, 4, '#c7906e');
+    // Fluffy wavy dark hair
+    c.ellipse(24, 15, 13, 7, '#1a1c26');
+    c.rect(12, 12, 24, 7, '#1a1c26');
+    c.rect(16, 10, 4, 2, '#34394d');
+    c.rect(25, 10, 5, 2, '#34394d');
+    c.rect(15, 17, 4, 3, '#1a1c26');
+    c.rect(20, 17, 5, 3, '#252938');
+    c.rect(26, 17, 6, 3, '#1a1c26');
+    // Eyes & black glasses w/ blue temple
+    c.rect(17, 23, 4, 2, '#14121c');
+    c.rect(27, 23, 4, 2, '#14121c');
+    c.px(18, 23, '#ffffff');
+    c.px(28, 23, '#ffffff');
+    c.outlineRect(15, 21, 8, 6, '#0f1118');
+    c.outlineRect(25, 21, 8, 6, '#0f1118');
+    c.hline(23, 22, 2, '#0f1118');
+    c.hline(13, 22, 2, '#3a72c8');
+    c.hline(33, 22, 2, '#3a72c8');
+    c.vline(24, 25, 3, '#b88261');
+    c.hline(21, 30, 6, '#9c634e');
+  } else if (type === 'girlfriend_puppet') {
+    // Chapter 03 Ayla: FNAF Puppet cosplay (black w/ white sleeve stripes + 3 white buttons, subtle purple Puppet tear-makeup accents, wolf-cut dark hair!)
+    c.ellipse(24, 25, 16, 13, '#1f1512');
+    c.rect(8, 22, 32, 16, '#2b1d18');
+    // Black Puppet suit + crisp white horizontal sleeve stripes + white buttons
+    c.rect(8, 36, 32, 10, '#121218');
+    c.rect(10, 37, 28, 9, '#191922');
+    c.hline(9, 39, 6, '#f4f4f8');
+    c.hline(9, 43, 6, '#f4f4f8');
+    c.hline(33, 39, 6, '#f4f4f8');
+    c.hline(33, 43, 6, '#f4f4f8');
+    c.rect(23, 38, 2, 2, '#ffffff');
+    c.rect(23, 42, 2, 2, '#ffffff');
+    // Neck & face
+    c.rect(20, 31, 8, 6, '#e2bca4');
+    c.ellipse(24, 22, 9, 10, '#f2d0bc');
+    // Dark espresso wolf-cut hair + curtain bangs
+    c.ellipse(24, 14, 13, 7, '#2f201b');
+    c.rect(12, 13, 6, 12, '#2f201b');
+    c.rect(30, 13, 6, 12, '#2f201b');
+    c.rect(16, 10, 5, 2, '#4f372e');
+    c.rect(27, 10, 5, 2, '#4f372e');
+    c.vline(19, 15, 5, '#2f201b');
+    c.vline(28, 15, 5, '#2f201b');
+    // Expressive dark eyes + cute Puppet cosplay makeup (red cheek circles + purple tear lines!)
+    c.hline(16, 20, 6, '#141018');
+    c.hline(26, 20, 6, '#141018');
+    c.rect(17, 21, 4, 3, '#17121b');
+    c.rect(27, 21, 4, 3, '#17121b');
+    c.px(18, 21, '#f4f0ff');
+    c.px(28, 21, '#f4f0ff');
+    // Subtle purple Puppet tear streaks beneath eyes + red cosplay cheek dots!
+    c.vline(19, 24, 3, '#884ec2');
+    c.vline(28, 24, 3, '#884ec2');
+    c.rect(15, 25, 2, 2, '#e04856');
+    c.rect(31, 25, 2, 2, '#e04856');
+    c.px(24, 25, '#cf9f88');
+    c.hline(21, 28, 6, '#c73a4c');
+    c.px(20, 27, '#c73a4c');
+    c.px(27, 27, '#c73a4c');
+  } else if (type === 'rafa_freddy') {
+    // Chapter 03 Rafa: Brown Freddy hoodie + round Freddy bear ears + tiny black Freddy top hat + energetic grin!
+    // Bear ears & mini top hat
+    c.ellipse(13, 10, 4, 4, '#59361c');
+    c.ellipse(13, 10, 2, 2, '#b88254');
+    c.ellipse(35, 10, 4, 4, '#59361c');
+    c.ellipse(35, 10, 2, 2, '#b88254');
+    c.rect(19, 3, 10, 6, '#121218');
+    c.hline(17, 8, 14, '#1c1c26');
+    // Brown Freddy hoodie + black bowtie accent
+    c.rect(7, 36, 34, 10, '#59361c');
+    c.rect(9, 37, 30, 9, '#7a4f2e');
+    c.rect(21, 38, 6, 3, '#121218');
+    // Neck & head
+    c.rect(20, 31, 8, 6, '#cf9d7a');
+    c.ellipse(24, 22, 10, 10, '#e3b28e');
+    c.rect(14, 16, 20, 12, '#e3b28e');
+    // Energetic tousled dark-brown hair
+    c.ellipse(24, 13, 12, 6, '#261b17');
+    c.rect(13, 12, 22, 6, '#261b17');
+    c.rect(16, 10, 4, 2, '#47332b');
+    c.rect(27, 10, 4, 2, '#47332b');
+    // Expressive bright eyes & wide hyped grin!
+    c.rect(17, 21, 4, 3, '#171216');
+    c.rect(27, 21, 4, 3, '#171216');
+    c.px(18, 21, '#ffffff');
+    c.px(28, 21, '#ffffff');
+    c.px(24, 25, '#bd8968');
+    c.rect(20, 28, 8, 2, '#8c443e');
+    c.hline(21, 28, 6, '#ffffff'); // huge hyped grin!
+  } else if (type === 'boni_freddy') {
+    // Chapter 03 Boni in Freddy cosplay: curly light-brown hair + wire glasses + Freddy bear ears + mini top hat + brown Freddy hoodie!
+    c.ellipse(13, 10, 4, 4, '#59361c');
+    c.ellipse(13, 10, 2, 2, '#b88254');
+    c.ellipse(35, 10, 4, 4, '#59361c');
+    c.ellipse(35, 10, 2, 2, '#b88254');
+    c.rect(19, 3, 10, 5, '#121218');
+    c.hline(17, 7, 14, '#1c1c26');
+    // Brown Freddy sweatshirt
+    c.rect(8, 36, 32, 10, '#59361c');
+    c.rect(10, 37, 28, 9, '#7a4f2e');
+    c.rect(21, 38, 6, 3, '#14141c');
+    // Neck & face
+    c.rect(20, 31, 8, 5, '#d6a584');
+    c.ellipse(24, 22, 10, 10, '#e8ba9b');
+    c.rect(14, 15, 20, 12, '#e8ba9b');
+    // Boni's signature curly light-brown hair
+    c.ellipse(24, 13, 13, 7, '#6e5038');
+    c.ellipse(15, 14, 5, 4, '#593e2a');
+    c.ellipse(33, 14, 5, 4, '#593e2a');
+    c.rect(17, 9, 4, 2, '#8c694d');
+    c.rect(26, 9, 5, 2, '#8c694d');
+    // Eyes & wire glasses
+    c.rect(17, 22, 3, 2, '#1f1816');
+    c.rect(28, 22, 3, 2, '#1f1816');
+    c.px(18, 22, '#ffffff');
+    c.px(29, 22, '#ffffff');
+    c.outlineRect(15, 20, 8, 6, '#7a8296');
+    c.outlineRect(25, 20, 8, 6, '#7a8296');
+    c.hline(23, 22, 2, '#7a8296');
+    c.px(24, 25, '#c48d6c');
+    c.hline(21, 29, 6, '#9c604e');
+    c.px(20, 28, '#9c604e');
+    c.px(27, 28, '#9c604e');
   }
 
   c.save(path.join(ASSETS, outRelPath));
@@ -1160,6 +1408,24 @@ export const TILES = {
   METRO_SIGN_POST: 158,
   EVENING_BUSH: 159,
   FC_TRASH_BIN: 160,
+
+  // Row 10 (161..176): Chapter 03 — Sahil to Park Bulvar, Supermarket (-1F) & Park Cinema (4F)
+  SUPERMARKET_FLOOR: 161,
+  SUPERMARKET_WALL: 162,
+  SHELF_CHIPS: 163,
+  FRIDGE_DRINKS: 164,
+  SUPERMARKET_CHECKOUT: 165,
+  CINEMA_CARPET: 166,
+  CINEMA_WALL: 167,
+  CINEMA_SEAT: 168,
+  CINEMA_SCREEN: 169,
+  POPCORN_COUNTER: 170,
+  SAHIL_FOUNTAIN: 171,
+  CASPIAN_WATER: 172,
+  BOULEVARD_PALM: 173,
+  UNDERPASS_STAIRS: 174,
+  GLASS_ELEVATOR: 175,
+  CINEMA_POSTER_TILE: 176,
 };
 
 function drawTile(c, tileId, fn) {
@@ -2493,6 +2759,187 @@ function generateTileset() {
     c.rect(x + 5, y + 4, 6, 3, '#1e1918'); // tray slot
   });
 
+  // --- ROW 10 (161..176): Chapter 03 — Sahil, Park Bulvar, Supermarket (-1F) & Park Cinema (4F) ---
+  drawTile(c, TILES.SUPERMARKET_FLOOR, (x, y) => {
+    c.rect(x, y, 16, 16, '#e2e6ed');
+    c.rect(x, y, 8, 8, '#ebeef4');
+    c.rect(x + 8, y + 8, 8, 8, '#ebeef4');
+    c.hline(x, y + 15, 16, '#cbd2de');
+    c.vline(x + 15, y, 16, '#cbd2de');
+  });
+
+  drawTile(c, TILES.SUPERMARKET_WALL, (x, y) => {
+    c.rect(x, y, 16, 16, '#d8e0eb');
+    c.rect(x, y, 16, 5, '#2d7a78'); // fresh supermarket mint-teal frieze
+    c.hline(x, y + 5, 16, '#48a8a3');
+    c.hline(x, y + 14, 16, '#9ba6b8');
+    c.hline(x, y + 15, 16, '#6f7b8f');
+  });
+
+  drawTile(c, TILES.SHELF_CHIPS, (x, y) => {
+    c.rect(x, y, 16, 16, '#272c38');
+    c.outlineRect(x, y, 16, 16, '#50596e');
+    // Top shelf: yellow Lay's & crimson spicy chips bags!
+    c.hline(x + 1, y + 7, 14, '#7d879e');
+    c.rect(x + 2, y + 2, 4, 5, '#f2c738');
+    c.px(x + 3, y + 3, '#d93838');
+    c.rect(x + 7, y + 2, 4, 5, '#e04141');
+    c.px(x + 8, y + 3, '#ffd966');
+    c.rect(x + 12, y + 2, 3, 5, '#52b862');
+    // Bottom shelf: orange cheese & blue salt chips bags!
+    c.hline(x + 1, y + 14, 14, '#7d879e');
+    c.rect(x + 2, y + 9, 4, 5, '#eb8334');
+    c.rect(x + 7, y + 9, 4, 5, '#4688d9');
+    c.rect(x + 12, y + 9, 3, 5, '#f2c738');
+  });
+
+  drawTile(c, TILES.FRIDGE_DRINKS, (x, y) => {
+    c.rect(x, y, 16, 16, '#1f364d');
+    c.outlineRect(x, y, 16, 16, '#79a8c9');
+    c.rect(x + 1, y + 1, 14, 14, '#9ad4f5'); // glowing chilled glass interior
+    // Two shelves of colorful sodas & energy drinks
+    c.hline(x + 1, y + 7, 14, '#365878');
+    c.rect(x + 2, y + 3, 3, 4, '#d93848'); // cola red
+    c.rect(x + 6, y + 3, 3, 4, '#42b866'); // lime soda
+    c.rect(x + 10, y + 3, 3, 4, '#f29538'); // orange soda
+    c.hline(x + 1, y + 13, 14, '#365878');
+    c.rect(x + 2, y + 9, 3, 4, '#3d7be0'); // iced tea/blue
+    c.rect(x + 6, y + 9, 3, 4, '#8f44c7'); // berry drink
+    c.rect(x + 10, y + 9, 3, 4, '#d93848');
+    // Subtle vertical glass sheen
+    c.vline(x + 13, y + 2, 11, '#ffffffaa');
+  });
+
+  drawTile(c, TILES.SUPERMARKET_CHECKOUT, (x, y) => {
+    c.rect(x, y, 16, 16, '#e2e6ed');
+    c.rect(x + 1, y + 2, 14, 12, '#3a4254');
+    c.outlineRect(x + 1, y + 2, 14, 12, '#1d222e');
+    // Black conveyor belt
+    c.rect(x + 2, y + 4, 7, 8, '#171921');
+    c.hline(x + 2, y + 6, 7, '#2a2e3b');
+    c.hline(x + 2, y + 9, 7, '#2a2e3b');
+    // Cash register & green LCD screen
+    c.rect(x + 10, y + 4, 4, 6, '#bfc7d6');
+    c.rect(x + 11, y + 5, 2, 2, '#5ce68a');
+  });
+
+  drawTile(c, TILES.CINEMA_CARPET, (x, y) => {
+    c.rect(x, y, 16, 16, '#401424');
+    c.rect(x + 1, y + 1, 14, 14, '#4a182b');
+    c.px(x + 4, y + 4, '#8c3b52');
+    c.px(x + 12, y + 12, '#8c3b52');
+    c.px(x + 11, y + 5, '#c79748'); // subtle retro cinema gold fleck
+  });
+
+  drawTile(c, TILES.CINEMA_WALL, (x, y) => {
+    c.rect(x, y, 16, 16, '#1a1524');
+    c.vline(x + 3, y, 16, '#241d33');
+    c.vline(x + 11, y, 16, '#241d33');
+    c.hline(x, y + 14, 16, '#6b293d');
+    // Subtle warm golden sconce dot
+    c.rect(x + 7, y + 5, 2, 4, '#e6b865');
+    c.px(x + 7, y + 4, '#fff2b8');
+  });
+
+  drawTile(c, TILES.CINEMA_SEAT, (x, y) => {
+    c.rect(x, y, 16, 16, '#2e0e1a'); // dark cinema floor beneath seat
+    // Plush red cinema chair backrest & cushion (facing screen at top)
+    c.rect(x + 2, y + 3, 12, 10, '#8f1f34');
+    c.rect(x + 3, y + 4, 10, 7, '#b52b44');
+    c.hline(x + 3, y + 4, 10, '#d94862');
+    // Dark armrests left & right
+    c.rect(x + 1, y + 5, 2, 8, '#1b1421');
+    c.rect(x + 13, y + 5, 2, 8, '#1b1421');
+  });
+
+  drawTile(c, TILES.CINEMA_SCREEN, (x, y) => {
+    c.rect(x, y, 16, 16, '#14121f');
+    c.rect(x, y + 2, 16, 12, '#d8e3f7');
+    c.rect(x, y + 3, 16, 10, '#edf3ff');
+    c.hline(x, y + 1, 16, '#4c4666');
+    c.hline(x, y + 14, 16, '#4c4666');
+    // Subtle purple/gold FNAF cinema glow tint
+    c.hline(x, y + 6, 16, '#d6ccf5');
+    c.hline(x, y + 10, 16, '#f5e2c4');
+  });
+
+  drawTile(c, TILES.POPCORN_COUNTER, (x, y) => {
+    c.rect(x, y, 16, 16, '#2e1624');
+    c.rect(x, y + 6, 16, 10, '#782236');
+    c.hline(x, y + 6, 16, '#e2c799');
+    // Warm glass popcorn warmer on counter!
+    c.rect(x + 2, y + 1, 12, 6, '#f2d388');
+    c.outlineRect(x + 2, y + 1, 12, 6, '#e04856');
+    c.px(x + 4, y + 4, '#fff7d6');
+    c.px(x + 7, y + 3, '#fff7d6');
+    c.px(x + 10, y + 4, '#fff7d6');
+    // Striped red/white tub emblem on front
+    c.rect(x + 5, y + 9, 6, 5, '#f4f0e8');
+    c.vline(x + 6, y + 9, 5, '#d93848');
+    c.vline(x + 9, y + 9, 5, '#d93848');
+  });
+
+  drawTile(c, TILES.SAHIL_FOUNTAIN, (x, y) => {
+    c.rect(x, y, 16, 16, '#294032'); // Sahil Garden lawn edge
+    c.outlineRect(x + 1, y + 1, 14, 14, '#c7baa2'); // warm Baku limestone rim
+    c.rect(x + 2, y + 2, 12, 12, '#2d6c8f'); // glowing evening fountain pool
+    c.rect(x + 4, y + 4, 8, 8, '#4695bf');
+    c.rect(x + 6, y + 6, 4, 4, '#9ee0ff'); // sparkling center jet!
+    c.px(x + 7, y + 7, '#ffffff');
+  });
+
+  drawTile(c, TILES.CASPIAN_WATER, (x, y) => {
+    c.rect(x, y, 16, 16, '#142a47');
+    c.hline(x + 2, y + 4, 5, '#254a75');
+    c.hline(x + 9, y + 9, 6, '#254a75');
+    c.hline(x + 3, y + 13, 4, '#3a6b9e');
+    c.px(x + 11, y + 3, '#8fb8de'); // evening boulevard light shimmer on Caspian Sea
+  });
+
+  drawTile(c, TILES.BOULEVARD_PALM, (x, y) => {
+    c.rect(x, y, 16, 16, '#3b3946');
+    // Palm trunk
+    c.rect(x + 7, y + 7, 2, 8, '#6e4e35');
+    c.px(x + 7, y + 10, '#4f3622');
+    // Lush evening palm fronds radiating outward!
+    c.rect(x + 2, y + 3, 12, 3, '#2b613c');
+    c.rect(x + 4, y + 1, 8, 5, '#3b8250');
+    c.px(x + 1, y + 6, '#2b613c');
+    c.px(x + 14, y + 6, '#2b613c');
+    c.px(x + 7, y + 2, '#59a66d');
+  });
+
+  drawTile(c, TILES.UNDERPASS_STAIRS, (x, y) => {
+    c.rect(x, y, 16, 16, '#565c6b');
+    for (let sy = 1; sy < 15; sy += 3) {
+      c.hline(x + 1, y + sy, 14, '#c7c2b8');
+      c.hline(x + 1, y + sy + 1, 14, '#8d8b88');
+    }
+    c.vline(x, y, 16, '#2a303d');
+    c.vline(x + 15, y, 16, '#2a303d');
+  });
+
+  drawTile(c, TILES.GLASS_ELEVATOR, (x, y) => {
+    c.rect(x, y, 16, 16, '#1e283b');
+    c.outlineRect(x + 1, y + 1, 14, 14, '#9db8d4');
+    c.rect(x + 2, y + 2, 12, 12, '#6ba4cc');
+    c.rect(x + 3, y + 3, 10, 10, '#96cef2');
+    c.vline(x + 8, y + 2, 12, '#3c5e80');
+    c.vline(x + 4, y + 3, 8, '#ffffffbb'); // sleek glass gleam!
+    c.rect(x + 6, y + 1, 4, 2, '#ffd978'); // glowing floor indicator
+  });
+
+  drawTile(c, TILES.CINEMA_POSTER_TILE, (x, y) => {
+    c.rect(x, y, 16, 16, '#1a1524');
+    c.rect(x + 2, y + 1, 12, 14, '#e2c799'); // marquee frame
+    c.rect(x + 3, y + 2, 10, 12, '#1e132b');
+    // Mini FNAF bear/bunny glowing eyes on wall poster!
+    c.rect(x + 5, y + 4, 6, 5, '#6b4226');
+    c.px(x + 6, y + 6, '#ffe066');
+    c.px(x + 9, y + 6, '#ffe066');
+    c.hline(x + 4, y + 11, 8, '#d9384a'); // mini red title strip
+  });
+
   c.save(path.join(ASSETS, 'tilesets', 'twofloorsup_tileset.png'));
 }
 
@@ -3221,6 +3668,448 @@ function generatePandaGameSprites() {
 }
 
 // ============================================================================
+// 3H. CHAPTER 03 SPECIAL PIXEL ART — COMPARING HANDS OUTSIDE PARK BULVAR (96x72)
+// ============================================================================
+function generateHandsCompareArt() {
+  const c = new PixelCanvas(96, 72);
+
+  // Evening Park Bulvar dusk bokeh backdrop (deep indigo + soft glowing mall facade lights)
+  c.rect(0, 0, 96, 72, '#131729');
+  c.rect(0, 0, 96, 28, '#1a2038');
+  c.rect(0, 28, 96, 22, '#151b30');
+  // Soft distant Baku Boulevard / Park Bulvar warm & cyan bokeh lights
+  const bokeh = [
+    [10, 12, 4, '#ffd27a33'],
+    [22, 8, 3, '#72c2eb33'],
+    [80, 14, 5, '#ffd27a33'],
+    [68, 9, 3, '#b584eb33'],
+    [88, 30, 4, '#72c2eb33'],
+    [12, 46, 4, '#ff9ec228'],
+    [48, 12, 16, '#6e3da822'],
+  ];
+  for (const [bx, by, r, col] of bokeh) {
+    c.ellipse(bx, by, r, r, col);
+  }
+
+  // Subtle decorative golden corner frame accents
+  c.outlineRect(2, 2, 92, 68, '#2b334f');
+
+  const ink = '#101018';
+
+  // --- PROTAGONIST'S LARGER HAND (behind / left-center, emerging from PURPLE BONNIE HOODIE sleeve!) ---
+  // Purple Bonnie hoodie cuff at bottom-left
+  c.rect(24, 55, 28, 17, '#4e287d');
+  c.rect(26, 56, 24, 16, '#6e3da8');
+  c.hline(25, 55, 26, '#8b57c7');
+  c.hline(24, 54, 28, ink);
+  c.vline(24, 55, 17, ink);
+  c.vline(51, 55, 17, ink);
+  // Subtle wrist cuff ribbing
+  c.hline(26, 59, 24, '#5a308c');
+  c.hline(26, 63, 24, '#5a308c');
+
+  // Larger warm-tan palm & wrist (centered around x=38..56, y=28..55)
+  c.rect(29, 30, 24, 25, ink);
+  c.rect(30, 31, 22, 23, '#d9a480');
+  c.rect(31, 32, 20, 21, '#e3b08d');
+  c.vline(30, 31, 23, '#bf8865'); // left palm shade
+
+  // Larger spread thumb (left side)
+  c.rect(21, 35, 10, 12, ink);
+  c.rect(22, 36, 8, 10, '#d9a480');
+  c.rect(23, 37, 6, 8, '#e3b08d');
+  // 4 tall fingers reaching high! (clearly taller than Ayla's hand!)
+  const bigFingers = [
+    [30, 14, 5, 19], // index
+    [36, 9, 5, 24],  // middle (tallest!)
+    [42, 12, 5, 21], // ring
+    [48, 18, 5, 16], // pinky
+  ];
+  for (const [fx, fy, fw, fh] of bigFingers) {
+    c.rect(fx - 1, fy - 1, fw + 2, fh + 2, ink);
+    c.rect(fx, fy, fw, fh, '#d9a480');
+    c.rect(fx + 1, fy + 1, fw - 2, fh - 2, '#e3b08d');
+    c.hline(fx + 1, fy + 1, fw - 2, '#f0c4a3'); // fingertip highlight
+  }
+
+  // --- AYLA'S SMALLER HAND (front / pressed palm-to-palm, emerging from BLACK & WHITE STRIPED PUPPET SLEEVE!) ---
+  // Black-and-white horizontal striped Puppet sleeve at bottom-right!
+  c.rect(45, 57, 25, 15, '#121218');
+  c.outlineRect(45, 57, 25, 15, ink);
+  c.hline(46, 58, 23, '#262633');
+  // Signature crisp white Puppet horizontal stripes on sleeve!
+  c.rect(46, 60, 23, 3, '#f4f4f8');
+  c.rect(46, 66, 23, 3, '#f4f4f8');
+  c.hline(46, 62, 23, '#d6d8e3');
+  c.hline(46, 68, 23, '#d6d8e3');
+
+  // Smaller pale warm-peach palm pressed gently against his larger palm!
+  c.rect(40, 38, 19, 20, ink);
+  c.rect(41, 39, 17, 18, '#f0ccb6');
+  c.rect(42, 40, 15, 16, '#f7d9c6');
+  c.vline(57, 39, 18, '#d9ae96'); // right palm shade
+
+  // Her smaller delicate thumb (tucked on right/left side matching his palm)
+  c.rect(57, 41, 8, 10, ink);
+  c.rect(58, 42, 6, 8, '#f0ccb6');
+  c.rect(58, 43, 5, 6, '#f7d9c6');
+
+  // Her 4 noticeably smaller cute fingers aligned right over his palm & lower fingers!
+  const smallFingers = [
+    [41, 25, 4, 15], // pinky/index
+    [45, 21, 4, 19], // middle (reaches ~midway up his fingers!)
+    [49, 23, 4, 17], // ring
+    [53, 28, 4, 13], // pinky
+  ];
+  for (const [fx, fy, fw, fh] of smallFingers) {
+    c.rect(fx - 1, fy - 1, fw + 2, fh + 2, ink);
+    c.rect(fx, fy, fw, fh, '#f0ccb6');
+    c.rect(fx + 1, fy + 1, fw - 2, fh - 2, '#fae2d2');
+    c.hline(fx + 1, fy + 1, fw - 2, '#fff0e6');
+  }
+
+  // Subtle warm golden glow & tiny pixel sparkles around the fingertips (showing the cute size difference!)
+  const drawSparkle = (sx, sy, col) => {
+    c.px(sx, sy, '#ffffff');
+    c.px(sx - 1, sy, col);
+    c.px(sx + 1, sy, col);
+    c.px(sx, sy - 1, col);
+    c.px(sx, sy + 1, col);
+  };
+  drawSparkle(32, 10, '#ffd98a');
+  drawSparkle(59, 17, '#ff9ec2');
+  drawSparkle(22, 26, '#b584eb');
+  drawSparkle(70, 34, '#ffd98a');
+
+  c.save(path.join(ASSETS, 'ui', 'hands_compare.png'));
+}
+
+// ============================================================================
+// 3I. CHAPTER 03 LANDMARK — PARK BULVAR MALL CURVED GLASS FACADE (144x88)
+// ============================================================================
+function generateParkBulvarFacade() {
+  const c = new PixelCanvas(144, 88);
+
+  // Granite Baku Boulevard entrance apron at bottom
+  c.rect(4, 76, 136, 12, '#282d3d');
+  c.hline(4, 76, 136, '#48526e');
+
+  // --- FUTURISTIC STREAMLINED CURVED ROOF & GLASS WAVE FACADE OF PARK BULVAR ---
+  // Main building body (curved silvery-slate modern shell)
+  c.rect(8, 22, 128, 56, '#1c263b');
+  // Sweeping aerodynamic curved top roof wave!
+  for (let x = 6; x <= 137; x++) {
+    const u = (x - 72) / 66; // -1..1
+    const archY = Math.round(11 + u * u * 13);
+    c.vline(x, archY, 24 - archY + 6, '#394b6b');
+    c.px(x, archY, '#c9d9eb');
+    c.px(x, archY + 1, '#92adc9');
+    c.px(x, archY + 2, '#5a7396');
+  }
+
+  // Two signature glowing curved GLASS COCOON ATRIUMS on left & right wings!
+  const drawCocoon = (cx) => {
+    c.ellipse(cx, 49, 24, 24, '#243c5c');
+    c.ellipse(cx, 49, 22, 22, '#3d74a3');
+    c.ellipse(cx, 49, 18, 18, '#6eb4de');
+    c.ellipse(cx, 53, 14, 12, '#f2d38866'); // warm interior floors glowing through glass!
+    // Horizontal curved mall floor decks inside cocoon (4 floors!)
+    for (const fy of [36, 45, 54, 63]) {
+      c.hline(cx - 19, fy, 38, '#1b2b42');
+      c.hline(cx - 18, fy + 1, 36, '#b8e3ff');
+    }
+    // Diagonal steel lattice mullions
+    c.vline(cx - 9, 28, 42, '#1e304a');
+    c.vline(cx + 9, 28, 42, '#1e304a');
+    c.vline(cx, 27, 44, '#1e304a');
+  };
+  drawCocoon(34);
+  drawCocoon(110);
+
+  // Center modern glass atrium tower linking both cocoons
+  c.rect(52, 18, 40, 60, '#20324f');
+  c.rect(54, 20, 36, 58, '#4a85b5');
+  c.rect(57, 23, 30, 55, '#78bce3');
+  // Warm interior floors visible behind center glass (4F Park Cinema top!)
+  for (const fy of [30, 40, 50]) {
+    c.hline(54, fy, 36, '#1a2840');
+    c.hline(55, fy + 1, 34, '#ffe5a3');
+  }
+  c.vline(65, 20, 34, '#243754');
+  c.vline(79, 20, 34, '#243754');
+
+  // --- ILLUMINATED "PARK BULVAR" HEADER SIGN ---
+  c.rect(42, 42, 60, 12, '#121826');
+  c.outlineRect(42, 42, 60, 12, '#e2c799');
+  // Crisp miniature pixel lettering strip representing "PARK BULVAR"
+  const barCols = [46, 50, 54, 58, 66, 70, 74, 78, 82, 86, 90, 94];
+  for (const bx of barCols) {
+    c.rect(bx, 46, 3, 5, '#ffe89e');
+    c.px(bx + 1, 47, '#ffffff');
+  }
+
+  // --- GRAND GOLDEN-LIT GLASS ENTRANCE DOORS ---
+  c.rect(52, 55, 40, 23, '#171f30');
+  c.outlineRect(52, 55, 40, 23, '#a8c2de');
+  c.rect(55, 58, 34, 20, '#f7d894');
+  c.rect(57, 60, 30, 18, '#ffedc2');
+  c.vline(64, 58, 20, '#2a354d');
+  c.vline(72, 58, 20, '#2a354d');
+  c.vline(80, 58, 20, '#2a354d');
+  c.vline(58, 61, 12, '#ffffffbb');
+  c.vline(75, 61, 12, '#ffffffbb');
+
+  // Subtle decorative evening facade neon cyan edge line
+  c.hline(10, 74, 42, '#5ce6ff');
+  c.hline(92, 74, 42, '#5ce6ff');
+
+  c.save(path.join(ASSETS, 'environments', 'park_bulvar_facade.png'));
+}
+
+// ============================================================================
+// 3J. CHAPTER 03 LANDMARK — BAKU SAHIL METRO ENTRANCE PAVILION (88x64)
+// ============================================================================
+function generateSahilMetro() {
+  const c = new PixelCanvas(88, 64);
+
+  // Stone apron
+  c.rect(4, 56, 80, 8, '#303442');
+  c.hline(4, 56, 80, '#50566b');
+
+  // Classic Baku warm limestone facade of Sahil Metro station!
+  c.rect(8, 12, 72, 46, '#b89f79');
+  c.outlineRect(8, 12, 72, 46, '#594833');
+  c.rect(10, 14, 68, 42, '#cbb38d');
+  // Cornice & stone columns
+  c.rect(6, 8, 76, 6, '#d6c19e');
+  c.outlineRect(6, 8, 76, 6, '#594833');
+  c.hline(8, 10, 72, '#ebe0c7');
+  for (const cx of [14, 26, 60, 72]) {
+    c.rect(cx, 16, 4, 40, '#a68c67');
+    c.vline(cx, 16, 40, '#dfd0b4');
+  }
+
+  // Illuminated dark-navy metro header sign with glowing red "M"
+  c.rect(24, 17, 40, 13, '#141926');
+  c.outlineRect(24, 17, 40, 13, '#e2c799');
+  // Glowing red Baku Metro "M"
+  c.rect(38, 20, 2, 7, '#ff4d5a');
+  c.rect(48, 20, 2, 7, '#ff4d5a');
+  c.rect(40, 21, 2, 2, '#ff4d5a');
+  c.rect(46, 21, 2, 2, '#ff4d5a');
+  c.rect(42, 23, 4, 2, '#ff4d5a');
+  c.px(38, 20, '#ffa3ab');
+  c.px(49, 20, '#ffa3ab');
+
+  // Warm illuminated metro exit doors
+  c.rect(28, 32, 32, 26, '#232836');
+  c.rect(30, 34, 28, 24, '#f5d48e');
+  c.rect(32, 36, 24, 22, '#ffe8b5');
+  c.vline(39, 34, 24, '#2a3040');
+  c.vline(44, 34, 24, '#2a3040');
+  c.vline(49, 34, 24, '#2a3040');
+
+  c.save(path.join(ASSETS, 'environments', 'sahil_metro.png'));
+}
+
+// ============================================================================
+// 3K. CHAPTER 03 CINEMA LOBBY — RETRO FNAF MOVIE POSTER (64x88)
+// ============================================================================
+function generateFnafPoster() {
+  const c = new PixelCanvas(64, 88);
+
+  // Dark marquee poster border
+  c.rect(0, 0, 64, 88, '#0c0914');
+  c.outlineRect(0, 0, 64, 88, '#e2c799');
+  c.outlineRect(2, 2, 60, 84, '#59293e');
+
+  // Dramatic purple-red spotlight haze behind animatronic silhouettes!
+  c.rect(4, 4, 56, 80, '#140f24');
+  c.ellipse(32, 34, 24, 26, '#361a4f');
+  c.ellipse(32, 34, 16, 18, '#54266e');
+
+  // Left silhouette: Bonnie (purple ears!)
+  c.rect(11, 14, 4, 10, '#4f297d');
+  c.rect(17, 14, 4, 10, '#4f297d');
+  c.ellipse(16, 30, 7, 7, '#3f1f66');
+  c.rect(13, 29, 2, 2, '#ff4d6d'); // glowing Bonnie eye
+  c.rect(17, 29, 2, 2, '#ff4d6d');
+
+  // Right silhouette: Puppet mask!
+  c.ellipse(48, 30, 6, 8, '#f0f0f7');
+  c.rect(45, 28, 2, 2, '#101018');
+  c.rect(49, 28, 2, 2, '#101018');
+  c.vline(46, 30, 4, '#884ec2'); // purple tear streaks!
+  c.vline(50, 30, 4, '#884ec2');
+  c.rect(44, 31, 2, 2, '#e04856'); // red cheeks
+  c.rect(50, 31, 2, 2, '#e04856');
+
+  // Center silhouette: Freddy Fazbear (top hat + bear ears + glowing gold eyes!)
+  c.rect(26, 8, 12, 8, '#12121a'); // top hat
+  c.hline(24, 15, 16, '#1e1e2b');
+  c.ellipse(22, 18, 4, 4, '#6b4226');
+  c.ellipse(42, 18, 4, 4, '#6b4226');
+  c.ellipse(32, 28, 11, 10, '#7a4d2d');
+  c.ellipse(32, 33, 8, 5, '#a6744c');
+  c.rect(27, 26, 3, 2, '#ffe866'); // iconic glowing eyes!
+  c.rect(34, 26, 3, 2, '#ffe866');
+  c.px(28, 26, '#ffffff');
+  c.px(35, 26, '#ffffff');
+  c.rect(30, 31, 4, 2, '#141218'); // bear nose
+  c.rect(28, 39, 8, 3, '#121218'); // bowtie
+
+  // Pizzeria checkered floor horizon at bottom
+  for (let gx = 4; gx < 60; gx += 4) {
+    c.rect(gx, 54, 4, 4, ((gx / 4) % 2 === 0) ? '#e8e4dc' : '#181421');
+    c.rect(gx, 58, 4, 4, ((gx / 4) % 2 === 1) ? '#e8e4dc' : '#181421');
+  }
+
+  // Bold retro red/gold pixel "FNAF" poster title banner
+  c.rect(6, 65, 52, 16, '#140c1a');
+  c.outlineRect(6, 65, 52, 16, '#d9384a');
+  // F
+  c.rect(12, 68, 2, 10, '#ffd978');
+  c.hline(12, 68, 7, '#ffd978');
+  c.hline(12, 72, 5, '#ffd978');
+  // N
+  c.rect(22, 68, 2, 10, '#ffd978');
+  c.rect(29, 68, 2, 10, '#ffd978');
+  c.rect(24, 70, 2, 2, '#ffd978');
+  c.rect(26, 72, 2, 2, '#ffd978');
+  c.rect(27, 74, 2, 2, '#ffd978');
+  // A
+  c.rect(34, 68, 2, 10, '#ffd978');
+  c.rect(40, 68, 2, 10, '#ffd978');
+  c.hline(34, 68, 8, '#ffd978');
+  c.hline(34, 73, 8, '#ffd978');
+  // F
+  c.rect(45, 68, 2, 10, '#ffd978');
+  c.hline(45, 68, 7, '#ffd978');
+  c.hline(45, 72, 5, '#ffd978');
+
+  c.save(path.join(ASSETS, 'ui', 'fnaf_movie_poster.png'));
+}
+
+// ============================================================================
+// 3L. CHAPTER 03 CINEMA FINALE — FIRST KISS DURING FNAF CREDITS (96x72)
+// ============================================================================
+function generateCinemaFirstKissArt() {
+  const c = new PixelCanvas(96, 72);
+
+  // Dark intimate Park Cinema theater backdrop illuminated by glowing end-credits screen!
+  c.rect(0, 0, 96, 72, '#0c0a17');
+  c.rect(0, 0, 96, 26, '#141126');
+  // Soft warm projector beam cone & credits glow from top-center!
+  c.ellipse(48, 8, 36, 16, '#2d244a');
+  c.ellipse(48, 4, 24, 10, '#4c3e75');
+  // Subtle scrolling cinema credits glow bars near very top
+  c.hline(36, 5, 24, '#ffd98a88');
+  c.hline(40, 8, 16, '#d6dcff77');
+  c.hline(38, 11, 20, '#ffd98a66');
+
+  // Subtle floating dust motes in the projector beam
+  c.px(18, 14, '#ffd98a');
+  c.px(77, 16, '#b8d4ff');
+  c.px(25, 24, '#e6b8ff');
+  c.px(71, 26, '#ffd98a');
+  c.px(12, 32, '#8fa8d9');
+  c.px(84, 34, '#ff9ec2');
+
+  // Red velvet cinema seat backrests behind them
+  c.rect(4, 48, 34, 24, '#4d1322');
+  c.rect(6, 50, 30, 22, '#6e1c30');
+  c.hline(6, 50, 30, '#8f2942');
+
+  c.rect(58, 48, 34, 24, '#4d1322');
+  c.rect(60, 50, 30, 22, '#6e1c30');
+  c.hline(60, 50, 30, '#8f2942');
+
+  const ink = '#0d0c14';
+
+  // --- PROTAGONIST (Left, leaning tenderly right: purple Bonnie hoodie + purple Bonnie bunny ears + glasses!) ---
+  // Tall purple Bonnie bunny ears tilted slightly forward
+  c.rect(24, 12, 6, 13, ink);
+  c.rect(25, 13, 4, 11, '#6e3da8');
+  c.rect(26, 14, 2, 8, '#a774e0');
+  c.rect(31, 13, 6, 12, ink);
+  c.rect(32, 14, 4, 10, '#5a308c');
+  c.rect(33, 15, 2, 7, '#8f5ec7');
+
+  // Purple Bonnie hoodie shoulders & chest
+  c.rect(14, 46, 30, 26, ink);
+  c.rect(15, 47, 28, 25, '#5b308f');
+  c.rect(17, 48, 24, 24, '#6e3da8');
+  c.vline(41, 48, 24, '#9262cc'); // screen-lit highlight along front of hoodie!
+  // Little red bowtie peek
+  c.rect(38, 49, 4, 3, '#c73445');
+
+  // Neck & leaning head (side profile facing right)
+  c.rect(27, 42, 9, 7, '#b57e5e');
+  c.ellipse(34, 34, 10, 10, ink);
+  c.ellipse(34, 34, 9, 9, '#d9a480');
+  c.rect(35, 27, 9, 13, '#d9a480');
+  c.vline(43, 29, 9, '#f0c4a3'); // gentle rim-light from cinema screen!
+  // Fluffy dark wavy hair
+  c.ellipse(32, 26, 11, 6, '#1a1c26');
+  c.rect(22, 24, 14, 11, '#1a1c26');
+  c.rect(21, 29, 7, 10, '#12141c');
+  c.rect(27, 22, 6, 2, '#3b4059');
+  // Closed peaceful eye + rectangular glasses side profile
+  c.outlineRect(36, 31, 7, 5, '#0f1118');
+  c.hline(33, 32, 3, '#3a72c8'); // signature blue temple accent!
+  c.hline(38, 33, 3, '#17141f'); // gently closed eye
+
+  // --- AYLA (Right, leaning tenderly left: wolf-cut dark hair + FNAF Puppet black-and-white striped sleeve!) ---
+  // Back wolf-cut dark espresso hair
+  c.ellipse(63, 36, 12, 13, '#1b1210');
+  c.rect(56, 30, 18, 20, '#261a16');
+
+  // FNAF Puppet black outfit + crisp white horizontal sleeve stripes!
+  c.rect(50, 48, 28, 24, ink);
+  c.rect(51, 49, 26, 23, '#14141d');
+  c.vline(51, 49, 23, '#39394f'); // soft screen rim-light
+  // White Puppet sleeve stripes on her right arm reaching toward him
+  c.rect(53, 55, 11, 3, '#f0f0f7');
+  c.rect(53, 61, 11, 3, '#f0f0f7');
+  c.rect(51, 52, 2, 2, '#ffffff'); // white Puppet chest button
+
+  // Neck & head (side profile facing left, meeting his lips!)
+  c.rect(57, 43, 7, 6, '#d9ae96');
+  c.ellipse(55, 36, 9, 9, ink);
+  c.ellipse(55, 36, 8, 8, '#f0ccb6');
+  c.rect(47, 30, 9, 11, '#f0ccb6');
+  c.vline(47, 31, 8, '#ffe6d6'); // soft cinema rim-light!
+  // Wolf-cut bangs & layered dark brown hair
+  c.ellipse(58, 28, 10, 6, '#2e1f1a');
+  c.rect(56, 28, 13, 14, '#2e1f1a');
+  c.rect(52, 26, 6, 4, '#2e1f1a');
+  c.rect(59, 25, 5, 2, '#543b32');
+  // Closed happy eye + subtle Puppet cheek blush dot
+  c.hline(49, 34, 3, '#1a141f');
+  c.rect(52, 36, 2, 2, '#e05868');
+
+  // Soft kiss contact glow right where they meet (x=44..47, y=37..39)
+  c.rect(44, 37, 3, 2, '#d98a82');
+  c.ellipse(45, 36, 6, 5, '#ffd98a28');
+
+  // Their clasped hands resting together between them at the bottom!
+  c.rect(39, 59, 16, 9, ink);
+  c.rect(40, 60, 8, 7, '#d9a480');
+  c.rect(47, 61, 7, 6, '#f0ccb6');
+  c.hline(41, 62, 12, '#b88261');
+
+  // Corner peek of the yellow chips bag held on his lap!
+  c.rect(19, 63, 12, 9, '#d9ab2b');
+  c.outlineRect(19, 63, 12, 9, '#6e4e10');
+  c.rect(21, 65, 8, 3, '#d93848');
+
+  // Subtle decorative border
+  c.outlineRect(2, 2, 92, 68, '#383052');
+
+  c.save(path.join(ASSETS, 'ui', 'cinema_first_kiss.png'));
+}
+
+// ============================================================================
 // 4. RETRO 8-BIT AUDIO GENERATOR (.wav PCM files for Howler.js)
 // ============================================================================
 function writeWav(filePath, samples, sampleRate = 22050) {
@@ -3674,6 +4563,36 @@ function generateAudio() {
     }
     writeWav(path.join(ASSETS, 'audio', 'sfx_miss.wav'), s, sr);
   }
+
+  // SFX: Chapter 03 — Rafa explodes & whole crowd turns to stare! (punchy dramatic 8-bit reveal sting)
+  {
+    const len = Math.floor(sr * 0.42);
+    const s = new Float32Array(len);
+    for (let i = 0; i < len; i++) {
+      const t = i / sr;
+      const env = Math.exp(-t * 5.2);
+      const n1 = oscSample('pulse25', t * 523.25) * 0.16;
+      const n2 = oscSample('pulse25', t * 659.25) * 0.14;
+      const n3 = t > 0.08 ? oscSample('pulse25', t * 1046.5) * 0.15 * Math.exp(-(t - 0.08) * 6.5) : 0;
+      const punch = t < 0.04 ? (Math.random() * 2 - 1) * Math.exp(-t * 60) * 0.28 : 0;
+      s[i] = (n1 + n2) * env + n3 + punch;
+    }
+    writeWav(path.join(ASSETS, 'audio', 'sfx_crowd_gasp.wav'), s, sr);
+  }
+
+  // SFX: Chapter 03 — Park Cinema theater lights dim & FNAF movie starts!
+  {
+    const len = Math.floor(sr * 0.72);
+    const s = new Float32Array(len);
+    for (let i = 0; i < len; i++) {
+      const t = i / sr;
+      const env = Math.min(1, t / 0.08) * Math.exp(-t * 3.1);
+      const f1 = 220 - t * 65;
+      const f2 = 330 - t * 80;
+      s[i] = (Math.sin(2 * Math.PI * f1 * t) * 0.18 + Math.sin(2 * Math.PI * f2 * t) * 0.11) * env;
+    }
+    writeWav(path.join(ASSETS, 'audio', 'sfx_cinema_dim.wav'), s, sr);
+  }
 }
 
 // ============================================================================
@@ -3743,6 +4662,27 @@ function main() {
     holdingPanda: true,
   });
 
+  // 1d. Male Protagonist — Chapter 03 FNAF Movie (Purple Bonnie hoodie + Bonnie bunny ears!)
+  generateCharacterSheet('characters/protagonist/fnaf_bonnie.png', {
+    heightOffset: 0,
+    skin: '#d9a480',
+    skinShade: '#ba8463',
+    hair: '#1b1d26',
+    hairShade: '#11121a',
+    hairHighlight: '#3b4054',
+    hairStyle: 'fluffy_wavy',
+    glasses: true,
+    bonnieEars: true,
+    top: '#6e3da8', // purple Bonnie hoodie!
+    topShade: '#4e287d',
+    sleeve: '#5e3291',
+    collarColor: '#d9384a', // subtle red Bonnie bowtie collar hint
+    pants: '#232630',
+    pantsShade: '#171921',
+    shoes: '#1e2029',
+    shoeSole: '#d4cee0',
+  });
+
   // 2. Female Protagonist — Chapter 01 First Meeting (ALL BLACK outfit + BLACK LIPSTICK + layered dark brown wolf-cut bob)
   generateCharacterSheet('characters/girlfriend/first_meeting.png', {
     heightOffset: 3, // Shorter petite silhouette compared to male protagonist
@@ -3786,6 +4726,27 @@ function main() {
     pantsShade: '#15171f',
     shoes: '#f0e8ec',
     shoeSole: '#cf7e96',
+  });
+
+  // 2c. Female Protagonist — Chapter 03 FNAF Movie (FNAF PUPPET / Марионетка costume: black suit + white stripes & buttons!)
+  generateCharacterSheet('characters/girlfriend/fnaf_puppet.png', {
+    heightOffset: 3,
+    skin: '#f0ccb6',
+    skinShade: '#d4ab94',
+    hair: '#2e1f1a',
+    hairShade: '#1c120f',
+    hairHighlight: '#543b32',
+    hairStyle: 'wolfcut',
+    eyeliner: true,
+    rosyLips: true,
+    puppetOutfit: true,
+    top: '#14141c', // black Puppet outfit w/ white buttons & striped sleeves
+    topShade: '#0b0b12',
+    sleeve: '#14141c',
+    pants: '#14141c',
+    pantsShade: '#0a0a10',
+    shoes: '#111118',
+    shoeSole: '#f0f0f5',
   });
 
   // 3. UNAY — Chapter 01 First Meeting (Cosplay-inspired outfit + prominent curved horns!)
@@ -3832,6 +4793,28 @@ function main() {
     shoeSole: '#f0f2f7',
   });
 
+  // 3b2. BONI — Chapter 03 FNAF Movie (Freddy cosplay: brown hoodie + Freddy bear ears + mini top hat, keeping curly hair & wire glasses!)
+  generateCharacterSheet('characters/boni/fnaf_freddy.png', {
+    heightOffset: 0,
+    skin: '#e8ba9b',
+    skinShade: '#c99878',
+    hair: '#6e5038',
+    hairShade: '#4a3322',
+    hairHighlight: '#916e50',
+    hairStyle: 'curly_fluffy',
+    glasses: true,
+    glassesStyle: 'wire',
+    freddyEars: true,
+    top: '#7a4f2e', // warm brown Freddy hoodie
+    topShade: '#59361c',
+    sleeve: '#6b4225',
+    collarColor: '#14141c', // Freddy black bowtie accent
+    pants: '#3a3430',
+    pantsShade: '#26211e',
+    shoes: '#302620',
+    shoeSole: '#d4c9bc',
+  });
+
   // 3c. VALIDOL — Chapter 02 Friend ("в темном с очками волидол": straight light-brown hair, wire glasses, white neck headphones, dark jacket)
   generateCharacterSheet('characters/validol/mall.png', {
     heightOffset: 0,
@@ -3875,6 +4858,76 @@ function main() {
     pantsShade: '#181b24',
     shoes: '#1b1d24',
     shoeSole: '#d4d0c8',
+  });
+
+  // 3e. RAFA — Chapter 03 Friend (Brown Freddy outfit + Freddy bear ears + mini top hat!)
+  generateCharacterSheet('characters/rafa/fnaf_freddy.png', {
+    heightOffset: 1,
+    skin: '#e3b28e',
+    skinShade: '#c2906d',
+    hair: '#261b17',
+    hairShade: '#17100e',
+    hairHighlight: '#4a352c',
+    hairStyle: 'short',
+    freddyEars: true,
+    top: '#7a4f2e', // brown Freddy cosplay!
+    topShade: '#59361c',
+    sleeve: '#694022',
+    collarColor: '#121218', // Freddy bowtie accent
+    pants: '#2c2726',
+    pantsShade: '#1c1818',
+    shoes: '#241c18',
+    shoeSole: '#d1c7bc',
+  });
+
+  // 3f. Chapter 03 FNAF Cosplay Crowd Friends (Chica, Foxy, Security Guard!)
+  generateCharacterSheet('characters/npc/fnaf_chica.png', {
+    heightOffset: 2,
+    skin: '#f2ccb6',
+    skinShade: '#d4aa94',
+    hair: '#d9a441',
+    hairShade: '#a37524',
+    hairStyle: 'ponytail',
+    chicaBib: true,
+    top: '#e3b536', // bright Chica yellow!
+    topShade: '#b58a1f',
+    sleeve: '#d4a62a',
+    pants: '#2b2936',
+    pantsShade: '#1c1a24',
+    shoes: '#cf6729',
+  });
+
+  generateCharacterSheet('characters/npc/fnaf_foxy.png', {
+    heightOffset: 1,
+    skin: '#e3b596',
+    skinShade: '#c49474',
+    hair: '#692222',
+    hairShade: '#421313',
+    hairStyle: 'short',
+    foxyEars: true,
+    top: '#a82c32', // crimson Foxy hoodie!
+    topShade: '#7a1c21',
+    sleeve: '#8f242a',
+    pants: '#3b2b22',
+    pantsShade: '#261b15',
+    shoes: '#241b18',
+  });
+
+  generateCharacterSheet('characters/npc/fnaf_guard.png', {
+    heightOffset: 0,
+    skin: '#deb08e',
+    skinShade: '#bd8f6f',
+    hair: '#26232e',
+    hairShade: '#16141c',
+    hairStyle: 'short',
+    guardCap: true,
+    guardBadge: true,
+    top: '#3b3c78', // iconic FNAF Security Guard purple-navy shirt!
+    topShade: '#272854',
+    sleeve: '#323369',
+    pants: '#1f2036',
+    pantsShade: '#141526',
+    shoes: '#171721',
   });
 
   // 4. Background Group Chat Members (6 distinct casual silhouettes)
@@ -3977,6 +5030,11 @@ function main() {
   generatePortrait('characters/boni/portrait_boni.png', 'boni');
   generatePortrait('characters/validol/portrait_validol.png', 'validol');
   generatePortrait('characters/nima/portrait_nima.png', 'nima');
+  // Chapter 03 FNAF Portraits
+  generatePortrait('characters/protagonist/portrait_fnaf_bonnie.png', 'protagonist_bonnie');
+  generatePortrait('characters/girlfriend/portrait_fnaf_puppet.png', 'girlfriend_puppet');
+  generatePortrait('characters/rafa/portrait_rafa.png', 'rafa_freddy');
+  generatePortrait('characters/boni/portrait_boni_freddy.png', 'boni_freddy');
 
   // 6. Tileset & Special Story Assets
   generateTileset();
@@ -3989,11 +5047,17 @@ function main() {
   generateValidolHugSprite();
   generateIcherisheherPyramid();
   generatePandaGameSprites();
+  // Chapter 03 Special Pixel Art
+  generateHandsCompareArt();
+  generateParkBulvarFacade();
+  generateSahilMetro();
+  generateFnafPoster();
+  generateCinemaFirstKissArt();
 
   // 7. Audio
   generateAudio();
 
-  console.log('Generated all TWO FLOORS UP Phase 01 & Chapter 02 pixel-art sprites, tilesets, portraits, and 8-bit audio assets.');
+  console.log('Generated all TWO FLOORS UP Chapters 01-03 pixel-art sprites, tilesets, portraits, and 8-bit audio assets.');
 }
 
 main();

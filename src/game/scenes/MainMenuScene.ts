@@ -94,13 +94,21 @@ export class MainMenuScene extends Phaser.Scene {
       });
     }
 
-    // Chapter 02 directly accessible from the Main Menu!
+    // Chapter 02 & Chapter 03 directly accessible from the Main Menu!
     options.push({
       id: 'chapter_02',
       label: nar.ui.menuChapter02,
       action: () => {
         characterAppearanceSystem.setChapter('chapter_02');
         this.launchScene(SCENE_KEYS.CHAPTER_02_MALL);
+      },
+    });
+    options.push({
+      id: 'chapter_03',
+      label: nar.ui.menuChapter03,
+      action: () => {
+        characterAppearanceSystem.setChapter('chapter_03');
+        this.launchScene(SCENE_KEYS.CHAPTER_03_FNAF);
       },
     });
 

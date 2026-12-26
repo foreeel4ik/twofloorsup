@@ -1293,6 +1293,16 @@ export class Chapter02MallScene extends Phaser.Scene {
       solidBackdrop: true,
       options: [
         {
+          id: 'play_ch03',
+          label: 'ГЛАВА 03 — 7 ДЕКАБРЯ (FNAF) →',
+          action: () => {
+            audioSystem.playSfx('sfx_select');
+            gameUI.hideMenu();
+            characterAppearanceSystem.setChapter('chapter_03');
+            this.scene.start(SCENE_KEYS.CHAPTER_03_FNAF);
+          },
+        },
+        {
           id: 'replay_ch02',
           label: ch.btnReplayCh02,
           action: () => {

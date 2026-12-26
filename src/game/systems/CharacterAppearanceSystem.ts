@@ -7,6 +7,10 @@ export type CharacterId =
   | 'boni'
   | 'validol'
   | 'nima'
+  | 'rafa'
+  | 'fnaf_chica'
+  | 'fnaf_foxy'
+  | 'fnaf_guard'
   | 'npc_1'
   | 'npc_2'
   | 'npc_3'
@@ -113,6 +117,18 @@ export const CHARACTER_REGISTRY: Record<CharacterId, CharacterIdentity> = {
         accessories: ['rectangular_glasses', 'black_sd_hoodie', 'plush_panda'],
         notes: 'Holding the We Bare Bears plush panda inside Miniso for the photo!',
       },
+      fnaf_bonnie: {
+        outfitId: 'fnaf_bonnie',
+        label: 'Chapter 03 — FNAF Movie (Purple Hoodie & Bonnie Ears)',
+        textureKey: 'char_protagonist_fnaf_bonnie',
+        spriteSheetPath: 'assets/characters/protagonist/fnaf_bonnie.png',
+        asepriteMetaPath: 'assets/characters/protagonist/fnaf_bonnie.json',
+        portraitKey: 'portrait_protagonist_ch03',
+        portraitPath: 'assets/characters/protagonist/portrait_fnaf_bonnie.png',
+        hairVariant: 'fluffy_wavy_bonnie_ears',
+        accessories: ['rectangular_glasses', 'bonnie_ears', 'purple_hoodie'],
+        notes: 'Purple hoodie and Bonnie bunny ears for the December 7 FNAF movie night at Park Bulvar.',
+      },
     },
   },
   girlfriend: {
@@ -149,6 +165,18 @@ export const CHARACTER_REGISTRY: Record<CharacterId, CharacterIdentity> = {
         hairVariant: 'wolfcut_bob_pink_clips',
         accessories: ['pink_hair_clips', 'dusty_pink_jacket'],
         notes: 'Dusty-pink collared jacket over light-pink star top, cute pink clips, dark wide jeans.',
+      },
+      fnaf_puppet: {
+        outfitId: 'fnaf_puppet',
+        label: 'Chapter 03 — FNAF Movie (Puppet Cosplay)',
+        textureKey: 'char_girlfriend_fnaf_puppet',
+        spriteSheetPath: 'assets/characters/girlfriend/fnaf_puppet.png',
+        asepriteMetaPath: 'assets/characters/girlfriend/fnaf_puppet.json',
+        portraitKey: 'portrait_girlfriend_ch03',
+        portraitPath: 'assets/characters/girlfriend/portrait_fnaf_puppet.png',
+        hairVariant: 'wolfcut_bob',
+        accessories: ['puppet_costume', 'white_sleeve_stripes', 'puppet_makeup'],
+        notes: 'FNAF Puppet (Марионетка) black costume with white horizontal stripes and chest buttons.',
       },
     },
   },
@@ -199,6 +227,18 @@ export const CHARACTER_REGISTRY: Record<CharacterId, CharacterIdentity> = {
         hairVariant: 'curly_fluffy',
         accessories: ['wire_glasses'],
         notes: 'Light cream half-zip sweatshirt with dark navy collar and wire-frame glasses.',
+      },
+      fnaf_freddy: {
+        outfitId: 'fnaf_freddy',
+        label: 'Chapter 03 — FNAF Movie (Freddy Ears)',
+        textureKey: 'char_boni_fnaf_freddy',
+        spriteSheetPath: 'assets/characters/boni/fnaf_freddy.png',
+        asepriteMetaPath: 'assets/characters/boni/fnaf_freddy.json',
+        portraitKey: 'portrait_boni_ch03',
+        portraitPath: 'assets/characters/boni/portrait_boni_freddy.png',
+        hairVariant: 'curly_fluffy_freddy_ears',
+        accessories: ['wire_glasses', 'freddy_ears', 'freddy_top_hat'],
+        notes: 'Boni dressed as Freddy Fazbear with brown hoodie, Freddy bear ears, and mini top hat.',
       },
     },
   },
@@ -252,6 +292,34 @@ export const CHARACTER_REGISTRY: Record<CharacterId, CharacterIdentity> = {
       },
     },
   },
+  rafa: {
+    id: 'rafa',
+    displayName: 'Рафа',
+    baseTraits: {
+      heightProfile: 'medium',
+      hairColor: 'dark-brown',
+      hairStyle: 'tousled-short',
+      signatureDetails: ['freddy-ears', 'brown-hoodie'],
+    },
+    defaultOutfitId: 'fnaf_freddy',
+    outfits: {
+      fnaf_freddy: {
+        outfitId: 'fnaf_freddy',
+        label: 'Chapter 03 — FNAF Movie (Brown Freddy Cosplay)',
+        textureKey: 'char_rafa_fnaf_freddy',
+        spriteSheetPath: 'assets/characters/rafa/fnaf_freddy.png',
+        asepriteMetaPath: 'assets/characters/rafa/fnaf_freddy.json',
+        portraitKey: 'portrait_rafa',
+        portraitPath: 'assets/characters/rafa/portrait_rafa.png',
+        hairVariant: 'short_freddy_ears',
+        accessories: ['freddy_ears', 'freddy_top_hat', 'brown_hoodie'],
+        notes: 'Rafa dressed in brown with Freddy bear ears for the December 7 FNAF movie gathering.',
+      },
+    },
+  },
+  fnaf_chica: makeNpcIdentity('fnaf_chica', 'fnaf_chica'),
+  fnaf_foxy: makeNpcIdentity('fnaf_foxy', 'fnaf_foxy'),
+  fnaf_guard: makeNpcIdentity('fnaf_guard', 'fnaf_guard'),
   npc_1: makeNpcIdentity('npc_1', 'member_1'),
   npc_2: makeNpcIdentity('npc_2', 'member_2'),
   npc_3: makeNpcIdentity('npc_3', 'member_3'),
@@ -307,6 +375,18 @@ export const CHAPTER_APPEARANCES: Record<string, ChapterAppearanceConfig> = {
       protagonist: 'mall_hoodie',
       girlfriend: 'mall_pink',
       boni: 'mall',
+      validol: 'mall',
+      nima: 'mall',
+    },
+  },
+  chapter_03: {
+    chapterId: 'chapter_03',
+    chapterTitle: '7 Dec — Park Bulvar & FNAF Movie',
+    outfits: {
+      protagonist: 'fnaf_bonnie',
+      girlfriend: 'fnaf_puppet',
+      rafa: 'fnaf_freddy',
+      boni: 'fnaf_freddy',
       validol: 'mall',
       nima: 'mall',
     },

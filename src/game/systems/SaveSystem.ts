@@ -5,6 +5,7 @@ export interface SaveData {
   introCompleted: boolean;
   epilogueCompleted: boolean;
   chapter02Completed: boolean;
+  chapter03Completed: boolean;
   pandaBestScore: number;
   activeChapter: string;
   lastScene: string;
@@ -21,6 +22,7 @@ const DEFAULT_SAVE: SaveData = {
   introCompleted: false,
   epilogueCompleted: false,
   chapter02Completed: false,
+  chapter03Completed: false,
   pandaBestScore: 0,
   activeChapter: 'chapter_01',
   lastScene: 'FirstMeetingScene',
@@ -89,6 +91,12 @@ class SaveSystemManager {
     });
   }
 
+  public markChapter03Completed(): void {
+    this.save({
+      chapter03Completed: true,
+    });
+  }
+
   public recordPandaScore(score: number): number {
     const best = Math.max(this.load().pandaBestScore ?? 0, score);
     this.save({ pandaBestScore: best });
@@ -114,12 +122,17 @@ class SaveSystemManager {
     return this.load().chapter02Completed;
   }
 
+  public hasCompletedChapter03(): boolean {
+    return this.load().chapter03Completed;
+  }
+
   public resetStoryProgress(): void {
     const current = this.load();
     this.save({
       introCompleted: false,
       epilogueCompleted: false,
       chapter02Completed: false,
+      chapter03Completed: false,
       pandaBestScore: 0,
       activeChapter: 'chapter_01',
       lastScene: 'FirstMeetingScene',

@@ -14,7 +14,9 @@ export type SfxKey =
   | 'sfx_buzzer'
   | 'sfx_camera'
   | 'sfx_catch'
-  | 'sfx_miss';
+  | 'sfx_miss'
+  | 'sfx_crowd_gasp'
+  | 'sfx_cinema_dim';
 
 const BGM_FILES: Record<BgmKey, string> = {
   bgm_menu: 'assets/audio/bgm_menu.wav',
@@ -37,6 +39,8 @@ const SFX_FILES: Record<SfxKey, string> = {
   sfx_camera: 'assets/audio/sfx_camera.wav',
   sfx_catch: 'assets/audio/sfx_catch.wav',
   sfx_miss: 'assets/audio/sfx_miss.wav',
+  sfx_crowd_gasp: 'assets/audio/sfx_crowd_gasp.wav',
+  sfx_cinema_dim: 'assets/audio/sfx_cinema_dim.wav',
 };
 
 class AudioSystemManager {

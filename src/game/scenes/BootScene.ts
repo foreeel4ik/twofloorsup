@@ -63,6 +63,13 @@ export class BootScene extends Phaser.Scene {
     this.load.image('panda_gold', 'assets/ui/panda_gold.png');
     this.load.image('neck_pillow', 'assets/ui/neck_pillow.png');
 
+    // Chapter 03 special story & landmark assets (7 Dec — Sahil -> Park Bulvar -> FNAF Movie)
+    this.load.image('hands_compare', 'assets/ui/hands_compare.png');
+    this.load.image('park_bulvar_facade', 'assets/environments/park_bulvar_facade.png');
+    this.load.image('sahil_metro', 'assets/environments/sahil_metro.png');
+    this.load.image('fnaf_movie_poster', 'assets/ui/fnaf_movie_poster.png');
+    this.load.image('cinema_first_kiss', 'assets/ui/cinema_first_kiss.png');
+
     // All character spritesheets & portraits via appearance system
     characterAppearanceSystem.preloadAllAssets(this.load);
   }

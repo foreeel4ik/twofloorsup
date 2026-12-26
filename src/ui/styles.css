@@ -1214,3 +1214,298 @@ body {
   font-size: 12px;
 }
 
+/* =========================================================================
+   CHAPTER 03: MONTH-LONG ENDLESS TEXTING MONTAGE (ABSTRACT, NO TEXT CONTENT)
+   ========================================================================= */
+.montage-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 36;
+  background: radial-gradient(circle at 50% 42%, rgba(22, 28, 52, 0.94), rgba(7, 9, 16, 0.98));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.montage-overlay.visible {
+  opacity: 1;
+}
+
+.montage-shell {
+  width: min(390px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.montage-top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.montage-badge {
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+  font-size: clamp(9px, 1.35vw, 11px);
+  color: var(--accent-warm);
+  background: rgba(18, 25, 44, 0.9);
+  border: 2px solid rgba(226, 199, 153, 0.8);
+  padding: 5px 10px;
+}
+
+.montage-time-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #93c8ff;
+  background: rgba(18, 25, 44, 0.9);
+  border: 2px solid #3c5b87;
+  padding: 4px 10px;
+}
+
+.montage-phone {
+  width: 100%;
+  height: min(410px, 60vh);
+  background: #0e1623;
+  border: 3px solid var(--panel-border);
+  box-shadow:
+    0 0 0 4px #182236,
+    0 20px 52px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.montage-phone-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: #172235;
+  border-bottom: 2px solid #2c3f5e;
+  flex-shrink: 0;
+}
+
+.montage-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffd98a;
+  background: #101829;
+  border: 1px solid #48648f;
+  padding: 3px 7px;
+}
+
+.montage-date-banner {
+  display: flex;
+  justify-content: center;
+  padding: 6px 10px;
+  background: #0e1623;
+  border-bottom: 1px solid #1d2c45;
+  flex-shrink: 0;
+}
+
+.montage-stream {
+  flex: 1;
+  overflow: hidden;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.montage-bubble-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 78%;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.montage-bubble-row.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.montage-bubble-row.me {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.montage-bubble-row.ayla {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.montage-bubble {
+  padding: 7px 10px;
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 72px;
+}
+
+.montage-bubble-row.me .montage-bubble {
+  background: #234973;
+  border-color: #4678b0;
+}
+
+.montage-bubble-row.ayla .montage-bubble {
+  background: #1b2438;
+  border-color: #3a4c70;
+}
+
+.montage-bar {
+  height: 6px;
+  border-radius: 1px;
+  background: rgba(244, 238, 225, 0.58);
+}
+
+.montage-bubble-row.me .montage-bar {
+  background: rgba(214, 234, 255, 0.68);
+}
+
+.montage-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 14px;
+}
+
+.montage-wave span {
+  width: 3px;
+  background: #8ccaff;
+  display: block;
+}
+
+.montage-meta-dots {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: rgba(200, 218, 245, 0.65);
+  margin-top: 1px;
+}
+
+.montage-caption {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(12px, 1.6vw, 14px);
+  font-weight: 600;
+  color: var(--text-light);
+  text-align: center;
+  min-height: 22px;
+  line-height: 1.45;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* =========================================================================
+   CHAPTER 03: PIXEL-ART MOMENT CLOSE-UP MODAL (HANDS COMPARE / FNAF POSTER)
+   ========================================================================= */
+.art-moment-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 42;
+  background: rgba(7, 9, 16, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  animation: polaroid-fade 0.28s ease;
+}
+
+.art-moment-card {
+  width: min(400px, 90vw);
+  background: #121728;
+  border: 3px solid var(--panel-border);
+  box-shadow:
+    0 0 0 4px #090b12,
+    0 22px 60px rgba(0, 0, 0, 0.86);
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.art-moment-kicker {
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+  font-size: clamp(9px, 1.25vw, 11px);
+  color: var(--accent-warm);
+  margin-bottom: 10px;
+  letter-spacing: 0.6px;
+}
+
+.art-moment-frame {
+  width: 100%;
+  aspect-ratio: 96 / 72;
+  max-height: 50vh;
+  background: #0d101c;
+  border: 2px solid #59678a;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.art-moment-frame.poster {
+  width: min(210px, 58vw);
+  aspect-ratio: 64 / 88;
+}
+
+.art-moment-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.art-moment-caption {
+  font-family: 'Press Start 2P', 'JetBrains Mono', monospace;
+  font-size: clamp(10px, 1.4vw, 12px);
+  color: var(--text-light);
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+.art-moment-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #b5c0db;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.art-moment-btn {
+  padding: 9px 22px;
+  font-size: 12px;
+}
+
+@media (max-height: 500px) {
+  .montage-phone {
+    height: min(230px, 56vh);
+  }
+  .art-moment-card {
+    padding: 10px 12px 12px;
+    width: min(330px, 84vw);
+  }
+  .art-moment-frame {
+    max-height: 44vh;
+  }
+}
+
+
