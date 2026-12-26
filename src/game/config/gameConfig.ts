@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 export const GAME_WIDTH = 384;
 export const GAME_HEIGHT = 216;
 export const TILE_SIZE = 16;
-export const ASSET_VERSION = 'ch03v2';
+export const ASSET_VERSION = 'ch03v3';
 
 export const SCENE_KEYS = {
   BOOT: 'BootScene',

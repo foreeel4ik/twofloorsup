@@ -468,7 +468,7 @@ export const CHAPTER_03_NARRATIVE: Chapter03Narrative = {
       id: 'c3_confess_2',
       speaker: 'Ты',
       portraitKey: 'portrait_protagonist_ch03',
-      text: 'Айла… ты будешь со мной встречаться?',
+      text: 'Айла… ты будешь моей девушкой?',
     },
     {
       id: 'c3_confess_3',
