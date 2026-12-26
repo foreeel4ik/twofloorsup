@@ -1,9 +1,18 @@
 import Phaser from 'phaser';
-import { FONT_FAMILY, GAME_HEIGHT, GAME_WIDTH, PALETTE, SCENE_KEYS } from '../config/gameConfig';
+import {
+  ASSET_VERSION,
+  FONT_FAMILY,
+  GAME_HEIGHT,
+  GAME_WIDTH,
+  PALETTE,
+  SCENE_KEYS,
+} from '../config/gameConfig';
 import { getNarrative, setLocale } from '../data/narrative';
 import { audioSystem } from '../systems/AudioSystem';
 import { characterAppearanceSystem } from '../systems/CharacterAppearanceSystem';
 import { saveSystem } from '../systems/SaveSystem';
+
+const withVer = (url: string): string => `${url}?v=${ASSET_VERSION}`;
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -39,36 +48,36 @@ export class BootScene extends Phaser.Scene {
       fill.width = Math.max(2, Math.round(barW * value));
     });
 
-    // Core 16x16 tileset
-    this.load.image('tileset_main', 'assets/tilesets/twofloorsup_tileset.png');
+    // Core 16x16 tileset (cache-busted so new chapter rows never serve stale cached PNGs!)
+    this.load.image('tileset_main', withVer('assets/tilesets/twofloorsup_tileset.png'));
 
     // Special story assets (hero lying in bed with phone + "япи." sticker)
-    this.load.spritesheet('protagonist_in_bed', 'assets/characters/protagonist/in_bed.png', {
+    this.load.spritesheet('protagonist_in_bed', withVer('assets/characters/protagonist/in_bed.png'), {
       frameWidth: 32,
       frameHeight: 32,
     });
-    this.load.image('yapi_sticker', 'assets/ui/yapi_sticker.png');
+    this.load.image('yapi_sticker', withVer('assets/ui/yapi_sticker.png'));
 
     // Chapter 02 special story & mini-game assets
-    this.load.image('miniso_panda_photo', 'assets/ui/miniso_panda_photo.png');
-    this.load.image('icherisheher_pyramid', 'assets/environments/icherisheher_pyramid.png');
-    this.load.spritesheet('first_hug', 'assets/characters/special/first_hug.png', {
+    this.load.image('miniso_panda_photo', withVer('assets/ui/miniso_panda_photo.png'));
+    this.load.image('icherisheher_pyramid', withVer('assets/environments/icherisheher_pyramid.png'));
+    this.load.spritesheet('first_hug', withVer('assets/characters/special/first_hug.png'), {
       frameWidth: 36,
       frameHeight: 34,
     });
-    this.load.image('boni_hug', 'assets/characters/special/boni_hug.png');
-    this.load.image('nima_hug', 'assets/characters/special/nima_hug.png');
-    this.load.image('validol_hug', 'assets/characters/special/validol_hug.png');
-    this.load.image('panda_plush', 'assets/ui/panda_plush.png');
-    this.load.image('panda_gold', 'assets/ui/panda_gold.png');
-    this.load.image('neck_pillow', 'assets/ui/neck_pillow.png');
+    this.load.image('boni_hug', withVer('assets/characters/special/boni_hug.png'));
+    this.load.image('nima_hug', withVer('assets/characters/special/nima_hug.png'));
+    this.load.image('validol_hug', withVer('assets/characters/special/validol_hug.png'));
+    this.load.image('panda_plush', withVer('assets/ui/panda_plush.png'));
+    this.load.image('panda_gold', withVer('assets/ui/panda_gold.png'));
+    this.load.image('neck_pillow', withVer('assets/ui/neck_pillow.png'));
 
     // Chapter 03 special story & landmark assets (7 Dec — Sahil -> Park Bulvar -> FNAF Movie)
-    this.load.image('hands_compare', 'assets/ui/hands_compare.png');
-    this.load.image('park_bulvar_facade', 'assets/environments/park_bulvar_facade.png');
-    this.load.image('sahil_metro', 'assets/environments/sahil_metro.png');
-    this.load.image('fnaf_movie_poster', 'assets/ui/fnaf_movie_poster.png');
-    this.load.image('cinema_first_kiss', 'assets/ui/cinema_first_kiss.png');
+    this.load.image('hands_compare', withVer('assets/ui/hands_compare.png'));
+    this.load.image('park_bulvar_facade', withVer('assets/environments/park_bulvar_facade.png'));
+    this.load.image('sahil_metro', withVer('assets/environments/sahil_metro.png'));
+    this.load.image('fnaf_movie_poster', withVer('assets/ui/fnaf_movie_poster.png'));
+    this.load.image('cinema_first_kiss', withVer('assets/ui/cinema_first_kiss.png'));
 
     // All character spritesheets & portraits via appearance system
     characterAppearanceSystem.preloadAllAssets(this.load);

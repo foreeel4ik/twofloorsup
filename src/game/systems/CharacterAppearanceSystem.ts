@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { ASSET_VERSION } from '../config/gameConfig';
 
 export type CharacterId =
   | 'protagonist'
@@ -427,13 +428,13 @@ class CharacterAppearanceSystemManager {
 
     (Object.values(CHARACTER_REGISTRY) as CharacterIdentity[]).forEach((char) => {
       Object.values(char.outfits).forEach((outfit) => {
-        loader.spritesheet(outfit.textureKey, outfit.spriteSheetPath, {
+        loader.spritesheet(outfit.textureKey, `${outfit.spriteSheetPath}?v=${ASSET_VERSION}`, {
           frameWidth: 24,
           frameHeight: 32,
         });
         if (outfit.portraitKey && outfit.portraitPath && !loadedPortraits.has(outfit.portraitKey)) {
           loadedPortraits.add(outfit.portraitKey);
-          loader.image(outfit.portraitKey, outfit.portraitPath);
+          loader.image(outfit.portraitKey, `${outfit.portraitPath}?v=${ASSET_VERSION}`);
         }
       });
     });

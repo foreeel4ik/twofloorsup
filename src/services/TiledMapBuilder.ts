@@ -75,8 +75,13 @@ export function buildPhaserMap(
   for (const obj of mapDef.objects) {
     if (obj.type === 'light') {
       const radius = Number(obj.properties?.radius ?? 44);
-      const color = Number(obj.properties?.color ?? 0xffcc75);
-      const alpha = Number(obj.properties?.alpha ?? 0.18);
+      const rawColor = obj.properties?.color;
+      const parsedColor =
+        typeof rawColor === 'string' && rawColor.startsWith('#')
+          ? parseInt(rawColor.slice(1), 16)
+          : Number(rawColor ?? 0xffcc75);
+      const color = Number.isFinite(parsedColor) ? parsedColor : 0xffcc75;
+      const alpha = Number(obj.properties?.alpha ?? obj.properties?.intensity ?? 0.18);
 
       const outerGlow = scene.add
         .circle(obj.x, obj.y, radius, color, alpha * 0.55)
