@@ -30,6 +30,7 @@ export interface NarrativeBundle {
     menuPlayNov2: string;
     menuChapter02: string;
     menuChapter03: string;
+    menuChapter04: string;
     menuSoundOn: string;
     menuSoundOff: string;
     menuFooterHint: string;
@@ -136,7 +137,7 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
   ru: {
     ui: {
       gameTitle: 'TWO FLOORS UP',
-      phaseSubtitle: 'ГЛАВЫ 01–03',
+      phaseSubtitle: 'ГЛАВЫ 01–04',
       loadingText: 'ЗАГРУЗКА...',
       menuNewStory: 'ГЛАВА 01 — ПЕРВАЯ ВСТРЕЧА',
       menuContinue: 'ПРОДОЛЖИТЬ ГЛАВУ 01',
@@ -144,6 +145,7 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
       menuPlayNov2: '2 НОЯБРЯ — ДОМА',
       menuChapter02: 'ГЛАВА 02 — МОЛЛ И МЕТРО',
       menuChapter03: 'ГЛАВА 03 — 7 ДЕКАБРЯ (FNAF)',
+      menuChapter04: 'ГЛАВА 04 — ЗИМА И ПОДЪЕЗД',
       menuSoundOn: 'ЗВУК: ВКЛ',
       menuSoundOff: 'ЗВУК: ВЫКЛ',
       menuFooterHint: '↑/↓ ВЫБОР  •  ENTER / ТАП — СТАРТ',
@@ -508,7 +510,7 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
     // Fallback copy pointing to Russian primary content unless localized later
     ui: {
       gameTitle: 'TWO FLOORS UP',
-      phaseSubtitle: 'CHAPTERS 01–03',
+      phaseSubtitle: 'CHAPTERS 01–04',
       loadingText: 'LOADING...',
       menuNewStory: 'CHAPTER 01 — FIRST MEETING',
       menuContinue: 'CONTINUE CHAPTER 01',
@@ -516,6 +518,7 @@ export const NARRATIVE: Record<SupportedLocale, NarrativeBundle> = {
       menuPlayNov2: 'NOV 2 — AT HOME',
       menuChapter02: 'CHAPTER 02 — MALL & METRO',
       menuChapter03: 'CHAPTER 03 — DEC 7 (FNAF)',
+      menuChapter04: 'CHAPTER 04 — WINTER & STAIRWELL',
       menuSoundOn: 'AUDIO: ON',
       menuSoundOff: 'AUDIO: OFF',
       menuFooterHint: '↑/↓ SELECT   ENTER / TAP START',

@@ -111,6 +111,14 @@ export class MainMenuScene extends Phaser.Scene {
         this.launchScene(SCENE_KEYS.CHAPTER_03_FNAF);
       },
     });
+    options.push({
+      id: 'chapter_04',
+      label: nar.ui.menuChapter04,
+      action: () => {
+        characterAppearanceSystem.setChapter('chapter_04');
+        this.launchScene(SCENE_KEYS.CHAPTER_04_WINTER);
+      },
+    });
 
     options.push({
       id: 'audio',

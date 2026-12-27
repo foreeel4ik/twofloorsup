@@ -1219,6 +1219,82 @@ function generatePortrait(outRelPath, type) {
     c.hline(21, 29, 6, '#9c604e');
     c.px(20, 28, '#9c604e');
     c.px(27, 28, '#9c604e');
+  } else if (type === 'protagonist_winter') {
+    // Chapter 04 Protagonist: dark charcoal winter jacket + cozy warm cream-grey scarf + fluffy dark hair + glasses w/ blue temple
+    c.rect(7, 35, 34, 11, '#1b1f2b');
+    c.rect(9, 36, 30, 10, '#252b3b');
+    // Cozy ribbed scarf wrapped warmly around neck!
+    c.rect(14, 32, 20, 7, '#cfc6b8');
+    c.rect(16, 33, 16, 5, '#e3dbd0');
+    c.hline(15, 35, 18, '#a69d90');
+    c.rect(25, 38, 6, 8, '#d9d0c3'); // scarf tail
+    // Neck & face
+    c.rect(20, 30, 8, 4, '#c28d6b');
+    c.ellipse(24, 22, 10, 10, '#d9a480');
+    c.rect(14, 15, 20, 12, '#d9a480');
+    c.rect(13, 21, 2, 4, '#c7906e');
+    c.rect(33, 21, 2, 4, '#c7906e');
+    // Fluffy wavy dark hair
+    c.ellipse(24, 13, 13, 8, '#1a1c26');
+    c.rect(12, 10, 24, 8, '#1a1c26');
+    c.rect(15, 7, 4, 2, '#34394d');
+    c.rect(22, 6, 5, 2, '#34394d');
+    c.rect(29, 8, 4, 2, '#34394d');
+    c.rect(15, 16, 4, 3, '#1a1c26');
+    c.rect(20, 16, 5, 3, '#252938');
+    c.rect(26, 16, 6, 3, '#1a1c26');
+    // Eyes & signature rectangular glasses w/ blue temple
+    c.rect(17, 22, 4, 2, '#14121c');
+    c.rect(27, 22, 4, 2, '#14121c');
+    c.px(18, 22, '#ffffff');
+    c.px(28, 22, '#ffffff');
+    c.outlineRect(15, 20, 8, 6, '#0f1118');
+    c.outlineRect(25, 20, 8, 6, '#0f1118');
+    c.hline(23, 21, 2, '#0f1118');
+    c.hline(13, 21, 2, '#3a72c8');
+    c.hline(33, 21, 2, '#3a72c8');
+    // Slight winter cheek chill + warm gentle smile
+    c.px(15, 26, '#e09e96');
+    c.px(32, 26, '#e09e96');
+    c.vline(24, 24, 3, '#b88261');
+    c.hline(21, 29, 6, '#9c634e');
+    c.px(20, 28, '#9c634e');
+    c.px(27, 28, '#9c634e');
+  } else if (type === 'girlfriend_winter') {
+    // Chapter 04 Ayla: cozy dark winter coat + soft dusty-rose scarf + wolf-cut dark brown bob + winter rosy cheeks!
+    c.ellipse(24, 25, 16, 13, '#1f1512');
+    c.rect(8, 22, 32, 16, '#2b1d18');
+    // Dark winter coat shoulders
+    c.rect(8, 36, 32, 10, '#1c1824');
+    c.rect(10, 37, 28, 9, '#2b2436');
+    // Cozy warm dusty-rose/plum winter scarf wrapped around neck
+    c.rect(14, 32, 20, 7, '#a85168');
+    c.rect(16, 33, 16, 5, '#cf748c');
+    c.hline(15, 35, 18, '#873d52');
+    c.rect(17, 38, 6, 8, '#bf657d');
+    // Face
+    c.ellipse(24, 22, 9, 10, '#f0ccb6');
+    // Wolf-cut dark brown hair & curtain bangs
+    c.ellipse(24, 14, 13, 7, '#2f201b');
+    c.rect(12, 13, 6, 12, '#2f201b');
+    c.rect(30, 13, 6, 12, '#2f201b');
+    c.rect(16, 10, 5, 2, '#4f372e');
+    c.rect(27, 10, 5, 2, '#4f372e');
+    c.vline(19, 15, 5, '#2f201b');
+    c.vline(28, 15, 5, '#2f201b');
+    // Expressive dark eyes + cozy rosy winter cheeks & smile
+    c.hline(16, 20, 6, '#1c1520');
+    c.hline(26, 20, 6, '#1c1520');
+    c.rect(17, 21, 4, 3, '#17121b');
+    c.rect(27, 21, 4, 3, '#17121b');
+    c.px(18, 21, '#f4f0ff');
+    c.px(28, 21, '#f4f0ff');
+    c.rect(15, 25, 2, 2, '#eb9ca8');
+    c.rect(31, 25, 2, 2, '#eb9ca8');
+    c.px(24, 25, '#cf9f88');
+    c.hline(21, 28, 6, '#c96b7c');
+    c.px(20, 27, '#c96b7c');
+    c.px(27, 27, '#c96b7c');
   }
 
   c.save(path.join(ASSETS, outRelPath));
@@ -1426,6 +1502,18 @@ export const TILES = {
   UNDERPASS_STAIRS: 174,
   GLASS_ELEVATOR: 175,
   CINEMA_POSTER_TILE: 176,
+
+  // Row 11 (177..186): Chapter 04 — Winter Morning Stairwell ("Подъезд") & Winter Walks
+  ENTRANCE_FLOOR: 177,
+  ENTRANCE_WALL_TOP: 178,
+  ENTRANCE_WALL_BOT: 179,
+  RADIATOR_WALL: 180,
+  MAILBOX_WALL: 181,
+  ENTRANCE_DOOR_METAL: 182,
+  WINTER_WINDOW: 183,
+  SNOWY_PAVER: 184,
+  SCHOOL_BACKPACK_TILE: 185,
+  ENTRANCE_BENCH_STEP: 186,
 };
 
 function drawTile(c, tileId, fn) {
@@ -2940,6 +3028,115 @@ function generateTileset() {
     c.hline(x + 4, y + 11, 8, '#d9384a'); // mini red title strip
   });
 
+  // --- ROW 11 (177..186): Chapter 04 — Winter Morning Stairwell ("Подъезд") & Winter Walks ---
+  drawTile(c, TILES.ENTRANCE_FLOOR, (x, y) => {
+    c.rect(x, y, 16, 16, '#7a7d82');
+    c.hline(x, y, 16, '#8c9096');
+    c.hline(x, y + 15, 16, '#62656b');
+    // Classic terrazzo concrete stairwell flecks
+    c.px(x + 3, y + 4, '#a6a9ad');
+    c.px(x + 11, y + 6, '#595c61');
+    c.px(x + 6, y + 11, '#999da3');
+    c.px(x + 13, y + 12, '#595c61');
+  });
+
+  drawTile(c, TILES.ENTRANCE_WALL_TOP, (x, y) => {
+    c.rect(x, y, 16, 16, '#c9c2b2'); // classic warm cream upper stairwell plaster
+    c.hline(x, y, 16, '#dbd5c7');
+    c.hline(x, y + 14, 16, '#39615e'); // dark trim border to painted lower wall
+    c.hline(x, y + 15, 16, '#4c7a75');
+  });
+
+  drawTile(c, TILES.ENTRANCE_WALL_BOT, (x, y) => {
+    c.rect(x, y, 16, 16, '#48736e'); // iconic muted teal-green painted apartment stairwell wall!
+    c.hline(x, y, 16, '#5b8a84');
+    c.hline(x, y + 14, 16, '#2f4d4a');
+    c.hline(x, y + 15, 16, '#223836');
+    c.px(x + 5, y + 7, '#54807a');
+  });
+
+  drawTile(c, TILES.RADIATOR_WALL, (x, y) => {
+    c.rect(x, y, 16, 16, '#48736e');
+    c.hline(x, y + 14, 16, '#2f4d4a');
+    // Cozy ribbed cast-iron radiator!
+    c.rect(x + 2, y + 4, 12, 9, '#d6d2c7');
+    c.outlineRect(x + 2, y + 4, 12, 9, '#6e6a61');
+    for (let rx = 4; rx <= 12; rx += 2) {
+      c.vline(x + rx, y + 5, 7, '#a39e93');
+    }
+    // Warm golden heat shimmer dots above radiator!
+    c.px(x + 5, y + 2, '#ffd98a');
+    c.px(x + 10, y + 1, '#ffd98a');
+  });
+
+  drawTile(c, TILES.MAILBOX_WALL, (x, y) => {
+    c.rect(x, y, 16, 16, '#48736e');
+    // Metal apartment mailboxes mounted on wall
+    c.rect(x + 2, y + 2, 12, 11, '#586273');
+    c.outlineRect(x + 2, y + 2, 12, 11, '#262b36');
+    c.hline(x + 3, y + 5, 10, '#262b36');
+    c.hline(x + 3, y + 8, 10, '#262b36');
+    c.hline(x + 3, y + 11, 10, '#262b36');
+    c.hline(x + 5, y + 3, 6, '#1a1e26'); // mail slot
+    c.hline(x + 5, y + 6, 6, '#1a1e26');
+    c.hline(x + 5, y + 9, 6, '#1a1e26');
+  });
+
+  drawTile(c, TILES.ENTRANCE_DOOR_METAL, (x, y) => {
+    c.rect(x, y, 16, 16, '#2b3342');
+    c.outlineRect(x + 1, y + 1, 14, 14, '#151921');
+    c.rect(x + 3, y + 3, 10, 10, '#364052');
+    // Intercom pad ("домофон") with tiny glowing green LED!
+    c.rect(x + 11, y + 6, 3, 4, '#1a1e26');
+    c.px(x + 12, y + 7, '#5ce68a');
+    c.rect(x + 4, y + 7, 2, 3, '#c4b89d'); // heavy door handle
+  });
+
+  drawTile(c, TILES.WINTER_WINDOW, (x, y) => {
+    c.rect(x, y, 16, 16, '#c9c2b2');
+    c.rect(x + 2, y + 1, 12, 13, '#8fb8de'); // cold pale-blue winter morning sky outside!
+    c.rect(x + 3, y + 2, 10, 11, '#b5d6f2');
+    c.outlineRect(x + 2, y + 1, 12, 13, '#5c5346'); // wooden stairwell window frame
+    c.vline(x + 8, y + 1, 13, '#5c5346');
+    c.hline(x + 2, y + 7, 12, '#5c5346');
+    // Snowflakes & frost along window sill!
+    c.px(x + 5, y + 4, '#ffffff');
+    c.px(x + 11, y + 9, '#ffffff');
+    c.hline(x + 3, y + 12, 10, '#eef7ff');
+    c.rect(x + 1, y + 14, 14, 2, '#9c9484'); // windowsill
+  });
+
+  drawTile(c, TILES.SNOWY_PAVER, (x, y) => {
+    c.rect(x, y, 16, 16, '#383e4f');
+    c.hline(x, y, 16, '#485066');
+    c.vline(x + 8, y, 16, '#2c3140');
+    // Crisp winter frost / light snow flecks
+    c.rect(x + 2, y + 2, 3, 2, '#cddcf0');
+    c.px(x + 11, y + 5, '#dce8f7');
+    c.rect(x + 9, y + 11, 4, 2, '#bfd0e6');
+    c.px(x + 4, y + 13, '#eef5ff');
+  });
+
+  drawTile(c, TILES.SCHOOL_BACKPACK_TILE, (x, y) => {
+    c.rect(x, y, 16, 16, '#7a7d82');
+    // Two cozy school backpacks leaning together on the stairwell landing!
+    c.rect(x + 2, y + 5, 6, 8, '#263454'); // his dark navy backpack
+    c.outlineRect(x + 2, y + 5, 6, 8, '#141b2e');
+    c.hline(x + 3, y + 9, 4, '#475f91');
+    c.rect(x + 8, y + 6, 6, 7, '#7d3448'); // her burgundy/dark backpack
+    c.outlineRect(x + 8, y + 6, 6, 7, '#3d1621');
+    c.hline(x + 9, y + 9, 4, '#bd5974');
+  });
+
+  drawTile(c, TILES.ENTRANCE_BENCH_STEP, (x, y) => {
+    c.rect(x, y, 16, 16, '#878b91');
+    c.hline(x, y, 16, '#b5b9bf');
+    c.hline(x, y + 1, 16, '#9fa3aa');
+    c.hline(x, y + 13, 16, '#5c6066');
+    c.hline(x, y + 14, 16, '#46494f');
+    c.hline(x, y + 15, 16, '#46494f');
+  });
+
   c.save(path.join(ASSETS, 'tilesets', 'twofloorsup_tileset.png'));
 }
 
@@ -4110,6 +4307,185 @@ function generateCinemaFirstKissArt() {
 }
 
 // ============================================================================
+// 3M. CHAPTER 04 PIXEL ART — EMPTY ANTI-CAFE CORRIDOR KISS (96x72)
+// ============================================================================
+function generateAnticafeCorridorKissArt() {
+  const c = new PixelCanvas(96, 72);
+
+  // Warm intimate anti-cafe corridor wall & evening city window behind them!
+  c.rect(0, 0, 96, 72, '#1f1926');
+  c.rect(0, 44, 96, 28, '#2b2029');
+  // Corridor window showing winter evening Baku lights outside
+  c.rect(14, 10, 68, 34, '#131b30');
+  c.outlineRect(13, 9, 70, 36, '#5c4638');
+  c.vline(48, 10, 34, '#5c4638');
+  // Soft distant evening city bokeh through window
+  c.ellipse(24, 24, 3, 3, '#ffd27a55');
+  c.ellipse(36, 18, 2, 2, '#9ee0ff44');
+  c.ellipse(70, 26, 4, 4, '#ffd27a55');
+  c.ellipse(60, 17, 2, 2, '#ff9ec244');
+
+  // Warm fairy string lights draped across the top of the anti-cafe corridor!
+  c.hline(4, 6, 88, '#4a3a30');
+  for (const bx of [10, 22, 34, 48, 62, 74, 86]) {
+    c.ellipse(bx, 8, 4, 4, '#ffd98a33');
+    c.rect(bx - 1, 7, 2, 2, '#ffe89e');
+    c.px(bx, 7, '#ffffff');
+  }
+
+  const ink = '#101018';
+
+  // --- PROTAGONIST (Left, dark winter jacket + cozy cream scarf + glasses, leaning in!) ---
+  c.rect(14, 46, 30, 26, ink);
+  c.rect(15, 47, 28, 25, '#202636');
+  c.rect(17, 48, 24, 24, '#2a3247');
+  // Cozy cream scarf around neck
+  c.rect(22, 43, 18, 7, '#cfc6b8');
+  c.rect(24, 44, 14, 5, '#e6ded3');
+  // Head & fluffy dark hair (side profile right)
+  c.ellipse(34, 33, 10, 10, ink);
+  c.ellipse(34, 33, 9, 9, '#d9a480');
+  c.rect(35, 26, 9, 13, '#d9a480');
+  c.ellipse(32, 25, 11, 6, '#1a1c26');
+  c.rect(22, 23, 14, 11, '#1a1c26');
+  c.rect(21, 28, 7, 10, '#12141c');
+  c.rect(27, 21, 6, 2, '#3b4059');
+  // Glasses + gently closed eye
+  c.outlineRect(36, 30, 7, 5, '#0f1118');
+  c.hline(33, 31, 3, '#3a72c8');
+  c.hline(38, 32, 3, '#17141f');
+
+  // --- AYLA (Right, dark winter coat + dusty-rose scarf + wolf-cut dark hair, leaning in!) ---
+  c.ellipse(63, 35, 12, 13, '#1b1210');
+  c.rect(56, 29, 18, 20, '#261a16');
+  c.rect(50, 48, 28, 24, ink);
+  c.rect(51, 49, 26, 23, '#221d2b');
+  // Dusty-rose scarf
+  c.rect(52, 44, 18, 7, '#a85168');
+  c.rect(54, 45, 14, 5, '#cf748c');
+  // Head & wolf-cut hair (side profile left)
+  c.ellipse(55, 35, 9, 9, ink);
+  c.ellipse(55, 35, 8, 8, '#f0ccb6');
+  c.rect(47, 29, 9, 11, '#f0ccb6');
+  c.ellipse(58, 27, 10, 6, '#2e1f1a');
+  c.rect(56, 27, 13, 14, '#2e1f1a');
+  c.rect(52, 25, 6, 4, '#2e1f1a');
+  c.rect(59, 24, 5, 2, '#543b32');
+  c.hline(49, 33, 3, '#1a141f');
+  c.px(52, 35, '#e8a2ad');
+
+  // Warm soft kiss glow in empty corridor
+  c.rect(44, 36, 3, 2, '#d98a82');
+  c.ellipse(45, 35, 8, 6, '#ffd98a33');
+
+  // His hand gently holding her waist/coat sleeve
+  c.rect(41, 56, 12, 7, '#252c40');
+  c.rect(50, 56, 5, 6, '#d9a480');
+
+  c.outlineRect(2, 2, 92, 68, '#59463c');
+  c.save(path.join(ASSETS, 'ui', 'anticafe_corridor_kiss.png'));
+}
+
+// ============================================================================
+// 3N. CHAPTER 04 PIXEL ART — COZY WINTER MORNING STAIRWELL SLEEP (96x72)
+// ============================================================================
+function generateStairwellCozySleepArt() {
+  const c = new PixelCanvas(96, 72);
+
+  // Classic two-tone apartment stairwell wall (warm cream upper + muted teal lower)
+  c.rect(0, 0, 96, 32, '#bfb7a6');
+  c.rect(0, 32, 96, 26, '#406964');
+  c.hline(0, 32, 96, '#2c4a47');
+  // Concrete stairwell landing step floor at bottom
+  c.rect(0, 58, 96, 14, '#70747a');
+  c.hline(0, 58, 96, '#9ba0a8');
+
+  // Left: Frosted stairwell window showing COLD BLUE WINTER MORNING + falling snow!
+  c.rect(5, 5, 26, 28, '#9dc4e6');
+  c.rect(7, 7, 22, 24, '#c2e0f7');
+  c.outlineRect(5, 5, 26, 28, '#594f43');
+  c.vline(18, 5, 28, '#594f43');
+  c.hline(5, 19, 26, '#594f43');
+  // Snowflakes outside window
+  for (const [sx, sy] of [[10, 10], [14, 15], [23, 11], [21, 24], [11, 25], [26, 16]]) {
+    c.px(sx, sy, '#ffffff');
+  }
+  // Cool blue morning daylight shaft slanting across the left wall
+  c.ellipse(22, 38, 18, 12, '#a3d1f722');
+
+  // Right: Warm ribbed cast-iron stairwell radiator glowing softly!
+  c.rect(70, 36, 22, 18, '#d4cfc4');
+  c.outlineRect(70, 36, 22, 18, '#635e54');
+  for (let rx = 73; rx <= 89; rx += 3) {
+    c.vline(rx, 38, 14, '#9c968b');
+  }
+  c.ellipse(80, 44, 16, 12, '#ffd27a26');
+
+  // Two school backpacks resting by the left step!
+  c.rect(7, 46, 11, 14, '#243354');
+  c.outlineRect(7, 46, 11, 14, '#121a2e');
+  c.rect(16, 48, 10, 12, '#7d3448');
+  c.outlineRect(16, 48, 10, 12, '#3d1621');
+
+  const ink = '#101018';
+
+  // --- PROTAGONIST SITTING ON STEP (leaning back slightly against wall, eyes closed, hugging Ayla!) ---
+  // Sitting legs & dark winter jacket torso
+  c.rect(28, 42, 22, 22, ink);
+  c.rect(29, 43, 20, 20, '#222838');
+  c.rect(31, 44, 16, 18, '#2b3347');
+  // Cozy cream scarf
+  c.rect(32, 39, 15, 6, '#d9d0c3');
+  c.hline(33, 41, 13, '#b0a79a');
+  // Head tilted gently toward her (asleep!)
+  c.ellipse(39, 30, 8, 8, ink);
+  c.ellipse(39, 30, 7, 7, '#d9a480');
+  c.ellipse(38, 24, 9, 5, '#1a1c26');
+  c.rect(30, 24, 15, 6, '#1a1c26');
+  c.rect(34, 21, 5, 2, '#363b52');
+  // Glasses & peacefully closed eyes!
+  c.outlineRect(34, 29, 5, 4, '#0f1118');
+  c.outlineRect(40, 29, 5, 4, '#0f1118');
+  c.hline(35, 31, 3, '#17141f');
+  c.hline(41, 31, 3, '#17141f');
+  c.hline(38, 35, 3, '#9c634e'); // soft sleeping smile
+
+  // --- AYLA CURLED UP SLEEPING ON HIS SHOULDER! ---
+  // Her dark winter coat & dusty-rose scarf huddled right beside him
+  c.rect(47, 45, 21, 19, ink);
+  c.rect(48, 46, 19, 17, '#241e2e');
+  c.rect(48, 43, 14, 5, '#c76b84'); // warm dusty-rose scarf!
+  // Her wolf-cut dark brown hair resting peacefully against his shoulder!
+  c.ellipse(54, 37, 9, 9, '#1f1512');
+  c.ellipse(53, 37, 7, 7, '#f0ccb6');
+  c.ellipse(55, 32, 9, 5, '#2e1f1a');
+  c.rect(52, 33, 10, 10, '#2e1f1a');
+  c.rect(56, 30, 4, 2, '#543b32');
+  // Peacefully closed sleeping eyes & rosy winter cheek!
+  c.hline(48, 37, 3, '#1a141f');
+  c.hline(52, 38, 3, '#1a141f');
+  c.px(48, 39, '#eb9ca8');
+
+  // His warm winter jacket arm wrapped snugly around her shoulders!
+  c.rect(39, 49, 23, 6, '#1f2536');
+  c.hline(40, 49, 21, '#343e57');
+  c.rect(58, 50, 5, 4, '#d9a480');
+
+  // Tiny cozy sleeping "z z" pixels floating gently near top right
+  c.hline(58, 18, 3, '#ffe8b8');
+  c.px(59, 19, '#ffe8b8');
+  c.hline(58, 20, 3, '#ffe8b8');
+
+  c.hline(63, 13, 4, '#ffd98a');
+  c.px(65, 14, '#ffd98a');
+  c.px(64, 15, '#ffd98a');
+  c.hline(63, 16, 4, '#ffd98a');
+
+  c.outlineRect(2, 2, 92, 68, '#3b4a4a');
+  c.save(path.join(ASSETS, 'ui', 'stairwell_cozy_sleep.png'));
+}
+
+// ============================================================================
 // 4. RETRO 8-BIT AUDIO GENERATOR (.wav PCM files for Howler.js)
 // ============================================================================
 function writeWav(filePath, samples, sampleRate = 22050) {
@@ -5021,6 +5397,47 @@ function main() {
     generateCharacterSheet(`characters/npc/${spec.file}`, spec);
   }
 
+  // 1e. Male Protagonist — Chapter 04 Winter Walks, Anti-Cafe & Morning Stairwell (Dark winter jacket + warm cream scarf)
+  generateCharacterSheet('characters/protagonist/winter_coat.png', {
+    heightOffset: 0,
+    skin: '#d9a480',
+    skinShade: '#ba8463',
+    hair: '#1b1d26',
+    hairShade: '#11121a',
+    hairHighlight: '#3b4054',
+    hairStyle: 'fluffy_wavy',
+    glasses: true,
+    top: '#242a3b', // warm charcoal winter puffer jacket
+    topShade: '#171b26',
+    sleeve: '#1f2433',
+    collarColor: '#dfd7ca', // cozy cream winter scarf!
+    pants: '#1f222b',
+    pantsShade: '#14161e',
+    shoes: '#1a1c24',
+    shoeSole: '#c9c4ba',
+  });
+
+  // 2d. Female Protagonist — Chapter 04 Winter Walks, Anti-Cafe & Morning Stairwell (Dark winter coat + dusty-rose scarf)
+  generateCharacterSheet('characters/girlfriend/winter_coat.png', {
+    heightOffset: 3,
+    skin: '#f0ccb6',
+    skinShade: '#d4ab94',
+    hair: '#2e1f1a',
+    hairShade: '#1c120f',
+    hairHighlight: '#543b32',
+    hairStyle: 'wolfcut',
+    eyeliner: true,
+    rosyLips: true,
+    top: '#262030', // cozy dark winter coat
+    topShade: '#181421',
+    sleeve: '#201b29',
+    collarColor: '#cf748c', // warm dusty-rose winter scarf!
+    pants: '#1d1f29',
+    pantsShade: '#12141c',
+    shoes: '#1c1921',
+    shoeSole: '#d9d2d8',
+  });
+
   // 5. Portraits
   generatePortrait('characters/protagonist/portrait_first_meeting.png', 'protagonist');
   generatePortrait('characters/girlfriend/portrait_first_meeting.png', 'girlfriend');
@@ -5035,6 +5452,9 @@ function main() {
   generatePortrait('characters/girlfriend/portrait_fnaf_puppet.png', 'girlfriend_puppet');
   generatePortrait('characters/rafa/portrait_rafa.png', 'rafa_freddy');
   generatePortrait('characters/boni/portrait_boni_freddy.png', 'boni_freddy');
+  // Chapter 04 Winter Portraits
+  generatePortrait('characters/protagonist/portrait_winter.png', 'protagonist_winter');
+  generatePortrait('characters/girlfriend/portrait_winter.png', 'girlfriend_winter');
 
   // 6. Tileset & Special Story Assets
   generateTileset();
@@ -5053,11 +5473,14 @@ function main() {
   generateSahilMetro();
   generateFnafPoster();
   generateCinemaFirstKissArt();
+  // Chapter 04 Special Pixel Art
+  generateAnticafeCorridorKissArt();
+  generateStairwellCozySleepArt();
 
   // 7. Audio
   generateAudio();
 
-  console.log('Generated all TWO FLOORS UP Chapters 01-03 pixel-art sprites, tilesets, portraits, and 8-bit audio assets.');
+  console.log('Generated all TWO FLOORS UP Chapters 01-04 pixel-art sprites, tilesets, portraits, and 8-bit audio assets.');
 }
 
 main();

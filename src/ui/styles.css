@@ -1508,4 +1508,17 @@ body {
   }
 }
 
+.arcade-stage-wrap {
+  background: #100e1c;
+  border-color: var(--panel-border);
+}
+
+.arcade-action-btn {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 13px;
+  text-align: center;
+}
+
+
 

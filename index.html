@@ -171,6 +171,36 @@
         </div>
       </div>
 
+      <!-- Chapter 03 & Chapter 04: Retro Pixel Mini-Game Overlay (Cinema Chips / Stairwell Warmth) -->
+      <div id="arcade-overlay" class="panda-overlay hidden" role="dialog" aria-modal="true">
+        <div class="panda-card">
+          <div class="panda-header">
+            <div id="arcade-title" class="panda-title">МИНИ-ИГРА</div>
+            <div class="panda-stats">
+              <span id="arcade-stat-a" class="panda-pill">0 / 8</span>
+              <span id="arcade-stat-b" class="panda-pill panda-pill-lives">♥♥♥</span>
+            </div>
+          </div>
+          <div class="panda-stage-wrap arcade-stage-wrap">
+            <canvas id="arcade-canvas" width="360" height="220"></canvas>
+            <div id="arcade-modal" class="panda-modal">
+              <div id="arcade-modal-title" class="panda-modal-title"></div>
+              <p id="arcade-modal-desc" class="panda-modal-desc"></p>
+              <p id="arcade-modal-hint" class="panda-modal-hint"></p>
+              <button id="arcade-modal-btn" type="button" class="pixel-btn panda-btn">НАЧАТЬ!</button>
+            </div>
+          </div>
+          <div id="arcade-controls-bar" class="panda-touch-bar">
+            <button id="arcade-left-btn" type="button" class="panda-dir-btn" aria-label="Влево">◀</button>
+            <button id="arcade-action-btn" type="button" class="pixel-btn arcade-action-btn hidden">
+              ДАТЬ ЧИПСИНУ!
+            </button>
+            <span id="arcade-footer-hint" class="panda-footer-hint">← / → или тап</span>
+            <button id="arcade-right-btn" type="button" class="panda-dir-btn" aria-label="Вправо">▶</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Orientation hint for narrow portrait mobile viewports -->
       <div id="rotate-overlay" class="rotate-overlay hidden" role="dialog" aria-live="polite">
         <div class="rotate-card">

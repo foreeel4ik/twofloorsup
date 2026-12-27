@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 export const GAME_WIDTH = 384;
 export const GAME_HEIGHT = 216;
 export const TILE_SIZE = 16;
-export const ASSET_VERSION = 'ch03v3';
+export const ASSET_VERSION = 'ch04v1';
 
 export const SCENE_KEYS = {
   BOOT: 'BootScene',
@@ -13,6 +13,7 @@ export const SCENE_KEYS = {
   HOME_AFTER_MEETUP: 'HomeAfterMeetupScene',
   CHAPTER_02_MALL: 'Chapter02MallScene',
   CHAPTER_03_FNAF: 'Chapter03FnafScene',
+  CHAPTER_04_WINTER: 'Chapter04WinterScene',
 } as const;
 
 export const FONT_FAMILY = '"Press Start 2P", "JetBrains Mono", monospace';

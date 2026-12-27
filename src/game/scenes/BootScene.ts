@@ -79,6 +79,10 @@ export class BootScene extends Phaser.Scene {
     this.load.image('fnaf_movie_poster', withVer('assets/ui/fnaf_movie_poster.png'));
     this.load.image('cinema_first_kiss', withVer('assets/ui/cinema_first_kiss.png'));
 
+    // Chapter 04 special story illustrations (Winter walks, anti-cafe corridor kiss & morning stairwell)
+    this.load.image('anticafe_corridor_kiss', withVer('assets/ui/anticafe_corridor_kiss.png'));
+    this.load.image('stairwell_cozy_sleep', withVer('assets/ui/stairwell_cozy_sleep.png'));
+
     // All character spritesheets & portraits via appearance system
     characterAppearanceSystem.preloadAllAssets(this.load);
   }

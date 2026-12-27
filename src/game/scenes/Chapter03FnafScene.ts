@@ -16,6 +16,7 @@ import { getNarrative } from '../data/narrative';
 import { CharacterEntity } from '../entities/CharacterEntity';
 import { audioSystem } from '../systems/AudioSystem';
 import { Chapter03Overlays } from '../systems/Chapter03Overlays';
+import { CinemaChipsMinigame } from '../systems/CinemaChipsMinigame';
 import {
   characterAppearanceSystem,
   type CharacterId,
@@ -44,13 +45,14 @@ interface Ch03Interactable {
  * 2. Group walk in FNAF cosplays from Sahil Metro -> Sahil Garden -> Neftchilar Ave -> Baku Boulevard -> Park Bulvar Mall.
  * 3. Outside Park Bulvar: Ayla asks "Дай сверим руки!" -> pixel close-up -> Rafa explodes -> entire crowd turns & stares!
  * 4. Park Bulvar -1F Supermarket (playable): buy chips & drinks, talk to friends, check out.
- * 5. Ride up to 4F Park Cinema: FNAF movie -> feeding each other chips -> holding hands while she feeds both ->
+ * 5. Ride up to 4F Park Cinema: FNAF movie -> feeding each other chips (+ mini-game!) -> holding hands while she feeds both ->
  *    first kiss right before credits -> asking her to be his girlfriend!
  */
 export class Chapter03FnafScene extends Phaser.Scene {
   private director!: CinematicDirector;
   private dialogue!: DialogueSystem;
   private overlays!: Chapter03Overlays;
+  private chipsGame!: CinemaChipsMinigame;
 
   private activeMap?: BuiltTilemap;
   private entities: CharacterEntity[] = [];
@@ -121,6 +123,7 @@ export class Chapter03FnafScene extends Phaser.Scene {
     this.director = new CinematicDirector(this);
     this.dialogue = new DialogueSystem(this);
     this.overlays = new Chapter03Overlays(this);
+    this.chipsGame = new CinemaChipsMinigame();
 
     this.mode = 'cinematic';
     this.paused = false;
@@ -161,6 +164,7 @@ export class Chapter03FnafScene extends Phaser.Scene {
       this.director.cancel();
       this.dialogue.close();
       this.overlays.closeAll();
+      this.chipsGame.closeAll();
       this.clearStage();
       gameUI.hideMenu();
       gameUI.hideHud();
@@ -1265,6 +1269,10 @@ export class Chapter03FnafScene extends Phaser.Scene {
     });
     this.director.assertActive();
 
+    // --- CHAPTER 03 MINI-GAME: «ТИХИЙ ХРУСТ В ЗАЛЕ FNAF»! ---
+    await this.chipsGame.play();
+    this.director.assertActive();
+
     // --- MOMENT 2: HOLDING HANDS — YOU HOLD THE BAG, SHE FEEDS BOTH OF YOU! ---
     // Scoot gently closer together so shoulders & hands meet warmly!
     await Promise.all([
@@ -1350,6 +1358,16 @@ export class Chapter03FnafScene extends Phaser.Scene {
       boxed: false,
       solidBackdrop: true,
       options: [
+        {
+          id: 'play_ch04',
+          label: 'ГЛАВА 04 — ЗИМА, АНТИКАФЕ И ПОДЪЕЗД →',
+          action: () => {
+            audioSystem.playSfx('sfx_select');
+            gameUI.hideMenu();
+            characterAppearanceSystem.setChapter('chapter_04');
+            this.scene.start(SCENE_KEYS.CHAPTER_04_WINTER);
+          },
+        },
         {
           id: 'replay_ch03',
           label: ch.finale.replayBtn,
